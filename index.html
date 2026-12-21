@@ -89,7 +89,9 @@ function parseArray(value){
  if(Array.isArray(value))return value.map(String);
  var raw=String(value||"").trim();if(!raw)return [];
  try{var parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed.map(String)}catch(e){}
- return raw.replace(/^\\[|\\]$/g,"").split(",").map(function(x){return x.trim().replace(/^["']|["']$/g,"")}).filter(Boolean);
+ if(raw.charAt(0)==="[")raw=raw.slice(1);
+ if(raw.charAt(raw.length-1)==="]")raw=raw.slice(0,-1);
+ return raw.split(",").map(function(x){return x.trim().replace(/^["']|["']$/g,"")}).filter(Boolean);
 }
 function truthy(value){return value===true||String(value||"").toLowerCase()==="true"||String(value||"")==="1"}
 function normalise(row){
@@ -110,11 +112,12 @@ function normaliseAttire(row){
 }
 function cleanWikiSummary(body){
  var text=String(body||"");
- var heading=text.search(/h[1-6]\\.\\s/);
+ var heading=-1;
+ for(var h=1;h<=6;h++){var index=text.indexOf("h"+h+".");if(index>=0&&(heading<0||index<heading))heading=index}
  if(heading>=0)text=text.slice(0,heading);
- text=text.replace(/\\[\\[([^|\\]]+)\\|([^\\]]+)\\]\\]/g,"$2").replace(/\\[\\[([^\\]]+)\\]\\]/g,"$1");
- text=text.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g,"$1").replace(/\\{\\{[^}]*\\}\\}/g,"").replace(/'''|''/g,"");
- text=text.replace(/!post\\s+#\\d+/gi,"").replace(/\\s+/g," ").trim();
+ text=text.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,"$2").replace(/\[\[([^\]]+)\]\]/g,"$1");
+ text=text.replace(/\[([^\]]+)\]\(([^)]+)\)/g,"$1").replace(/\{\{[^}]*\}\}/g,"").replace(/'''|''/g,"");
+ text=text.replace(/!post\s+#\d+/gi,"").replace(/\s+/g," ").trim();
  return text.slice(0,420);
 }
 function attachAttireMeta(tag,meta){
@@ -125,8 +128,6 @@ function attachAttireMeta(tag,meta){
  tag.colorRelated=!!meta.colorRelated;
  return tag;
 }
-
-
 var EXACT_KO={
  shirt:{name:"셔츠",desc:"앞여밈과 칼라가 있는 기본 상의입니다. 단추가 달린 긴팔·반팔 셔츠 모두 포함하며, 티셔츠와는 구분됩니다."},
  t_shirt:{name:"티셔츠",desc:"칼라와 앞단추가 없는 니트 원단 계열의 간편한 상의입니다. 짧은 소매가 흔하지만 긴팔 형태도 포함됩니다."},
@@ -219,6 +220,11 @@ var ROOTS={
 };
 var MODIFIERS={black:"검은색",white:"흰색",red:"붉은색",blue:"파란색",navy:"남색",green:"초록색",yellow:"노란색",pink:"분홍색",purple:"보라색",brown:"갈색",grey:"회색",gray:"회색",orange:"주황색",silver:"은색",gold:"금색",long:"긴",short:"짧은",sleeveless:"민소매",strapless:"어깨끈이 없는",off_shoulder:"어깨를 드러내는",backless:"등이 드러나는",cropped:"밑단이 짧은",pleated:"주름이 잡힌",frilled:"프릴이 달린",lace:"레이스 소재의",leather:"가죽 소재의",denim:"데님 소재의",fur:"모피가 달린",silk:"실크 소재의",knit:"니트 소재의",striped:"줄무늬가 있는",plaid:"체크무늬의",floral:"꽃무늬의",see_through:"속이 비치는",transparent:"투명한",oversized:"품이 넉넉한",tight:"몸에 밀착되는",detached:"분리형",asymmetrical:"비대칭형",puffy:"부풀어 오른",high_waist:"허리선이 높은",low_waist:"허리선이 낮은",high_leg:"다리선이 높게 파인",torn:"찢어진",tattered:"해진",open:"앞이 열린",wide:"폭이 넓은",thin:"얇은",thick:"두꺼운"};
 function describeTag(tag){
+ var meta=tag.meta||{};
+ if(tag.krTag||tag.krDesc||meta.krDesc){
+  var description=tag.krDesc||cleanWikiSummary(tag.wikiDesc)||"의상 관련 태그입니다.";
+  return {name:tag.krTag||nice(tag.name),description:description,source:"의상 태그 한국어 설명",keywords:[tag.krTag||nice(tag.name)]};
+ }
  var exact=EXACT_KO[tag.name];
  if(exact)return {name:exact.name,description:exact.desc,source:"WARDROBE 편집 설명",keywords:[exact.name]};
  var words=tag.name.split("_"),rootKey=Object.keys(ROOTS).sort(function(a,b){return b.length-a.length}).find(function(k){return tag.name===k||tag.name.endsWith("_"+k)||tag.name.indexOf("_"+k+"_")>=0});
@@ -226,13 +232,13 @@ function describeTag(tag){
  words.forEach(function(w){if(MODIFIERS[w]&&modifiers.indexOf(MODIFIERS[w])<0)modifiers.push(MODIFIERS[w])});
  if(rootKey){
   var root=ROOTS[rootKey],label=(modifiers.length?modifiers.join(" ")+" ":"")+root[0];
-  var sentence=(modifiers.length?modifiers.join(" ")+" ":"")+root[0]+"입니다. "+root[1]+". 앞의 수식어는 색상·소재·길이·형태 차이를 나타냅니다.";
-  return {name:label,description:sentence,source:"태그 구성 요소를 바탕으로 풀이",keywords:modifiers.concat([root[0]])};
+  return {name:label,description:(modifiers.length?modifiers.join(" ")+" ":"")+root[0]+"입니다. "+root[1]+".",source:"태그 구성 요소를 바탕으로 풀이",keywords:modifiers.concat([root[0]])};
  }
  var slotText={outfit:"한 벌로 갖춰 입는 의상이나 복장 유형",top:"상체에 착용하는 상의 또는 상의의 형태",bottom:"허리 아래에 착용하는 하의 또는 하의의 형태",underwear:"겉옷 안쪽에 착용하는 속옷이나 수영복 관련 형태",headwear:"머리나 머리카락에 착용하는 모자·장식류",eyewear:"눈 주변이나 얼굴에 착용하는 안경·아이웨어",legwear:"발과 다리에 착용하는 양말·스타킹·레그웨어",footwear:"발에 착용하는 신발류",accents:"의복에 덧붙이거나 신체에 착용하는 장식·부속품"};
  var base=slotText[tag.slot]||"의상과 관련된 형태";
- return {name:nice(tag.name),description:"이 태그는 "+base+"를 세분화합니다. 태그 원문 '"+nice(tag.name)+"'의 구체적인 형태는 연결된 예시 이미지와 Danbooru 원문에서 확인할 수 있습니다.",source:"분류 정보 기반 안내",keywords:[categoryName(tag.slot)]};
+ return {name:nice(tag.name),description:"이 태그는 "+base+"를 세분화합니다. 실제 착용 형태는 예시 이미지와 원본 태그에서 확인할 수 있습니다.",source:"분류 정보 기반 안내",keywords:[categoryName(tag.slot)]};
 }
+
 async function translateEnglish(text){
  if(!text)return "";
  try{
@@ -267,11 +273,10 @@ function categoryName(id){var found=SLOT.find(function(x){return x.id===id});ret
 function renderCategories(){
  var html="";
  SLOT.forEach(function(slot){
-  var n=slot.id==="all"?allTags.length:allTags.filter(function(t){return t.slot===slot.id}).length;
-  html+='<button class="cat '+(selectedSlot===slot.id?"active":"")+'" data-slot="'+slot.id+'"><span>'+slot.name+'</span><span class="cat-count">'+num(n)+'</span></button>';
+  html+='<button class="cat '+(selectedSlot===slot.id?"active":"")+'" data-slot="'+slot.id+'"><span>'+slot.name+'</span></button>';
  });
  byId("cats").innerHTML=html;
- Array.from(byId("cats").querySelectorAll("button")).forEach(function(button){button.addEventListener("click",function(){selectedSlot=button.dataset.slot;page=1;renderCategories();applyFilters()})});
+ Array.from(byId("cats").querySelectorAll("button")).forEach(function(button){button.addEventListener("click",function(){selectedSlot=button.dataset.slot;page=1;renderCategories();runSearch()})});
 }
 var SEARCH_CONCEPTS=[
  {keys:["판타지","판타지풍","환상","fantasy","fantasy outfit","이세계"],terms:["armor","armour","cloak","cape","capelet","robe","wizard_robe","witch_hat","wizard_hat","pointed_hat","hood","mantle","tunic","tabard","surcoat","chainmail","breastplate","cuirass","helmet","pauldrons","gauntlets","greaves","corset","medieval_clothes","fantasy_clothes","boots","gloves"]},
