@@ -419,7 +419,7 @@ function renderList(){
  });
  byId("cards").innerHTML=html||'<div class="status">조건에 맞는 태그가 없습니다. 비슷한 표현이나 더 넓은 주제로 검색해 보세요.</div>';
  Array.from(byId("cards").querySelectorAll(".tag-card")).forEach(function(button){button.addEventListener("click",function(){var tag=allTags.find(function(t){return t.name===button.dataset.tag});if(tag)selectTag(tag)})});
- observeCardPreviews();
+
  var pages=Math.max(1,Math.ceil(filtered.length/pageSize));
  byId("pager").innerHTML='<button id="prevPage" '+(page<=1?"disabled":"")+'>'+ "← 이전"+'</button><span>'+page+' / '+pages+'</span><button id="nextPage" '+(page>=pages?"disabled":"")+'>'+"다음 →"+'</button>';
  byId("prevPage").onclick=function(){if(page>1){page--;renderList();window.scrollTo({top:230,behavior:"smooth"})}};
