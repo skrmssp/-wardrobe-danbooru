@@ -279,7 +279,7 @@ function observeCardPreviews(){
   }).catch(function(){el.innerHTML='<span class="no-image">이미지 조회 실패</span>'});
  };
  if("IntersectionObserver" in window){
-  previewObserver=new IntersectionObserver(function(entries,observer){entries.forEach(function(entry){if(entry.isIntersecting){observer.unobserve(entry.target);load(entry.target)}}),{rootMargin:"260px 0px"});
+  previewObserver=new IntersectionObserver(function(entries,observer){entries.forEach(function(entry){if(entry.isIntersecting){observer.unobserve(entry.target);load(entry.target);}});},{rootMargin:"260px 0px"});
   cards.forEach(function(el){previewObserver.observe(el)});
  }else cards.slice(0,24).forEach(load);
 }
