@@ -373,7 +373,7 @@ function editDistance(a,b){
  return prev[b.length];
 }
 function searchTagScore(tag,query,translated,semanticTerms){
- var fields=[tag.name,nice(tag.name),tag.enTag||""].concat(tag.aliases||[]).concat(tag.otherNames||[]).concat(tag.parents||[]);
+ var fields=[tag.name,nice(tag.name),tag.enTag||"",tag.slot||"",categoryName(tag.slot),tag.position||"",tag.meta&&tag.meta.position||""].concat(tag.aliases||[]).concat(tag.otherNames||[]).concat(tag.parents||[]);
  if(tag.krTag)fields.push(tag.krTag);if(tag.krDesc)fields.push(tag.krDesc);if(tag.enDesc)fields.push(tag.enDesc);if(tag.wikiDesc)fields.push(cleanWikiSummary(tag.wikiDesc));
  var haystack=normalizeSearchText(fields.join(" "));
  var q=normalizeSearchText(query),tr=normalizeSearchText(translated),score=0;
