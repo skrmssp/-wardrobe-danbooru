@@ -417,87 +417,133 @@ function renderList(){
 }
 var sampleCache={},sampleQueue=[],activeSamples=0;
 var previewObserver=null;
-function absoluteImageUrl(raw){
- if(!raw)return "";
- if(raw.indexOf("//")===0)return "https:"+raw;
- try{return new URL(raw,API).href}catch(e){return raw}
-}
-function imageCandidates(post,large){
+var IMAGE_PROXY=[
+ function(url){return url},
+ function(url){return "https://wsrv.nl/?url="+encodeURIComponent(url)},
+ function(url){return "https://cdn.statically.com/img/"+url.replace(/^https?:\/\//,"")},
+ function(url){return "https://corsproxy.io/?url="+encodeURIComponent(url)}
+];
+function postImageUrls(post,large){
  if(!post)return [];
  var variants=post.media_asset&&Array.isArray(post.media_asset.variants)?post.media_asset.variants:[];
- var candidates=[];
- function add(url){var value=absoluteImageUrl(url);if(value&&candidates.indexOf(value)===-1)candidates.push(value)}
- function addVariant(type){var v=variants.find(function(item){return item&&item.type===type&&item.url});if(v)add(v.url)}
+ var raw=[];
+ function add(value){if(value&&raw.indexOf(value)===-1)raw.push(value)}
+ function variant(type){var v=variants.find(function(x){return x&&x.type===type&&x.url});if(v)add(v.url)}
  if(large){
-  add(post.large_file_url);addVariant("720x720");addVariant("sample");addVariant("full");add(post.file_url);
-  add(post.preview_file_url);addVariant("360x360");addVariant("180x180");
+  add(post.large_file_url);variant("720x720");variant("sample");add(post.file_url);add(post.preview_file_url);variant("360x360");
  }else{
-  add(post.preview_file_url);addVariant("180x180");addVariant("360x360");add(post.large_file_url);
-  addVariant("720x720");add(post.file_url);addVariant("sample");addVariant("full");
+  add(post.preview_file_url);variant("180x180");variant("360x360");add(post.large_file_url);variant("720x720");add(post.file_url);
  }
- return candidates;
+ var urls=[];
+ raw.forEach(function(value){
+  var url=String(value);
+  if(url.indexOf("//")===0)url="https:"+url;
+  try{url=new URL(url,API).href}catch(e){}
+  IMAGE_PROXY.forEach(function(proxy){var candidate=proxy(url);if(urls.indexOf(candidate)===-1)urls.push(candidate)});
+ });
+ return urls;
 }
-function previewImage(post,large){var urls=imageCandidates(post,!!large);return urls[0]||""}
+function previewImage(post,large){return postImageUrls(post,!!large)[0]||""}
+function previewImgErr(img){
+ var list=[];try{list=JSON.parse(img.dataset.sources||"[]")}catch(e){}
+ var index=Number(img.dataset.sourceIndex||0)+1;
+ if(index<list.length){img.dataset.sourceIndex=String(index);img.src=list[index];return}
+ var holder=img.closest(".sample-shot,.card-preview,.preview");
+ if(holder)holder.innerHTML='<span class="no-image">이미지를 불러올 수 없습니다</span>';
+}
 function sampleQuality(post){
  var score=Number(post.score||0)*3+Number(post.fav_count||0)*2+Number(post.up_score||0);
  var tags=" "+String(post.tag_string||"").toLowerCase()+" ";
- var has=function(t){return tags.indexOf(" "+t+" ")!==-1};
+ var has=function(value){return tags.indexOf(" "+value+" ")!==-1};
  if(Number(post.image_width||0)>=650)score+=10;
  if(Number(post.image_height||0)>=850)score+=16;
- if(has("full_body"))score+=85;
+ if(has("full_body"))score+=90;
  if(has("standing"))score+=30;
  if(has("cowboy_shot"))score+=18;
  if(has("solo"))score+=10;
  if(has("multiple_views"))score-=90;
  if(has("character_sheet")||has("reference_sheet"))score-=100;
- if(has("comic")||has("manga")||has("text"))score-=55;
+ if(has("comic")||has("manga")||has("text"))score-=50;
  if(has("close-up")||has("close_up")||has("portrait")||has("head_only"))score-=45;
- if(has("chibi"))score-=15;
  return score;
 }
-function requestSamplesForTag(tag,extra,host){
- var params=new URLSearchParams();
- params.set("tags",tag.name+" rating:g "+(extra||"")+" order:score");
- params.set("limit","40");
- return fetch(host+"/posts.json?"+params.toString(),{headers:{Accept:"application/json"},credentials:"omit",cache:"force-cache"})
-  .then(function(response){if(!response.ok)throw new Error("Danbooru API HTTP "+response.status);return response.json()})
-  .then(function(data){return Array.isArray(data)?data:[]});
+var primePromise=null;
+function primeDanbooruConnection(){
+ if(!primePromise){
+  primePromise=fetch(API+"/",{mode:"no-cors",cache:"no-store",credentials:"omit"})
+   .then(function(){return true},function(){primePromise=null;return false});
+ }
+ return primePromise;
 }
-function getPostsForTag(tag,extra){
- return requestSamplesForTag(tag,extra,API).catch(function(){
-  return requestSamplesForTag(tag,extra,"https://safebooru.donmai.us");
- });
+async function dFetch(path){
+ await primeDanbooruConnection();
+ var response=await fetch(API+path,{cache:"no-store",credentials:"omit"});
+ if(!response.ok)throw new Error("Danbooru API HTTP "+response.status);
+ var text=await response.text();
+ if(text.charAt(0)!=="["&&text.charAt(0)!=="{")throw new Error("Danbooru API returned non-JSON");
+ return JSON.parse(text);
 }
-function cleanSamplePosts(posts){
- var seen={},usable=(posts||[]).filter(function(post){
-  if(!imageCandidates(post,true).length)return false;
-  if(post.is_deleted||post.is_pending)return false;
-  if(post.rating&&post.rating!=="g")return false;
-  if(post.file_ext&&["jpg","jpeg","png","gif","webp","avif"].indexOf(String(post.file_ext).toLowerCase())<0)return false;
-  if(post.image_width&&post.image_width<320)return false;
-  if(post.image_height&&post.image_height<320)return false;
+function postIsSafe(post){return !post.rating||post.rating==="g"}
+function postHasImage(post){return post&&postImageUrls(post,true).length>0&&!post.is_deleted&&!post.is_pending}
+function uniquePosts(posts){
+ var seen={};
+ return (posts||[]).filter(function(post){
+  if(!postHasImage(post)||!postIsSafe(post))return false;
   var key=post.md5||post.id;if(seen[key])return false;seen[key]=true;return true;
  });
- usable.sort(function(a,b){return sampleQuality(b)-sampleQuality(a)});
- return usable;
+}
+function examplePostIds(body){
+ var text=String(body||""),start=-1,end=text.length;
+ var heading=/h[1-6]\.\s*Examples?\b/i.exec(text);
+ if(heading){
+  start=heading.index;
+  var rest=text.slice(start+heading[0].length),next=/\nh[1-6]\.\s/.exec(rest);
+  if(next)end=start+heading[0].length+next.index;
+ }
+ var section=start>=0?text.slice(start,end):"";
+ var ids=[],match,re=/post\s*#(\d+)/gi;
+ while((match=re.exec(section))&&ids.length<8){if(ids.indexOf(match[1])===-1)ids.push(match[1])}
+ return ids;
+}
+async function fetchWikiExamplePosts(tag){
+ var ids=examplePostIds(tag.wikiDesc||(tag.meta&&tag.meta.wikiDesc));
+ if(!ids.length){
+  try{
+   var params=new URLSearchParams();params.set("search[title]",tag.name);params.set("limit","1");
+   var pages=await dFetch("/wiki_pages.json?"+params.toString());
+   if(pages.length&&pages[0].body)ids=examplePostIds(pages[0].body);
+  }catch(e){}
+ }
+ if(!ids.length)return [];
+ try{
+  var posts=await dFetch("/posts.json?tags="+encodeURIComponent("id:"+ids.join(","))+"&limit="+ids.length);
+  var safe=uniquePosts(posts);
+  var map={};safe.forEach(function(post){map[String(post.id)]=post});
+  return ids.map(function(id){return map[String(id)]}).filter(Boolean).slice(0,4);
+ }catch(e){return []}
+}
+async function fetchScoredPosts(tag,requireFullBody){
+ var params=new URLSearchParams();
+ params.set("tags",tag.name+" rating:g "+(requireFullBody?"full_body ":"")+"order:score");
+ params.set("limit","40");
+ try{return await dFetch("/posts.json?"+params.toString())}catch(e){return []}
+}
+async function findSamplePosts(tag){
+ var wikiPosts=await fetchWikiExamplePosts(tag);
+ if(wikiPosts.length)return {posts:wikiPosts,source:"wiki"};
+ var fullBody=uniquePosts(await fetchScoredPosts(tag,true));
+ fullBody.sort(function(a,b){return sampleQuality(b)-sampleQuality(a)});
+ if(fullBody.length>=3)return {posts:fullBody.slice(0,4),source:"full_body"};
+ var ordinary=uniquePosts(await fetchScoredPosts(tag,false));
+ var seen={};var combined=fullBody.concat(ordinary).filter(function(post){var key=post.md5||post.id;if(seen[key])return false;seen[key]=true;return true});
+ combined.sort(function(a,b){return sampleQuality(b)-sampleQuality(a)});
+ return {posts:combined.slice(0,4),source:"posts"};
 }
 function pumpSampleQueue(){
  while(activeSamples<2&&sampleQueue.length){
   (function(task){
    activeSamples++;
-   getPostsForTag(task.tag,"full_body")
-    .then(function(fullBodyPosts){
-     var fullBody=cleanSamplePosts(fullBodyPosts);
-     if(fullBody.length>=4)return fullBody;
-     return getPostsForTag(task.tag,"").then(function(allPosts){
-      var merged=fullBody.concat(cleanSamplePosts(allPosts)),seen={};
-      var unique=merged.filter(function(post){var key=post.md5||post.id;if(seen[key])return false;seen[key]=true;return true});
-      unique.sort(function(a,b){return sampleQuality(b)-sampleQuality(a)});
-      return unique;
-     });
-    })
-    .then(function(posts){task.resolve(posts.slice(0,8))})
-    .catch(function(){task.resolve([])})
+   findSamplePosts(task.tag).then(task.resolve).catch(function(){task.resolve({posts:[],source:"unavailable"})})
     .finally(function(){activeSamples--;pumpSampleQueue()});
   })(sampleQueue.shift());
  }
@@ -507,26 +553,13 @@ function fetchSamples(tag){
  sampleCache[tag.name]=new Promise(function(resolve){sampleQueue.push({tag:tag,resolve:resolve});pumpSampleQueue()});
  return sampleCache[tag.name];
 }
-function imageMarkup(post,large,alt,extraClass){
- var urls=imageCandidates(post,large);if(!urls.length)return "";
- return '<img class="'+(extraClass||"")+'" src="'+esc(urls[0])+'" data-fallbacks="'+esc(JSON.stringify(urls.slice(1)))+'" alt="'+esc(alt||"Danbooru sample")+'" loading="lazy" referrerpolicy="no-referrer">';
+function sampleImgMarkup(post,tag,large){
+ var sources=postImageUrls(post,!!large);
+ if(!sources.length)return "";
+ return '<img src="'+esc(sources[0])+'" data-sources="'+esc(JSON.stringify(sources))+'" data-source-index="0" alt="'+esc(nice(tag.name))+' 예시 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
 }
-function bindImageFallbacks(root){
- Array.from(root.querySelectorAll("img[data-fallbacks]")).forEach(function(img){
-  var rest=[];try{rest=JSON.parse(img.getAttribute("data-fallbacks")||"[]")}catch(e){}
-  var index=0;
-  img.onerror=function(){
-   if(index<rest.length){img.src=rest[index++];return}
-   var holder=img.closest(".sample-shot,.card-preview,.preview");
-   if(holder)holder.innerHTML='<span class="no-image">이미지를 불러올 수 없습니다</span>';
-  };
- });
-}
-function renderCardSample(el,post,tag){
- if(!post){el.innerHTML='<span class="no-image">대표 이미지 없음</span>';return}
- var markup=imageMarkup(post,false,nice(tag.name)+" 예시 이미지");
- if(!markup){el.innerHTML='<span class="no-image">대표 이미지 없음</span>';return}
- el.innerHTML=markup;bindImageFallbacks(el);
+function bindSampleImageFallbacks(root){
+ Array.from(root.querySelectorAll("img[data-sources]")).forEach(function(img){img.onerror=function(){previewImgErr(img)}});
 }
 var tagNameTranslationCache={};
 function observeCardPreviews(){
@@ -535,53 +568,89 @@ function observeCardPreviews(){
  var load=function(el){
   if(el.dataset.requested)return;el.dataset.requested="1";
   var tag=allTags.find(function(t){return t.name===el.dataset.preview});if(!tag)return;
-  var card=el.closest(".tag-card"),guide=describeTag(tag);
+  var guide=describeTag(tag),card=el.closest(".tag-card");
   if(guide.source==="분류 정보 기반 안내"&&!tagNameTranslationCache[tag.name])tagNameTranslationCache[tag.name]=translateEnglish(nice(tag.name));
   if(tagNameTranslationCache[tag.name])tagNameTranslationCache[tag.name].then(function(koreanName){
    if(koreanName&&card&&document.body.contains(card)){var label=card.querySelector(".tag-ko");if(label)label.textContent=koreanName}
   });
-  fetchSamples(tag).then(function(posts){renderCardSample(el,posts[0],tag)}).catch(function(){el.innerHTML='<span class="no-image">이미지 조회 실패</span>'});
+  fetchSamples(tag).then(function(result){
+   var post=result.posts&&result.posts[0],markup=post&&sampleImgMarkup(post,tag,false);
+   el.innerHTML=markup||'<span class="no-image">대표 이미지 없음</span>';
+   bindSampleImageFallbacks(el);
+  }).catch(function(){el.innerHTML='<span class="no-image">이미지 조회 실패</span>'});
  };
  if("IntersectionObserver" in window){
-  previewObserver=new IntersectionObserver(function(entries,observer){entries.forEach(function(entry){if(entry.isIntersecting){observer.unobserve(entry.target);load(entry.target);}});},{rootMargin:"320px 0px"});
+  previewObserver=new IntersectionObserver(function(entries,observer){entries.forEach(function(entry){if(entry.isIntersecting){observer.unobserve(entry.target);load(entry.target)}});},{rootMargin:"320px 0px"});
   cards.forEach(function(el){previewObserver.observe(el)});
  }else cards.slice(0,18).forEach(load);
 }
-function detailMarkup(tag,posts,guide,wikiKo,wikiEn){
- posts=Array.isArray(posts)?posts:[];
- var aliases=tag.aliases.length?tag.aliases.map(function(a){return '<span class="chip">'+esc(nice(a))+'</span>'}).join(""):'<span class="field-value">등록된 별칭 없음</span>';
- var confidence=Math.round(tag.confidence*100);
- var keywords=(guide.keywords||[]).map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("");
- var images=posts.map(function(post){
-  var src=previewImage(post,true);if(!src)return "";
-  var score=Number(post.score||0);
-  return '<a class="sample-shot" href="'+API+'/posts/'+encodeURIComponent(post.id)+'" target="_blank" rel="noreferrer" title="Danbooru 게시물 '+esc(post.id)+' 열기"><img loading="lazy" src="'+esc(src)+'" alt="'+esc(nice(tag.name))+' 태그가 붙은 예시 게시물" referrerpolicy="strict-origin-when-cross-origin"><span>★ '+score+'</span></a>';
+function getRelatedTags(tag){
+ var found=[],seen={};
+ function add(name){
+  var key=String(name||"").trim().replace(/\s+/g,"_");
+  if(!key||key===tag.name||seen[key])return;
+  var related=allTags.find(function(item){return item.name===key});
+  if(related){seen[key]=true;found.push(related)}
+ }
+ (tag.parents||[]).forEach(add);
+ var parents=tag.parents||[];
+ if(found.length<6&&parents.length){
+  allTags.forEach(function(candidate){
+   if(found.length>=12)return;
+   if(candidate.name===tag.name||candidate.slot!==tag.slot)return;
+   if((candidate.parents||[]).some(function(parent){return parents.indexOf(parent)!==-1}))add(candidate.name);
+  });
+ }
+ if(found.length<6){
+  var root=tag.name.split("_").slice(-1)[0];
+  allTags.forEach(function(candidate){
+   if(found.length>=10)return;
+   if(candidate.name===tag.name||candidate.slot!==tag.slot)return;
+   if(candidate.name.split("_").indexOf(root)!==-1)add(candidate.name);
+  });
+ }
+ return found.slice(0,8);
+}
+function detailMarkup(tag,result,guide){
+ var posts=result&&result.posts?result.posts:[];
+ var related=getRelatedTags(tag);
+ var gallery=posts.map(function(post){
+  var image=sampleImgMarkup(post,tag,true);
+  if(!image)return "";
+  return '<a class="sample-shot" href="'+API+'/posts/'+encodeURIComponent(post.id)+'" target="_blank" rel="noreferrer" title="원본 게시물 열기">'+image+'</a>';
  }).filter(Boolean).join("");
- var wiki=wikiKo?'<div class="field"><span class="field-label">DANBOORU WIKI 설명</span><div class="field-value">'+esc(wikiKo)+'</div><div class="explain-source">Danbooru Wiki 원문을 한국어로 자동 번역</div>'+(wikiEn?'<details class="wiki-box"><summary>영어 원문 보기</summary><p>'+esc(wikiEn)+'</p></details>':"")+'</div>':"";
- var gallery=images?'<div class="sample-title">실제 게시물 예시 · 점수순</div><div class="sample-note">모두 이 태그가 실제로 지정된 Danbooru 게시물입니다. 이미지를 누르면 원본 게시물을 확인할 수 있습니다.</div><div class="sample-gallery">'+images+'</div>':'<div class="preview"><span class="preview-placeholder">조건에 맞는 일반 등급 이미지 없음</span></div>';
- return '<div class="inspect-title">TAG DETAILS</div>'+gallery+'<div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name)+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(guide.description)+'</div><div class="explain-source">'+esc(guide.source)+'</div></div><div class="inspect-fields"><div class="field"><span class="field-label">의상 분류</span><div class="field-value">'+esc(categoryName(tag.slot))+' · '+esc(tag.slot)+'</div></div><div class="field"><span class="field-label">게시물 수</span><div class="field-value">'+num(tag.postCount)+' posts</div></div><div class="field"><span class="field-label">분류 신뢰도</span><div class="field-value confidence"><span class="dot '+(confidence<80?"low":"")+'"></span>'+confidence+'% · '+(tag.status==="approved"?"승인됨":"검토 필요")+'</div></div><div class="field"><span class="field-label">설명 키워드</span><div class="chips">'+(keywords||'<span class="field-value">—</span>')+'</div></div><div class="field"><span class="field-label">별칭</span><div class="chips">'+aliases+'</div></div>'+wiki+'</div><div class="actions"><button class="action primary" id="copyTag">태그 복사</button><a class="action" href="'+API+'/tags/'+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">Danbooru 태그 ↗</a></div><div class="actions"><a class="action" href="'+API+'/posts?tags='+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">이 태그 게시물 ↗</a></div></div>';
+ var relatedHtml=related.length?related.map(function(item){return '<button class="chip related-chip" type="button" data-related="'+esc(item.name)+'">'+esc(item.krTag||nice(item.name))+'</button>'}).join(""):'<span class="field-value">연관 태그가 아직 등록되지 않았습니다.</span>';
+ var aliasHtml=(tag.aliases||[]).length?tag.aliases.slice(0,8).map(function(alias){return '<span class="chip">'+esc(nice(alias))+'</span>'}).join(""):'<span class="field-value">등록된 별칭 없음</span>';
+ var description=guide.description||tag.krDesc||"의상 관련 태그입니다.";
+ var source=result&&result.source==="wiki"?"Danbooru Wiki에 등록된 대표 예시":"해당 태그의 고득점 게시물 예시";
+ return '<div class="inspect-title">TAG DETAILS</div>'+
+  (gallery?'<div class="sample-title">대표 이미지 예시</div><div class="sample-note">'+esc(source)+' · 이미지를 누르면 원본 게시물로 이동합니다.</div><div class="sample-gallery">'+gallery+'</div>':'<div class="preview"><span class="preview-placeholder">관련 예시 이미지를 찾지 못했습니다</span></div>')+
+  '<div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name||nice(tag.name))+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div>'+
+  '<div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(description)+'</div></div>'+
+  '<div class="inspect-fields"><div class="field"><span class="field-label">의상 분류</span><div class="field-value">'+esc(categoryName(tag.slot))+'</div></div>'+
+  '<div class="field"><span class="field-label">연관 태그</span><div class="chips">'+relatedHtml+'</div></div>'+
+  '<div class="field"><span class="field-label">별칭</span><div class="chips">'+aliasHtml+'</div></div></div>'+
+  '<div class="actions"><button class="action primary" id="copyTag">태그 복사</button><a class="action" href="'+API+'/tags/'+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">Danbooru 태그 ↗</a></div>'+
+  '<div class="actions"><a class="action" href="'+API+'/posts?tags='+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">이 태그 게시물 ↗</a></div></div>';
 }
 var selectionVersion=0;
 async function selectTag(tag){
  selectedTag=tag;var thisSelection=++selectionVersion;renderList();
  var guide=describeTag(tag);
- var loading='<div class="inspect-title">TAG DETAILS</div><div class="preview"><span class="preview-placeholder">LOADING</span></div><div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name)+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(guide.description)+'</div></div><div class="status">태그가 실제로 붙은 고득점 이미지들을 찾는 중…</div></div>';
+ var loading='<div class="inspect-title">TAG DETAILS</div><div class="preview"><span class="preview-placeholder">LOADING</span></div><div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name)+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(guide.description)+'</div></div><div class="status">태그별 대표 예시를 찾는 중…</div></div>';
  byId("inspector").innerHTML=loading;byId("mobileInspector").innerHTML=loading;
- var results=await Promise.all([fetchSamples(tag),fetchWikiDescription(tag)]);
- var posts=results[0],wikiEn=results[1],wikiKo="";
- if(wikiEn)wikiKo=await translateEnglish(wikiEn);
+ var result=await fetchSamples(tag);
  if(thisSelection!==selectionVersion)return;
- var finalGuide=guide;
- if(!guide||guide.source==="분류 정보 기반 안내"){
-  var translatedName=await translateEnglish(nice(tag.name));
-  if(translatedName&&translatedName.length<90)finalGuide.name=translatedName;
-  if(!wikiKo&&translatedName)finalGuide.description="이 태그는 '"+translatedName+"'을 뜻합니다. 아래 예시 이미지에서 실제로 묘사되는 의복의 형태를 확인할 수 있습니다.";
- }
- if(thisSelection!==selectionVersion)return;
- var content=detailMarkup(tag,posts,finalGuide,wikiKo,wikiEn);
+ var content=detailMarkup(tag,result,guide);
  byId("inspector").innerHTML=content;byId("mobileInspector").innerHTML=content;
  [byId("inspector"),byId("mobileInspector")].forEach(function(root){
-  var button=root.querySelector("#copyTag");if(button)button.addEventListener("click",function(){var done=function(){button.textContent="복사 완료"};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tag.name).then(done).catch(function(){button.textContent="복사 실패"})}else{var input=document.createElement("textarea");input.value=tag.name;document.body.appendChild(input);input.select();try{document.execCommand("copy");done()}catch(e){button.textContent="복사 실패"}input.remove()}});
+  bindSampleImageFallbacks(root);
+  var button=root.querySelector("#copyTag");if(button)button.addEventListener("click",function(){
+   var done=function(){button.textContent="복사 완료"};
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tag.name).then(done).catch(function(){button.textContent="복사 실패"});
+   else{var input=document.createElement("textarea");input.value=tag.name;document.body.appendChild(input);input.select();try{document.execCommand("copy");done()}catch(e){button.textContent="복사 실패"}input.remove()}
+  });
+  root.querySelectorAll("[data-related]").forEach(function(node){node.addEventListener("click",function(){var related=allTags.find(function(item){return item.name===node.dataset.related});if(related)selectTag(related)})});
  });
 }
 async function fetchTextDataset(url){
