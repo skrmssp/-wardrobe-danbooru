@@ -34,11 +34,11 @@
 </head>
 <body>
 <header class="topbar"><div class="logo">WARDROBE<small>DANBOORU CLOTHING INDEX</small></div><div class="topmeta">TAG EXPLORER · TAXONOMY BROWSER</div></header>
-<section class="hero"><div class="kicker">CLOTHING TAGS / TAXONOMY / VISUAL REFERENCE</div><h1>Find the exact clothing tag.</h1><p>Danbooru 의상 태그를 분류별로 탐색하고, 태그명·별칭·게시물 수·대표 이미지를 확인하세요.</p><form class="searchrow" id="searchForm"><div class="searchbox"><input id="query" type="search" autocomplete="off" placeholder="한국어 검색 · 예: 판타지, 학교, 갑옷, 드레스 / 영어 태그"><button type="submit">SEARCH ↗</button></div><select id="sort" class="sort" aria-label="정렬"><option value="popular">게시물 수 많은 순</option><option value="alpha">태그 이름 가나다순</option><option value="alpha-desc">태그 이름 역순</option><option value="confidence">분류 신뢰도 높은 순</option></select></form><div class="content-sub" style="margin-top:8px">한국어 테마 검색은 해당 분위기와 연관된 실제 의상 태그로 확장됩니다.</div></section>
-<div class="sourcebar"><div class="stat">분류 데이터 <strong id="totalStat">불러오는 중</strong></div><div class="stat">색상 변형 제외 <strong>기본 태그 중심</strong></div><div class="stat">원본 태그 스냅샷 <strong>2026-10-02</strong></div><div class="stat" id="loadStat">데이터 연결 중…</div></div>
+<section class="hero"><div class="kicker">CLOTHING TAGS / TAXONOMY / VISUAL REFERENCE</div><h1>Find the exact clothing tag.</h1><p>Danbooru 의상 태그를 분류별로 탐색하고, 태그명·별칭·게시물 수·대표 이미지를 확인하세요.</p><form class="searchrow" id="searchForm"><div class="searchbox"><input id="query" type="search" autocomplete="off" placeholder="한국어로 태그·의상·분위기를 검색하세요 · 예: 로브, 바다, 겨울, 마법사"><button type="submit">SEARCH ↗</button></div></form><div class="content-sub" style="margin-top:8px">태그 이름을 몰라도 소재·장소·계절·직업·장르 같은 말로 관련 의상을 찾을 수 있습니다.</div></section>
+
 <main class="shell">
 <aside class="sidebar"><div class="side-title">CLOTHING CATEGORIES</div><div class="side-note">분류를 선택해 해당 태그 전체를 확인하세요.</div><div class="cats" id="cats"></div></aside>
-<section class="content"><div class="content-head"><div><h2 id="heading">전체 의상 태그</h2><div class="content-sub" id="subheading">분류 데이터베이스를 불러오고 있습니다.</div></div><div class="result-count" id="count"></div></div><div class="filters"><button class="filter active" data-status="all">전체 분류</button><button class="filter" data-status="approved">승인됨</button><button class="filter" data-status="needs_review">검토 필요</button></div><div class="cards" id="cards"></div><div class="status" id="status" role="status">태그 분류 데이터를 불러오고 있습니다. 처음 접속하면 데이터 파일을 내려받습니다.</div><div class="pager" id="pager"></div><div id="mobileInspector" class="mobile-inspector"></div></section>
+<section class="content"><div class="content-head"><div><h2 id="heading">전체 의상 태그</h2><div class="content-sub" id="subheading">분류 데이터베이스를 불러오고 있습니다.</div></div></div><div class="cards" id="cards"></div><div class="status" id="status" role="status">태그 분류 데이터를 불러오고 있습니다. 처음 접속하면 데이터 파일을 내려받습니다.</div><div class="pager" id="pager"></div><div id="mobileInspector" class="mobile-inspector"></div></section>
 <aside class="inspector" id="inspector"><div class="inspect-title">TAG DETAILS</div><div class="inspect-empty">태그를 선택하면 Danbooru 대표 이미지, 분류 정보, 별칭과 원본 링크가 표시됩니다.</div></aside>
 </main>
 <footer class="footnote">
@@ -49,6 +49,7 @@ Danbooru의 공식 태그 카테고리는 General·Artist·Copyright·Character�
 (function(){
 "use strict";
 var DATA_URL="https://huggingface.co/datasets/Mexes/danbooru-tag-taxonomy/resolve/main/tags.csv?download=true";
+var ATTIRE_URL="https://huggingface.co/datasets/deepghs/tags_meta/resolve/main/attire_detailed.csv?download=true";
 var API="https://danbooru.donmai.us";
 var SLOT=[
  {id:"all",name:"전체 의상",en:"ALL CLOTHING"},
@@ -62,7 +63,7 @@ var SLOT=[
  {id:"footwear",name:"발·신발",en:"FOOTWEAR"},
  {id:"accents",name:"장신구·의복 디테일",en:"ACCENTS"}
 ];
-var allTags=[],filtered=[],selectedSlot="all",selectedStatus="all",page=1,pageSize=72,selectedTag=null,searchTimer=null;
+var allTags=[],filtered=[],selectedSlot="all",page=1,pageSize=72,selectedTag=null,searchTimer=null,searchVersion=0,attireMetaByName={};
 function byId(id){return document.getElementById(id)}
 function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function nice(value){return String(value||"").replace(/_/g," ")}
@@ -84,13 +85,47 @@ function parseCSV(text){
   var o={};headers.forEach(function(h,i){o[h]=r[i]||""});return o
  });
 }
-function normalise(row){
- var aliases=[],raw=String(row.aliases||"").trim();
- try{var parsed=JSON.parse(raw);if(Array.isArray(parsed))aliases=parsed.map(String)}catch(e){
-  aliases=raw.replace(/^\[|\]$/g,"").split(",").map(function(x){return x.trim().replace(/^["']|["']$/g,"")}).filter(Boolean);
- }
- return {name:row.tag||"",aliases:aliases,sourceCategory:row.danbooru_category||"",category:row.category||"",slot:row.subcategory||"unclassified",confidence:Number(row.confidence||0),status:row.status||"needs_review",postCount:Number(row.post_count||0)}
+function parseArray(value){
+ if(Array.isArray(value))return value.map(String);
+ var raw=String(value||"").trim();if(!raw)return [];
+ try{var parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed.map(String)}catch(e){}
+ return raw.replace(/^\\[|\\]$/g,"").split(",").map(function(x){return x.trim().replace(/^["']|["']$/g,"")}).filter(Boolean);
 }
+function truthy(value){return value===true||String(value||"").toLowerCase()==="true"||String(value||"")==="1"}
+function normalise(row){
+ return {name:row.tag||"",aliases:parseArray(row.aliases),sourceCategory:row.danbooru_category||"",category:row.category||"",slot:row.subcategory||"unclassified",confidence:Number(row.confidence||0),status:row.status||"needs_review",postCount:Number(row.post_count||0),meta:null};
+}
+function slotFromPosition(position){
+ var p=String(position||"").toLowerCase();
+ if(p.indexOf("full")!==-1)return "outfit";
+ if(p.indexOf("upper")!==-1||p.indexOf("arm")!==-1||p.indexOf("hand")!==-1)return "top";
+ if(p.indexOf("lower")!==-1||p.indexOf("leg")!==-1)return "bottom";
+ if(p.indexOf("head")!==-1||p.indexOf("hair")!==-1)return "headwear";
+ if(p.indexOf("foot")!==-1)return "footwear";
+ if(p.indexOf("neck")!==-1||p.indexOf("access")!==-1)return "accents";
+ return "unclassified";
+}
+function normaliseAttire(row){
+ return {name:row.name||"",aliases:parseArray(row.aliases),otherNames:parseArray(row.other_names),parents:parseArray(row.parents),krTag:String(row.kr_tag||"").trim(),krDesc:String(row.kr_desc||"").trim(),wikiDesc:String(row.wiki_desc||"").trim(),enDesc:String(row.en_desc||"").trim(),colorRelated:truthy(row.attire_is_color_related),isAttire:truthy(row.is_attire),sourceCategory:String(row.category||""),position:String(row.attire_position||row.attire_position_t2||row.attire_position_t1||row.attire_position_t0||""),postCount:Number(row.count||0)};
+}
+function cleanWikiSummary(body){
+ var text=String(body||"");
+ var heading=text.search(/h[1-6]\\.\\s/);
+ if(heading>=0)text=text.slice(0,heading);
+ text=text.replace(/\\[\\[([^|\\]]+)\\|([^\\]]+)\\]\\]/g,"$2").replace(/\\[\\[([^\\]]+)\\]\\]/g,"$1");
+ text=text.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g,"$1").replace(/\\{\\{[^}]*\\}\\}/g,"").replace(/'''|''/g,"");
+ text=text.replace(/!post\\s+#\\d+/gi,"").replace(/\\s+/g," ").trim();
+ return text.slice(0,420);
+}
+function attachAttireMeta(tag,meta){
+ if(!meta)return tag;
+ tag.meta=meta;tag.krTag=meta.krTag||"";tag.krDesc=meta.krDesc||"";tag.wikiDesc=meta.wikiDesc||"";
+ tag.otherNames=meta.otherNames||[];tag.parents=meta.parents||[];
+ tag.aliases=Array.from(new Set((tag.aliases||[]).concat(meta.aliases||[])));
+ tag.colorRelated=!!meta.colorRelated;
+ return tag;
+}
+
 
 var EXACT_KO={
  shirt:{name:"셔츠",desc:"앞여밈과 칼라가 있는 기본 상의입니다. 단추가 달린 긴팔·반팔 셔츠 모두 포함하며, 티셔츠와는 구분됩니다."},
