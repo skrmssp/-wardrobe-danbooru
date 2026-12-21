@@ -7,7 +7,7 @@
 <title>WARDROBE — Danbooru Clothing Index</title>
 <style>
 :root{color-scheme:dark;--bg:#111317;--surface:#191c22;--surface2:#20242b;--surface3:#292e37;--border:#323843;--muted:#929ba8;--text:#eef0f3;--gold:#c9aa7d;--gold2:#e3c69a;--green:#91b7a0;--red:#c88d83}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,"Noto Sans KR",system-ui,sans-serif}button,input,select{font:inherit}button{color:inherit;cursor:pointer}.topbar{height:64px;background:#17191e;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:22px;position:sticky;top:0;z-index:10}.logo{font:700 18px Georgia,serif;letter-spacing:.2em}.logo small{display:block;color:var(--muted);font:9px system-ui;letter-spacing:.22em;margin-top:3px}.topmeta{margin-left:auto;color:var(--muted);font-size:11px}.hero{max-width:1680px;margin:auto;padding:34px 28px 22px}.kicker{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em}.hero h1{font:400 clamp(27px,3.6vw,40px)/1.15 Georgia,serif;margin:8px 0}.hero p{margin:0 0 20px;color:var(--muted);font-size:13px}.searchrow{display:flex;gap:9px;max-width:930px}.searchbox{display:flex;flex:1;min-width:0;border:1px solid #454c58;background:var(--surface);border-radius:6px;overflow:hidden}.searchbox:focus-within{border-color:var(--gold)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:14px 16px;color:var(--text)}.searchbox button{border:0;border-left:1px solid var(--border);background:var(--surface3);padding:0 20px;color:var(--gold2);font-weight:700;font-size:11px;letter-spacing:.08em}.sort{border:1px solid var(--border);background:var(--surface);border-radius:6px;padding:0 12px;color:#cbd0d7}.sourcebar{max-width:1680px;margin:auto;padding:0 28px 18px;display:flex;gap:8px;flex-wrap:wrap}.stat{border:1px solid var(--border);background:var(--surface);border-radius:4px;padding:7px 10px;color:#b8c0cb;font-size:11px}.stat strong{color:var(--gold2);font-weight:700}.shell{max-width:1680px;margin:0 auto;padding:0 28px 30px;display:grid;grid-template-columns:225px minmax(0,1fr) 325px;gap:18px;align-items:start}.sidebar,.inspector{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden}.side-title,.inspect-title{padding:14px 15px;border-bottom:1px solid var(--border);font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}.side-note{padding:10px 14px 3px;color:#798391;font-size:10px}.cats{padding:7px}.cat{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 10px;border:0;background:transparent;border-radius:4px;color:#b9c0c9;font-size:12px}.cat:hover,.cat.active{background:#2a2f38;color:#fff}.cat.active{box-shadow:inset 2px 0 var(--gold)}.cat-count{color:#78818e;font-size:10px;font-variant-numeric:tabular-nums}.cat.active .cat-count{color:var(--gold2)}.content{min-width:0}.content-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 14px}.content-head h2{font:400 22px Georgia,serif;margin:0}.content-sub{color:var(--muted);font-size:11px;margin-top:3px}.result-count{color:var(--muted);font-size:11px;white-space:nowrap}.filters{display:flex;align-items:center;gap:7px;margin-bottom:13px;flex-wrap:wrap}.filter{padding:6px 9px;border:1px solid var(--border);background:transparent;border-radius:4px;color:#aeb6c0;font-size:10px}.filter.active{background:#303640;color:var(--gold2);border-color:#5a5142}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,"Noto Sans KR",system-ui,sans-serif}button,input,select{font:inherit}button{color:inherit;cursor:pointer}.topbar{height:64px;background:#17191e;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:22px;position:sticky;top:0;z-index:10}.logo{font:700 18px Georgia,serif;letter-spacing:.2em}.logo small{display:block;color:var(--muted);font:9px system-ui;letter-spacing:.22em;margin-top:3px}.topmeta{margin-left:auto;color:var(--muted);font-size:11px}.hero{max-width:1680px;margin:auto;padding:34px 28px 22px}.kicker{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em}.hero h1{font:400 clamp(27px,3.6vw,40px)/1.15 Georgia,serif;margin:8px 0}.hero p{margin:0 0 20px;color:var(--muted);font-size:13px}.searchrow{display:flex;gap:9px;max-width:930px}.searchbox{display:flex;flex:1;min-width:0;border:1px solid #454c58;background:var(--surface);border-radius:6px;overflow:hidden}.searchbox:focus-within{border-color:var(--gold)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:14px 16px;color:var(--text)}.searchbox button{border:0;border-left:1px solid var(--border);background:var(--surface3);padding:0 20px;color:var(--gold2);font-weight:700;font-size:11px;letter-spacing:.08em}.sourcebar{max-width:1680px;margin:auto;padding:0 28px 18px;display:flex;gap:8px;flex-wrap:wrap}.stat{border:1px solid var(--border);background:var(--surface);border-radius:4px;padding:7px 10px;color:#b8c0cb;font-size:11px}.stat strong{color:var(--gold2);font-weight:700}.shell{max-width:1680px;margin:0 auto;padding:0 28px 30px;display:grid;grid-template-columns:225px minmax(0,1fr) 325px;gap:18px;align-items:start}.sidebar,.inspector{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden}.side-title,.inspect-title{padding:14px 15px;border-bottom:1px solid var(--border);font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}.side-note{padding:10px 14px 3px;color:#798391;font-size:10px}.cats{padding:7px}.cat{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 10px;border:0;background:transparent;border-radius:4px;color:#b9c0c9;font-size:12px}.cat:hover,.cat.active{background:#2a2f38;color:#fff}.cat.active{box-shadow:inset 2px 0 var(--gold)}.cat-count{color:#78818e;font-size:10px;font-variant-numeric:tabular-nums}.cat.active .cat-count{color:var(--gold2)}.content{min-width:0}.content-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 14px}.content-head h2{font:400 22px Georgia,serif;margin:0}.content-sub{color:var(--muted);font-size:11px;margin-top:3px}.filter{padding:6px 9px;border:1px solid var(--border);background:transparent;border-radius:4px;color:#aeb6c0;font-size:10px}.filter.active{background:#303640;color:var(--gold2);border-color:#5a5142}
 .sample-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px;background:#1c2027}
 .sample-shot{position:relative;display:block;min-width:0;height:142px;overflow:hidden;border:1px solid var(--border);border-radius:4px;background:#282e37}
 .sample-shot img{width:100%;height:100%;display:block;object-fit:contain;background:#20242b}
@@ -29,12 +29,12 @@
 .wiki-box{border-top:1px solid var(--border);padding:11px 0;color:#aab2bd;font-size:11px;line-height:1.6}
 .wiki-box summary{cursor:pointer;color:var(--gold2);font-size:10px}
 @media(max-width:680px){.card-preview{height:105px;margin:-10px -10px 9px}.tag-summary{-webkit-line-clamp:3}}
-.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px 0}.pager button{border:1px solid var(--border);background:var(--surface2);padding:8px 13px;border-radius:4px;font-size:11px}.pager button:disabled{opacity:.35;cursor:not-allowed}.pager span{font-size:11px;color:var(--muted)}.status{padding:18px 5px;color:var(--muted);font-size:12px}.error{color:#e3a79b}.inspector{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#5a5142 #191c22}.inspector::-webkit-scrollbar{width:8px}.inspector::-webkit-scrollbar-track{background:#191c22}.inspector::-webkit-scrollbar-thumb{background:#5a5142;border-radius:8px}.inspect-empty{padding:20px 16px;color:var(--muted);font-size:12px}.preview{height:250px;background:#232831;display:flex;align-items:center;justify-content:center;overflow:hidden}.preview img{width:100%;height:100%;object-fit:contain}.preview-placeholder{color:#6f7886;font:30px Georgia,serif}.inspect-body{padding:16px}.inspect-name{font:400 23px/1.2 Georgia,serif;margin:0 0 5px;overflow-wrap:anywhere}.inspect-raw{font-size:10px;color:#8993a0;overflow-wrap:anywhere}.inspect-fields{margin-top:15px}.field{border-top:1px solid var(--border);padding:11px 0}.field-label{display:block;color:var(--gold);font-size:9px;letter-spacing:.16em;margin-bottom:5px}.field-value{font-size:12px;color:#c6cbd2;overflow-wrap:anywhere}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{border:1px solid var(--border);background:#232831;border-radius:3px;padding:4px 6px;color:#c5ccd5;font-size:10px}.confidence{display:inline-flex;align-items:center;gap:5px}.dot{width:6px;height:6px;border-radius:50%;background:var(--green)}.dot.low{background:#d29a83}.actions{display:flex;gap:7px;margin-top:14px}.action{flex:1;padding:9px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface3);font-size:10px;text-align:center;text-decoration:none;color:var(--text)}.action.primary{background:var(--gold);border-color:var(--gold);color:#17191d;font-weight:700}.mobile-inspector{display:none}.footnote{max-width:1680px;margin:0 auto;padding:0 28px 34px;color:#77818e;font-size:10px;line-height:1.8}.footnote a{color:var(--gold2)}@media(max-width:1180px){.shell{grid-template-columns:205px minmax(0,1fr)}.inspector{display:none}.mobile-inspector{display:block;margin-top:18px}}@media(max-width:680px){.topbar{height:56px;padding:0 16px}.topmeta{display:none}.hero{padding:25px 16px 18px}.sourcebar{padding:0 16px 14px}.shell{display:block;padding:0 16px 24px}.sidebar{margin-bottom:15px}.cats{display:flex;overflow-x:auto;gap:5px}.cat{width:auto;white-space:nowrap;flex-shrink:0}.side-note{display:none}.cat-count{margin-left:6px}.searchrow{display:block}.sort{margin-top:8px;height:38px;width:100%}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tag-card{min-height:86px;padding:10px}.content-head h2{font-size:20px}.footnote{padding:0 16px 25px}.preview{height:220px}}
+.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px 0}.pager button{border:1px solid var(--border);background:var(--surface2);padding:8px 13px;border-radius:4px;font-size:11px}.pager button:disabled{opacity:.35;cursor:not-allowed}.pager span{font-size:11px;color:var(--muted)}.status{padding:18px 5px;color:var(--muted);font-size:12px}.error{color:#e3a79b}.inspector{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#5a5142 #191c22}.inspector::-webkit-scrollbar{width:8px}.inspector::-webkit-scrollbar-track{background:#191c22}.inspector::-webkit-scrollbar-thumb{background:#5a5142;border-radius:8px}.inspect-empty{padding:20px 16px;color:var(--muted);font-size:12px}.preview{height:250px;background:#232831;display:flex;align-items:center;justify-content:center;overflow:hidden}.preview img{width:100%;height:100%;object-fit:contain}.preview-placeholder{color:#6f7886;font:30px Georgia,serif}.inspect-body{padding:16px}.inspect-name{font:400 23px/1.2 Georgia,serif;margin:0 0 5px;overflow-wrap:anywhere}.inspect-raw{font-size:10px;color:#8993a0;overflow-wrap:anywhere}.inspect-fields{margin-top:15px}.field{border-top:1px solid var(--border);padding:11px 0}.field-label{display:block;color:var(--gold);font-size:9px;letter-spacing:.16em;margin-bottom:5px}.field-value{font-size:12px;color:#c6cbd2;overflow-wrap:anywhere}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{border:1px solid var(--border);background:#232831;border-radius:3px;padding:4px 6px;color:#c5ccd5;font-size:10px}.actions{display:flex;gap:7px;margin-top:14px}.action{flex:1;padding:9px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface3);font-size:10px;text-align:center;text-decoration:none;color:var(--text)}.action.primary{background:var(--gold);border-color:var(--gold);color:#17191d;font-weight:700}.mobile-inspector{display:none}.footnote{max-width:1680px;margin:0 auto;padding:0 28px 34px;color:#77818e;font-size:10px;line-height:1.8}.footnote a{color:var(--gold2)}@media(max-width:1180px){.shell{grid-template-columns:205px minmax(0,1fr)}.inspector{display:none}.mobile-inspector{display:block;margin-top:18px}}@media(max-width:680px){.topbar{height:56px;padding:0 16px}.topmeta{display:none}.hero{padding:25px 16px 18px}.sourcebar{padding:0 16px 14px}.shell{display:block;padding:0 16px 24px}.sidebar{margin-bottom:15px}.cats{display:flex;overflow-x:auto;gap:5px}.cat{width:auto;white-space:nowrap;flex-shrink:0}.side-note{display:none}.cat-count{margin-left:6px}.searchrow{display:block}.sort{margin-top:8px;height:38px;width:100%}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tag-card{min-height:86px;padding:10px}.content-head h2{font-size:20px}.footnote{padding:0 16px 25px}.preview{height:220px}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="logo">WARDROBE<small>DANBOORU CLOTHING INDEX</small></div><div class="topmeta">TAG EXPLORER · TAXONOMY BROWSER</div></header>
-<section class="hero"><div class="kicker">CLOTHING TAGS / TAXONOMY / VISUAL REFERENCE</div><h1>Find the exact clothing tag.</h1><p>Danbooru 의상 태그를 분류별로 탐색하고, 태그명·별칭·게시물 수·대표 이미지를 확인하세요.</p><form class="searchrow" id="searchForm"><div class="searchbox"><input id="query" type="search" autocomplete="off" placeholder="한국어로 태그·의상·분위기를 검색하세요 · 예: 로브, 바다, 겨울, 마법사"><button type="submit">SEARCH ↗</button></div></form><div class="content-sub" style="margin-top:8px">태그 이름을 몰라도 소재·장소·계절·직업·장르 같은 말로 관련 의상을 찾을 수 있습니다.</div></section>
+<section class="hero"><div class="kicker">CLOTHING TAGS / TAXONOMY / VISUAL REFERENCE</div><h1>Find the exact clothing tag.</h1><p>Danbooru 의상 태그를 한국어 뜻과 대표 이미지로 탐색하고, 분위기나 상황을 자연스럽게 검색하세요.</p><form class="searchrow" id="searchForm"><div class="searchbox"><input id="query" type="search" autocomplete="off" placeholder="한국어로 태그·의상·분위기를 검색하세요 · 예: 로브, 바다, 겨울, 마법사"><button type="submit">SEARCH ↗</button></div></form><div class="content-sub" style="margin-top:8px">태그 이름을 몰라도 소재·장소·계절·직업·장르 같은 말로 관련 의상을 찾을 수 있습니다.</div></section>
 
 <main class="shell">
 <aside class="sidebar"><div class="side-title">CLOTHING CATEGORIES</div><div class="side-note">분류를 선택해 해당 태그 전체를 확인하세요.</div><div class="cats" id="cats"></div></aside>
@@ -540,12 +540,14 @@ async function fetchWikiExamplePosts(tag){
   }catch(e){}
  }
  if(!ids.length)return [];
- try{
-  var posts=await dFetch("/posts.json?tags="+encodeURIComponent("id:"+ids.join(","))+"&limit="+ids.length);
-  var safe=uniquePosts(posts);
-  var map={};safe.forEach(function(post){map[String(post.id)]=post});
-  return ids.map(function(id){return map[String(id)]}).filter(Boolean).slice(0,4);
- }catch(e){return []}
+ var posts=[];
+ try{posts=await dFetch("/posts.json?tags="+encodeURIComponent("id:"+ids.join(","))+"&limit="+ids.length)}catch(e){}
+ if(!posts.length){
+  try{posts=await dFetch("/posts.json?tags="+encodeURIComponent("id:"+ids.join(","))+"&limit="+ids.length,"https://safebooru.donmai.us")}catch(e){}
+ }
+ var safe=uniquePosts(posts);
+ var map={};safe.forEach(function(post){map[String(post.id)]=post});
+ return ids.map(function(id){return map[String(id)]}).filter(Boolean).slice(0,4);
 }
 async function fetchScoredPosts(tag,requireFullBody){
  var params=new URLSearchParams();
@@ -614,32 +616,45 @@ function observeCardPreviews(){
   cards.forEach(function(el){previewObserver.observe(el)});
  }else cards.slice(0,18).forEach(load);
 }
+function getWikiRelatedNames(tag){
+ var body=String(tag.wikiDesc||(tag.meta&&tag.meta.wikiDesc)||""),heading=/h[1-6]\.\s*Related tags\b/i.exec(body);
+ if(!heading)return [];
+ var section=body.slice(heading.index+heading[0].length),next=/\nh[1-6]\.\s/.exec(section);
+ if(next)section=section.slice(0,next.index);
+ var names=[],match,re=/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g;
+ while((match=re.exec(section))&&names.length<30){
+  var name=match[1].trim().replace(/\s+/g,"_");
+  if(name&&names.indexOf(name)===-1)names.push(name);
+ }
+ return names;
+}
 function getRelatedTags(tag){
- var found=[],seen={};
- function add(name){
+ var found=[],scores={},seen={};
+ function add(name,weight){
   var key=String(name||"").trim().replace(/\s+/g,"_");
-  if(!key||key===tag.name||seen[key])return;
+  if(!key||key===tag.name)return;
   var related=allTags.find(function(item){return item.name===key});
-  if(related){seen[key]=true;found.push(related)}
+  if(!related)return;
+  scores[key]=(scores[key]||0)+weight;
+  seen[key]=related;
  }
- (tag.parents||[]).forEach(add);
- var parents=tag.parents||[];
- if(found.length<6&&parents.length){
-  allTags.forEach(function(candidate){
-   if(found.length>=12)return;
-   if(candidate.name===tag.name||candidate.slot!==tag.slot)return;
-   if((candidate.parents||[]).some(function(parent){return parents.indexOf(parent)!==-1}))add(candidate.name);
-  });
- }
- if(found.length<6){
-  var root=tag.name.split("_").slice(-1)[0];
-  allTags.forEach(function(candidate){
-   if(found.length>=10)return;
-   if(candidate.name===tag.name||candidate.slot!==tag.slot)return;
-   if(candidate.name.split("_").indexOf(root)!==-1)add(candidate.name);
-  });
- }
- return found.slice(0,8);
+ getWikiRelatedNames(tag).forEach(function(name,index){add(name,140-index)});
+ (tag.parents||[]).forEach(function(parent){add(parent,0)});
+ var parentSet=tag.parents||[];
+ var baseTokens=tag.name.split("_").filter(Boolean);
+ var baseLast=baseTokens[baseTokens.length-1]||"";
+ allTags.forEach(function(candidate){
+  if(candidate.name===tag.name||candidate.slot!==tag.slot)return;
+  var candidateTokens=candidate.name.split("_").filter(Boolean);
+  var shared=candidateTokens.filter(function(token){return baseTokens.indexOf(token)!==-1}).length;
+  var candidateParents=candidate.parents||[];
+  var sharedParents=candidateParents.filter(function(parent){return parentSet.indexOf(parent)!==-1}).length;
+  var score=shared*22+sharedParents*18;
+  if(baseLast&&candidateTokens.indexOf(baseLast)!==-1)score+=28;
+  if(candidate.name.indexOf(tag.name+"_")===0||tag.name.indexOf(candidate.name+"_")===0)score+=35;
+  if(score>0)add(candidate.name,score);
+ });
+ return Object.keys(scores).sort(function(a,b){return scores[b]-scores[a]}).slice(0,8).map(function(name){return seen[name]});
 }
 function detailMarkup(tag,result,guide){
  var posts=result&&result.posts?result.posts:[];
