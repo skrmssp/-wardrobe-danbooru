@@ -179,7 +179,7 @@ function describeTag(tag){
  words.forEach(function(w){if(MODIFIERS[w]&&modifiers.indexOf(MODIFIERS[w])<0)modifiers.push(MODIFIERS[w])});
  if(rootKey){
   var root=ROOTS[rootKey],label=(modifiers.length?modifiers.join(" ")+" ":"")+root[0];
-  var sentence=(modifiers.length?modifiers.join("·")+" 특징이 더해진 ":"")+root[0]+"을 가리킵니다. "+root[1]+"에 해당하며, 앞의 수식어는 색상·소재·길이·형태 차이를 나타냅니다.";
+  var sentence=(modifiers.length?modifiers.join(" ")+" ":"")+root[0]+"입니다. "+root[1]+". 앞의 수식어는 색상·소재·길이·형태 차이를 나타냅니다.";
   return {name:label,description:sentence,source:"태그 구성 요소를 바탕으로 풀이",keywords:modifiers.concat([root[0]])};
  }
  var slotText={outfit:"한 벌로 갖춰 입는 의상이나 복장 유형",top:"상체에 착용하는 상의 또는 상의의 형태",bottom:"허리 아래에 착용하는 하의 또는 하의의 형태",underwear:"겉옷 안쪽에 착용하는 속옷이나 수영복 관련 형태",headwear:"머리나 머리카락에 착용하는 모자·장식류",eyewear:"눈 주변이나 얼굴에 착용하는 안경·아이웨어",legwear:"발과 다리에 착용하는 양말·스타킹·레그웨어",footwear:"발에 착용하는 신발류",accents:"의복에 덧붙이거나 신체에 착용하는 장식·부속품"};
@@ -253,18 +253,26 @@ function renderList(){
  byId("prevPage").onclick=function(){if(page>1){page--;renderList();window.scrollTo({top:230,behavior:"smooth"})}};
  byId("nextPage").onclick=function(){if(page<pages){page++;renderList();window.scrollTo({top:230,behavior:"smooth"})}};
 }
-var sampleCache={};
+var sampleCache={},sampleQueue=[],activeSamples=0;
 var previewObserver=null;
 function previewImage(post){return post&&(post.preview_file_url||post.large_file_url||post.file_url)||""}
-async function fetchSample(tag){
+function pumpSampleQueue(){
+ while(activeSamples<4&&sampleQueue.length){
+  (function(task){
+   activeSamples++;
+   var params=new URLSearchParams();params.set("tags",task.tag.name+" rating:g");params.set("limit","1");params.set("random","true");
+   fetch(API+"/posts.json?"+params.toString(),{headers:{Accept:"application/json"}})
+    .then(function(response){if(!response.ok)throw new Error("Danbooru post API error");return response.json()})
+    .then(function(data){task.resolve(data[0]||null)})
+    .catch(function(){task.resolve(null)})
+    .finally(function(){activeSamples--;pumpSampleQueue()});
+  })(sampleQueue.shift());
+ }
+}
+function fetchSample(tag){
  if(sampleCache[tag.name])return sampleCache[tag.name];
- sampleCache[tag.name]=(async function(){
-  var params=new URLSearchParams();params.set("tags",tag.name+" rating:g");params.set("limit","1");params.set("random","true");
-  var response=await fetch(API+"/posts.json?"+params.toString(),{headers:{Accept:"application/json"}});
-  if(!response.ok)throw new Error("Danbooru post API error");
-  var data=await response.json();return data[0]||null;
- })();
- try{return await sampleCache[tag.name]}catch(e){delete sampleCache[tag.name];return null}
+ sampleCache[tag.name]=new Promise(function(resolve){sampleQueue.push({tag:tag,resolve:resolve});pumpSampleQueue()});
+ return sampleCache[tag.name];
 }
 function observeCardPreviews(){
  if(previewObserver)previewObserver.disconnect();
