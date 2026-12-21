@@ -8,18 +8,8 @@
 <style>
 :root{color-scheme:dark;--bg:#111317;--surface:#191c22;--surface2:#20242b;--surface3:#292e37;--border:#323843;--muted:#929ba8;--text:#eef0f3;--gold:#c9aa7d;--gold2:#e3c69a;--green:#91b7a0;--red:#c88d83}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,"Noto Sans KR",system-ui,sans-serif}button,input,select{font:inherit}button{color:inherit;cursor:pointer}.topbar{height:64px;background:#17191e;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:22px;position:sticky;top:0;z-index:10}.logo{font:700 18px Georgia,serif;letter-spacing:.2em}.logo small{display:block;color:var(--muted);font:9px system-ui;letter-spacing:.22em;margin-top:3px}.topmeta{margin-left:auto;color:var(--muted);font-size:11px}.hero{max-width:1680px;margin:auto;padding:34px 28px 22px}.kicker{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em}.hero h1{font:400 clamp(27px,3.6vw,40px)/1.15 Georgia,serif;margin:8px 0}.hero p{margin:0 0 20px;color:var(--muted);font-size:13px}.searchrow{display:flex;gap:9px;max-width:930px}.searchbox{display:flex;flex:1;min-width:0;border:1px solid #454c58;background:var(--surface);border-radius:6px;overflow:hidden}.searchbox:focus-within{border-color:var(--gold)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:14px 16px;color:var(--text)}.searchbox button{border:0;border-left:1px solid var(--border);background:var(--surface3);padding:0 20px;color:var(--gold2);font-weight:700;font-size:11px;letter-spacing:.08em}.sourcebar{max-width:1680px;margin:auto;padding:0 28px 18px;display:flex;gap:8px;flex-wrap:wrap}.stat{border:1px solid var(--border);background:var(--surface);border-radius:4px;padding:7px 10px;color:#b8c0cb;font-size:11px}.stat strong{color:var(--gold2);font-weight:700}.shell{max-width:1680px;margin:0 auto;padding:0 28px 30px;display:grid;grid-template-columns:225px minmax(0,1fr) 325px;gap:18px;align-items:start}.sidebar,.inspector{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden}.side-title,.inspect-title{padding:14px 15px;border-bottom:1px solid var(--border);font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}.side-note{padding:10px 14px 3px;color:#798391;font-size:10px}.cats{padding:7px}.cat{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 10px;border:0;background:transparent;border-radius:4px;color:#b9c0c9;font-size:12px}.cat:hover,.cat.active{background:#2a2f38;color:#fff}.cat.active{box-shadow:inset 2px 0 var(--gold)}.cat-count{color:#78818e;font-size:10px;font-variant-numeric:tabular-nums}.cat.active .cat-count{color:var(--gold2)}.content{min-width:0}.content-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 14px}.content-head h2{font:400 22px Georgia,serif;margin:0}.content-sub{color:var(--muted);font-size:11px;margin-top:3px}.filter{padding:6px 9px;border:1px solid var(--border);background:transparent;border-radius:4px;color:#aeb6c0;font-size:10px}.filter.active{background:#303640;color:var(--gold2);border-color:#5a5142}
-.sample-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px;background:#1c2027}
-.sample-shot{position:relative;display:block;min-width:0;height:142px;overflow:hidden;border:1px solid var(--border);border-radius:4px;background:#282e37}
-.sample-shot img{width:100%;height:100%;display:block;object-fit:contain;background:#20242b}
-.sample-shot span{position:absolute;right:5px;bottom:5px;background:#111c;color:#eee;padding:2px 5px;border-radius:3px;font-size:9px}
-.sample-title{padding:10px 14px 0;font-size:9px;letter-spacing:.14em;color:var(--gold);font-weight:700}
-.sample-note{padding:0 14px 9px;font-size:10px;color:#929ba8;line-height:1.5}
-.tag-card .card-preview img{object-fit:contain;background:#20242b}
-@media(max-width:680px){.sample-shot{height:125px}}
+@media(max-width:680px){}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}.tag-card{min-width:0;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:12px 12px 10px;min-height:91px;transition:border-color .15s,background .15s}.tag-card:hover{border-color:var(--gold);background:#20242b}.tag-card.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.tag-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}.tag-alias{font-size:10px;color:#818b98;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}.tag-footer{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:9px}
-.card-preview{height:118px;margin:-12px -12px 10px;background:#252a32;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#7d8794;font-size:10px;letter-spacing:.08em}
-.card-preview img{width:100%;height:100%;object-fit:cover;display:block}
-.card-preview .no-image{padding:10px;text-align:center}
 .tag-ko{font-size:12px;color:var(--gold2);font-weight:650;line-height:1.35;margin-top:3px;min-height:17px}
 .tag-summary{font-size:10px;line-height:1.45;color:#aab2bd;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:28px}
 .explain-box{border:1px solid #4b4438;background:#211f1b;border-radius:5px;padding:12px;margin:13px 0 15px}
@@ -28,22 +18,22 @@
 .explain-source{font-size:9px;color:#a79b87;margin-top:7px}
 .wiki-box{border-top:1px solid var(--border);padding:11px 0;color:#aab2bd;font-size:11px;line-height:1.6}
 .wiki-box summary{cursor:pointer;color:var(--gold2);font-size:10px}
-@media(max-width:680px){.card-preview{height:105px;margin:-10px -10px 9px}.tag-summary{-webkit-line-clamp:3}}
-.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px 0}.pager button{border:1px solid var(--border);background:var(--surface2);padding:8px 13px;border-radius:4px;font-size:11px}.pager button:disabled{opacity:.35;cursor:not-allowed}.pager span{font-size:11px;color:var(--muted)}.status{padding:18px 5px;color:var(--muted);font-size:12px}.error{color:#e3a79b}.inspector{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#5a5142 #191c22}.inspector::-webkit-scrollbar{width:8px}.inspector::-webkit-scrollbar-track{background:#191c22}.inspector::-webkit-scrollbar-thumb{background:#5a5142;border-radius:8px}.inspect-empty{padding:20px 16px;color:var(--muted);font-size:12px}.preview{height:250px;background:#232831;display:flex;align-items:center;justify-content:center;overflow:hidden}.preview img{width:100%;height:100%;object-fit:contain}.preview-placeholder{color:#6f7886;font:30px Georgia,serif}.inspect-body{padding:16px}.inspect-name{font:400 23px/1.2 Georgia,serif;margin:0 0 5px;overflow-wrap:anywhere}.inspect-raw{font-size:10px;color:#8993a0;overflow-wrap:anywhere}.inspect-fields{margin-top:15px}.field{border-top:1px solid var(--border);padding:11px 0}.field-label{display:block;color:var(--gold);font-size:9px;letter-spacing:.16em;margin-bottom:5px}.field-value{font-size:12px;color:#c6cbd2;overflow-wrap:anywhere}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{border:1px solid var(--border);background:#232831;border-radius:3px;padding:4px 6px;color:#c5ccd5;font-size:10px}.actions{display:flex;gap:7px;margin-top:14px}.action{flex:1;padding:9px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface3);font-size:10px;text-align:center;text-decoration:none;color:var(--text)}.action.primary{background:var(--gold);border-color:var(--gold);color:#17191d;font-weight:700}.mobile-inspector{display:none}.footnote{max-width:1680px;margin:0 auto;padding:0 28px 34px;color:#77818e;font-size:10px;line-height:1.8}.footnote a{color:var(--gold2)}@media(max-width:1180px){.shell{grid-template-columns:205px minmax(0,1fr)}.inspector{display:none}.mobile-inspector{display:block;margin-top:18px}}@media(max-width:680px){.topbar{height:56px;padding:0 16px}.topmeta{display:none}.hero{padding:25px 16px 18px}.sourcebar{padding:0 16px 14px}.shell{display:block;padding:0 16px 24px}.sidebar{margin-bottom:15px}.cats{display:flex;overflow-x:auto;gap:5px}.cat{width:auto;white-space:nowrap;flex-shrink:0}.side-note{display:none}.cat-count{margin-left:6px}.searchrow{display:block}.sort{margin-top:8px;height:38px;width:100%}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tag-card{min-height:86px;padding:10px}.content-head h2{font-size:20px}.footnote{padding:0 16px 25px}.preview{height:220px}}
+@media(max-width:680px){.tag-summary{-webkit-line-clamp:3}}
+.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px 0}.pager button{border:1px solid var(--border);background:var(--surface2);padding:8px 13px;border-radius:4px;font-size:11px}.pager button:disabled{opacity:.35;cursor:not-allowed}.pager span{font-size:11px;color:var(--muted)}.status{padding:18px 5px;color:var(--muted);font-size:12px}.error{color:#e3a79b}.inspector{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#5a5142 #191c22}.inspector::-webkit-scrollbar{width:8px}.inspector::-webkit-scrollbar-track{background:#191c22}.inspector::-webkit-scrollbar-thumb{background:#5a5142;border-radius:8px}.inspect-empty{padding:20px 16px;color:var(--muted);font-size:12px}.inspect-body{padding:16px}.inspect-name{font:400 23px/1.2 Georgia,serif;margin:0 0 5px;overflow-wrap:anywhere}.inspect-raw{font-size:10px;color:#8993a0;overflow-wrap:anywhere}.inspect-fields{margin-top:15px}.field{border-top:1px solid var(--border);padding:11px 0}.field-label{display:block;color:var(--gold);font-size:9px;letter-spacing:.16em;margin-bottom:5px}.field-value{font-size:12px;color:#c6cbd2;overflow-wrap:anywhere}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{border:1px solid var(--border);background:#232831;border-radius:3px;padding:4px 6px;color:#c5ccd5;font-size:10px}.actions{display:flex;gap:7px;margin-top:14px}.action{flex:1;padding:9px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface3);font-size:10px;text-align:center;text-decoration:none;color:var(--text)}.action.primary{background:var(--gold);border-color:var(--gold);color:#17191d;font-weight:700}.mobile-inspector{display:none}.footnote{max-width:1680px;margin:0 auto;padding:0 28px 34px;color:#77818e;font-size:10px;line-height:1.8}.footnote a{color:var(--gold2)}@media(max-width:1180px){.shell{grid-template-columns:205px minmax(0,1fr)}.inspector{display:none}.mobile-inspector{display:block;margin-top:18px}}@media(max-width:680px){.topbar{height:56px;padding:0 16px}.topmeta{display:none}.hero{padding:25px 16px 18px}.sourcebar{padding:0 16px 14px}.shell{display:block;padding:0 16px 24px}.sidebar{margin-bottom:15px}.cats{display:flex;overflow-x:auto;gap:5px}.cat{width:auto;white-space:nowrap;flex-shrink:0}.side-note{display:none}.cat-count{margin-left:6px}.searchrow{display:block}.sort{margin-top:8px;height:38px;width:100%}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tag-card{min-height:86px;padding:10px}.content-head h2{font-size:20px}.footnote{padding:0 16px 25px}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="logo">WARDROBE<small>DANBOORU CLOTHING INDEX</small></div><div class="topmeta">TAG EXPLORER · TAXONOMY BROWSER</div></header>
-<section class="hero"><div class="kicker">CLOTHING TAGS / TAXONOMY / VISUAL REFERENCE</div><h1>Find the exact clothing tag.</h1><p>Danbooru 의상 태그를 한국어 뜻과 대표 이미지로 탐색하고, 분위기나 상황을 자연스럽게 검색하세요.</p><form class="searchrow" id="searchForm"><div class="searchbox"><input id="query" type="search" autocomplete="off" placeholder="한국어로 태그·의상·분위기를 검색하세요 · 예: 로브, 바다, 겨울, 마법사"><button type="submit">SEARCH ↗</button></div></form><div class="content-sub" style="margin-top:8px">태그 이름을 몰라도 소재·장소·계절·직업·장르 같은 말로 관련 의상을 찾을 수 있습니다.</div></section>
+<section class="hero"><div class="kicker">CLOTHING TAGS / TAXONOMY</div><h1>Find the exact clothing tag.</h1><p>Danbooru 의상 태그를 한국어 뜻과 연관 키워드로 탐색하고, 분위기나 상황을 자연스럽게 검색하세요.</p><form class="searchrow" id="searchForm"><div class="searchbox"><input id="query" type="search" autocomplete="off" placeholder="한국어로 태그·의상·분위기를 검색하세요 · 예: 로브, 바다, 겨울, 마법사"><button type="submit">SEARCH ↗</button></div></form><div class="content-sub" style="margin-top:8px">태그 이름을 몰라도 소재·장소·계절·직업·장르 같은 말로 관련 의상을 찾을 수 있습니다.</div></section>
 
 <main class="shell">
 <aside class="sidebar"><div class="side-title">CLOTHING CATEGORIES</div><div class="side-note">분류를 선택해 해당 태그 전체를 확인하세요.</div><div class="cats" id="cats"></div></aside>
 <section class="content"><div class="content-head"><div><h2 id="heading">전체 의상 태그</h2><div class="content-sub" id="subheading">분류 데이터베이스를 불러오고 있습니다.</div></div></div><div class="cards" id="cards"></div><div class="status" id="status" role="status">태그 분류 데이터를 불러오고 있습니다. 처음 접속하면 데이터 파일을 내려받습니다.</div><div class="pager" id="pager"></div><div id="mobileInspector" class="mobile-inspector"></div></section>
-<aside class="inspector" id="inspector"><div class="inspect-title">TAG DETAILS</div><div class="inspect-empty">태그를 선택하면 Danbooru 대표 이미지, 분류 정보, 별칭과 원본 링크가 표시됩니다.</div></aside>
+<aside class="inspector" id="inspector"><div class="inspect-title">TAG DETAILS</div><div class="inspect-empty">태그를 선택하면 한국어 설명, 의상 분류, 연관 태그와 별칭이 표시됩니다.</div></aside>
 </main>
 <footer class="footnote">
-분류 원본: <a href="https://huggingface.co/datasets/Mexes/danbooru-tag-taxonomy" target="_blank" rel="noreferrer">Danbooru Tag Taxonomy</a> by Mexes · CC BY 4.0 · snapshot 2026-10-02. 이 데이터셋은 Danbooru 태그 11만여 개에 별도 의미 분류를 부여합니다.<br>
-Danbooru의 공식 태그 카테고리는 General·Artist·Copyright·Character·Meta이며 의상 전용 공식 분류는 없습니다. WARDROBE는 그중 General 태그에 공개 분류 체계를 적용해 의상 태그를 모았습니다. 분류는 원본 데이터의 신뢰도와 검토 상태를 함께 표시합니다. 대표 이미지는 Danbooru에서 rating:g 조건으로 요청합니다. <a href="https://danbooru.donmai.us/" target="_blank" rel="noreferrer">Danbooru</a>
+분류 원본: <a href="https://huggingface.co/datasets/Mexes/danbooru-tag-taxonomy" target="_blank" rel="noreferrer">Danbooru Tag Taxonomy</a> by Mexes · CC BY 4.0 · snapshot 2026-10-02. <a href="https://huggingface.co/datasets/deepghs/tags_meta" target="_blank" rel="noreferrer">DeepGHS tags_meta</a>의 한국어 의상 태그 이름과 설명을 함께 사용합니다.<br>
+Danbooru의 공식 태그 카테고리는 General·Artist·Copyright·Character·Meta이며 의상 전용 공식 분류는 없습니다. WARDROBE는 공개 의상 분류와 한국어 태그 메타데이터를 결합해 의상 태그를 모았습니다. <a href="https://danbooru.donmai.us/" target="_blank" rel="noreferrer">Danbooru</a>
 </footer>
 <script>
 (function(){
@@ -261,17 +251,6 @@ async function translateEnglish(text){
   var data=await response.json();return (data[0]||[]).map(function(part){return part[0]||""}).join("").trim();
  }catch(e){return ""}
 }
-async function fetchWikiDescription(tag){
- try{
-  var params=new URLSearchParams();params.set("search[title_normalize]",tag.name);params.set("limit","1");
-  var response=await fetch(API+"/wiki_pages.json?"+params.toString(),{headers:{Accept:"application/json"}});
-  if(!response.ok)return "";
-  var pages=await response.json();if(!pages.length||!pages[0].body)return "";
-  var body=pages[0].body.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g,"$2").replace(/\[\[([^\]]+)\]\]/g,"$1").replace(/\[([^\]]+)\]\(([^)]+)\)/g,"$1").replace(/'''|''/g,"").replace(/^h[1-6]\.\s*/gm,"").replace(/\{\{[^}]*\}\}/g,"").replace(/\s+/g," ").trim();
-  return body.slice(0,1800);
- }catch(e){return ""}
-}
-
 var COLOR_WORDS=new Set(["black","white","red","blue","green","yellow","orange","purple","violet","pink","brown","grey","gray","silver","gold","beige","cream","ivory","navy","maroon","teal","turquoise","cyan","magenta","indigo","lavender","lilac","crimson","scarlet","burgundy","wine","coral","peach","mint","olive","khaki","tan","auburn","emerald","sapphire","ruby","rose","charcoal","aqua","aquamarine","azure","cerulean","chartreuse","fuchsia","lime","mauve","ochre","plum","sepia","offwhite","multicolored","multicolor","monochrome"]);
 var COLOR_PREFIXES=new Set(["light","dark","pale","bright","deep","darkest","lightest","pastel","neon","vivid","soft","muted"]);
 function isColorVariantTag(name){
@@ -436,7 +415,7 @@ function renderList(){
  items.forEach(function(tag){
   var alias=tag.aliases&&tag.aliases.length?nice(tag.aliases[0]):"";
   var guide=describeTag(tag);
-  html+='<button class="tag-card '+(selectedTag&&selectedTag.name===tag.name?"selected":"")+'" data-tag="'+esc(tag.name)+'"><div class="card-preview" data-preview="'+esc(tag.name)+'"><span class="no-image">예시 이미지 불러오는 중</span></div><div class="tag-name">'+esc(nice(tag.name))+'</div><div class="tag-ko">'+esc(guide.name)+'</div><div class="tag-summary">'+esc(guide.description)+'</div><div class="tag-alias">'+(alias?"별칭 · "+esc(alias):"")+'</div></button>';
+  html+='<button class="tag-card '+(selectedTag&&selectedTag.name===tag.name?"selected":"")+'" data-tag="'+esc(tag.name)+'"><div class="tag-name">'+esc(nice(tag.name))+'</div><div class="tag-ko">'+esc(guide.name)+'</div><div class="tag-summary">'+esc(guide.description)+'</div><div class="tag-alias">'+(alias?"별칭 · "+esc(alias):"")+'</div></button>';
  });
  byId("cards").innerHTML=html||'<div class="status">조건에 맞는 태그가 없습니다. 비슷한 표현이나 더 넓은 주제로 검색해 보세요.</div>';
  Array.from(byId("cards").querySelectorAll(".tag-card")).forEach(function(button){button.addEventListener("click",function(){var tag=allTags.find(function(t){return t.name===button.dataset.tag});if(tag)selectTag(tag)})});
@@ -445,185 +424,6 @@ function renderList(){
  byId("pager").innerHTML='<button id="prevPage" '+(page<=1?"disabled":"")+'>'+ "← 이전"+'</button><span>'+page+' / '+pages+'</span><button id="nextPage" '+(page>=pages?"disabled":"")+'>'+"다음 →"+'</button>';
  byId("prevPage").onclick=function(){if(page>1){page--;renderList();window.scrollTo({top:230,behavior:"smooth"})}};
  byId("nextPage").onclick=function(){if(page<pages){page++;renderList();window.scrollTo({top:230,behavior:"smooth"})}};
-}
-var sampleCache={},sampleQueue=[],activeSamples=0;
-var previewObserver=null;
-var IMAGE_PROXY=[
- function(url){return url},
- function(url){return "https://wsrv.nl/?url="+encodeURIComponent(url)},
- function(url){return "https://cdn.statically.com/img/"+url.replace(/^https?:\/\//,"")},
- function(url){return "https://corsproxy.io/?url="+encodeURIComponent(url)}
-];
-function postImageUrls(post,large){
- if(!post)return [];
- var variants=post.media_asset&&Array.isArray(post.media_asset.variants)?post.media_asset.variants:[];
- var raw=[];
- function add(value){if(value&&raw.indexOf(value)===-1)raw.push(value)}
- function variant(type){var v=variants.find(function(x){return x&&x.type===type&&x.url});if(v)add(v.url)}
- if(large){
-  add(post.large_file_url);variant("720x720");variant("sample");add(post.file_url);add(post.preview_file_url);variant("360x360");
- }else{
-  add(post.preview_file_url);variant("180x180");variant("360x360");add(post.large_file_url);variant("720x720");add(post.file_url);
- }
- var urls=[];
- raw.forEach(function(value){
-  var url=String(value);
-  if(url.indexOf("//")===0)url="https:"+url;
-  try{url=new URL(url,API).href}catch(e){}
-  IMAGE_PROXY.forEach(function(proxy){var candidate=proxy(url);if(urls.indexOf(candidate)===-1)urls.push(candidate)});
- });
- return urls;
-}
-function previewImage(post,large){return postImageUrls(post,!!large)[0]||""}
-function previewImgErr(img){
- var list=[];try{list=JSON.parse(img.dataset.sources||"[]")}catch(e){}
- var index=Number(img.dataset.sourceIndex||0)+1;
- if(index<list.length){img.dataset.sourceIndex=String(index);img.src=list[index];return}
- var holder=img.closest(".sample-shot,.card-preview,.preview");
- if(holder)holder.innerHTML='<span class="no-image">이미지를 불러올 수 없습니다</span>';
-}
-function sampleQuality(post){
- var score=Number(post.score||0)*3+Number(post.fav_count||0)*2+Number(post.up_score||0);
- var tags=" "+String(post.tag_string||"").toLowerCase()+" ";
- var has=function(value){return tags.indexOf(" "+value+" ")!==-1};
- if(Number(post.image_width||0)>=650)score+=10;
- if(Number(post.image_height||0)>=850)score+=16;
- if(has("full_body"))score+=90;
- if(has("standing"))score+=30;
- if(has("cowboy_shot"))score+=18;
- if(has("solo"))score+=10;
- if(has("multiple_views"))score-=90;
- if(has("character_sheet")||has("reference_sheet"))score-=100;
- if(has("comic")||has("manga")||has("text"))score-=50;
- if(has("close-up")||has("close_up")||has("portrait")||has("head_only"))score-=45;
- return score;
-}
-var primePromise=null;
-function apiTimeoutSignal(ms){
- return window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined;
-}
-function primeDanbooruConnection(){
- if(!primePromise){
-  primePromise=fetch(API+"/",{mode:"no-cors",cache:"no-store",credentials:"omit",signal:apiTimeoutSignal(8000)})
-   .then(function(){return true},function(){primePromise=null;return false});
- }
- return primePromise;
-}
-async function dFetch(path,host){
- await primeDanbooruConnection();
- var response=await fetch((host||API)+path,{cache:"no-store",credentials:"omit",signal:apiTimeoutSignal(12000)});
- if(!response.ok)throw new Error("Danbooru API HTTP "+response.status);
- var text=await response.text();
- if(text.charAt(0)!=="["&&text.charAt(0)!=="{")throw new Error("Danbooru API returned non-JSON");
- return JSON.parse(text);
-}
-function postIsSafe(post){return !post.rating||post.rating==="g"}
-function postHasImage(post){var ext=String(post&&post.file_ext||"").toLowerCase();return post&&postImageUrls(post,true).length>0&&!post.is_deleted&&!post.is_pending&&(!ext||["jpg","jpeg","png","gif","webp","avif"].indexOf(ext)!==-1)}
-function uniquePosts(posts){
- var seen={};
- return (posts||[]).filter(function(post){
-  if(!postHasImage(post)||!postIsSafe(post))return false;
-  var key=post.md5||post.id;if(seen[key])return false;seen[key]=true;return true;
- });
-}
-function examplePostIds(body){
- var text=String(body||""),start=-1,end=text.length;
- var heading=/h[1-6]\.\s*Examples?\b/i.exec(text);
- if(heading){
-  start=heading.index;
-  var rest=text.slice(start+heading[0].length),next=/\nh[1-6]\.\s/.exec(rest);
-  if(next)end=start+heading[0].length+next.index;
- }
- var section=start>=0?text.slice(start,end):"";
- var ids=[],match,re=/post\s*#(\d+)/gi;
- while((match=re.exec(section))&&ids.length<8){if(ids.indexOf(match[1])===-1)ids.push(match[1])}
- return ids;
-}
-async function fetchWikiExamplePosts(tag){
- var ids=examplePostIds(tag.wikiDesc||(tag.meta&&tag.meta.wikiDesc));
- if(!ids.length){
-  try{
-   var params=new URLSearchParams();params.set("search[title]",tag.name);params.set("limit","1");
-   var pages=await dFetch("/wiki_pages.json?"+params.toString());
-   if(pages.length&&pages[0].body)ids=examplePostIds(pages[0].body);
-  }catch(e){}
- }
- if(!ids.length)return [];
- var posts=[];
- try{posts=await dFetch("/posts.json?tags="+encodeURIComponent("id:"+ids.join(","))+"&limit="+ids.length)}catch(e){}
- if(!posts.length){
-  try{posts=await dFetch("/posts.json?tags="+encodeURIComponent("id:"+ids.join(","))+"&limit="+ids.length,"https://safebooru.donmai.us")}catch(e){}
- }
- var safe=uniquePosts(posts);
- var map={};safe.forEach(function(post){map[String(post.id)]=post});
- return ids.map(function(id){return map[String(id)]}).filter(Boolean).slice(0,4);
-}
-async function fetchScoredPosts(tag,requireFullBody){
- var params=new URLSearchParams();
- params.set("tags",tag.name+" rating:g "+(requireFullBody?"full_body ":"")+"order:score");
- params.set("limit","40");
- var path="/posts.json?"+params.toString();
- try{
-  var main=await dFetch(path);
-  if(main.length)return main;
- }catch(e){}
- try{return await dFetch(path,"https://safebooru.donmai.us")}catch(e){return []}
-}
-async function findSamplePosts(tag){
- var wikiPosts=await fetchWikiExamplePosts(tag);
- if(wikiPosts.length)return {posts:wikiPosts,source:"wiki"};
- var fullBody=uniquePosts(await fetchScoredPosts(tag,true));
- fullBody.sort(function(a,b){return sampleQuality(b)-sampleQuality(a)});
- if(fullBody.length>=3)return {posts:fullBody.slice(0,4),source:"full_body"};
- var ordinary=uniquePosts(await fetchScoredPosts(tag,false));
- var seen={};var combined=fullBody.concat(ordinary).filter(function(post){var key=post.md5||post.id;if(seen[key])return false;seen[key]=true;return true});
- combined.sort(function(a,b){return sampleQuality(b)-sampleQuality(a)});
- return {posts:combined.slice(0,4),source:"posts"};
-}
-function pumpSampleQueue(){
- while(activeSamples<2&&sampleQueue.length){
-  (function(task){
-   activeSamples++;
-   findSamplePosts(task.tag).then(task.resolve).catch(function(){task.resolve({posts:[],source:"unavailable"})})
-    .finally(function(){activeSamples--;pumpSampleQueue()});
-  })(sampleQueue.shift());
- }
-}
-function fetchSamples(tag){
- if(sampleCache[tag.name])return sampleCache[tag.name];
- sampleCache[tag.name]=new Promise(function(resolve){sampleQueue.push({tag:tag,resolve:resolve});pumpSampleQueue()});
- return sampleCache[tag.name];
-}
-function sampleImgMarkup(post,tag,large){
- var sources=postImageUrls(post,!!large);
- if(!sources.length)return "";
- return '<img src="'+esc(sources[0])+'" data-sources="'+esc(JSON.stringify(sources))+'" data-source-index="0" alt="'+esc(nice(tag.name))+' 예시 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
-}
-function bindSampleImageFallbacks(root){
- Array.from(root.querySelectorAll("img[data-sources]")).forEach(function(img){img.onerror=function(){previewImgErr(img)}});
-}
-var tagNameTranslationCache={};
-function observeCardPreviews(){
- if(previewObserver)previewObserver.disconnect();
- var cards=Array.from(document.querySelectorAll(".card-preview"));
- var load=function(el){
-  if(el.dataset.requested)return;el.dataset.requested="1";
-  var tag=allTags.find(function(t){return t.name===el.dataset.preview});if(!tag)return;
-  var guide=describeTag(tag),card=el.closest(".tag-card");
-  if(guide.source==="분류 정보 기반 안내"&&!tagNameTranslationCache[tag.name])tagNameTranslationCache[tag.name]=translateEnglish(nice(tag.name));
-  if(tagNameTranslationCache[tag.name])tagNameTranslationCache[tag.name].then(function(koreanName){
-   if(koreanName&&card&&document.body.contains(card)){var label=card.querySelector(".tag-ko");if(label)label.textContent=koreanName}
-  });
-  fetchSamples(tag).then(function(result){
-   var post=result.posts&&result.posts[0],markup=post&&sampleImgMarkup(post,tag,false);
-   el.innerHTML=markup||'<span class="no-image">대표 이미지 없음</span>';
-   bindSampleImageFallbacks(el);
-  }).catch(function(){el.innerHTML='<span class="no-image">이미지 조회 실패</span>'});
- };
- if("IntersectionObserver" in window){
-  previewObserver=new IntersectionObserver(function(entries,observer){entries.forEach(function(entry){if(entry.isIntersecting){observer.unobserve(entry.target);load(entry.target)}});},{rootMargin:"320px 0px"});
-  cards.forEach(function(el){previewObserver.observe(el)});
- }else cards.slice(0,18).forEach(load);
 }
 function getWikiRelatedNames(tag){
  var body=String(tag.wikiDesc||(tag.meta&&tag.meta.wikiDesc)||""),heading=/h[1-6]\.\s*Related tags\b/i.exec(body);
@@ -665,20 +465,16 @@ function getRelatedTags(tag){
  });
  return Object.keys(scores).sort(function(a,b){return scores[b]-scores[a]}).slice(0,8).map(function(name){return seen[name]});
 }
-function detailMarkup(tag,result,guide){
- var posts=result&&result.posts?result.posts:[];
+function detailMarkup(tag,guide){
  var related=getRelatedTags(tag);
- var gallery=posts.map(function(post){
-  var image=sampleImgMarkup(post,tag,true);
-  if(!image)return "";
-  return '<a class="sample-shot" href="'+API+'/posts/'+encodeURIComponent(post.id)+'" target="_blank" rel="noreferrer" title="원본 게시물 열기">'+image+'</a>';
- }).filter(Boolean).join("");
- var relatedHtml=related.length?related.map(function(item){return '<button class="chip related-chip" type="button" data-related="'+esc(item.name)+'">'+esc(item.krTag||nice(item.name))+'</button>'}).join(""):'<span class="field-value">연관 태그가 아직 등록되지 않았습니다.</span>';
- var aliasHtml=(tag.aliases||[]).length?tag.aliases.slice(0,8).map(function(alias){return '<span class="chip">'+esc(nice(alias))+'</span>'}).join(""):'<span class="field-value">등록된 별칭 없음</span>';
+ var relatedHtml=related.length?related.map(function(item){
+  return '<button class="chip related-chip" type="button" data-related="'+esc(item.name)+'">'+esc(item.krTag||nice(item.name))+'</button>';
+ }).join(""):'<span class="field-value">연관 태그가 아직 등록되지 않았습니다.</span>';
+ var aliasHtml=(tag.aliases||[]).length?tag.aliases.slice(0,8).map(function(alias){
+  return '<span class="chip">'+esc(nice(alias))+'</span>';
+ }).join(""):'<span class="field-value">등록된 별칭 없음</span>';
  var description=guide.description||tag.krDesc||"의상 관련 태그입니다.";
- var source=result&&result.source==="wiki"?"Danbooru Wiki에 등록된 대표 예시":"해당 태그의 고득점 게시물 예시";
  return '<div class="inspect-title">TAG DETAILS</div>'+
-  (gallery?'<div class="sample-title">대표 이미지 예시</div><div class="sample-note">'+esc(source)+' · 이미지를 누르면 원본 게시물로 이동합니다.</div><div class="sample-gallery">'+gallery+'</div>':'<div class="preview"><span class="preview-placeholder">관련 예시 이미지를 찾지 못했습니다</span></div>')+
   '<div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name||nice(tag.name))+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div>'+
   '<div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(description)+'</div></div>'+
   '<div class="inspect-fields"><div class="field"><span class="field-label">의상 분류</span><div class="field-value">'+esc(categoryName(tag.slot))+'</div></div>'+
@@ -688,23 +484,28 @@ function detailMarkup(tag,result,guide){
   '<div class="actions"><a class="action" href="'+API+'/posts?tags='+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">이 태그 게시물 ↗</a></div></div>';
 }
 var selectionVersion=0;
-async function selectTag(tag){
- selectedTag=tag;var thisSelection=++selectionVersion;renderList();
- var guide=describeTag(tag);
- var loading='<div class="inspect-title">TAG DETAILS</div><div class="preview"><span class="preview-placeholder">LOADING</span></div><div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name)+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(guide.description)+'</div></div><div class="status">태그별 대표 예시를 찾는 중…</div></div>';
- byId("inspector").innerHTML=loading;byId("mobileInspector").innerHTML=loading;
- var result=await fetchSamples(tag);
- if(thisSelection!==selectionVersion)return;
- var content=detailMarkup(tag,result,guide);
- byId("inspector").innerHTML=content;byId("mobileInspector").innerHTML=content;
+function selectTag(tag){
+ selectedTag=tag;selectionVersion++;renderList();
+ var guide=describeTag(tag),content=detailMarkup(tag,guide);
+ byId("inspector").innerHTML=content;
+ byId("mobileInspector").innerHTML=content;
  [byId("inspector"),byId("mobileInspector")].forEach(function(root){
-  bindSampleImageFallbacks(root);
-  var button=root.querySelector("#copyTag");if(button)button.addEventListener("click",function(){
+  var button=root.querySelector("#copyTag");
+  if(button)button.addEventListener("click",function(){
    var done=function(){button.textContent="복사 완료"};
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tag.name).then(done).catch(function(){button.textContent="복사 실패"});
-   else{var input=document.createElement("textarea");input.value=tag.name;document.body.appendChild(input);input.select();try{document.execCommand("copy");done()}catch(e){button.textContent="복사 실패"}input.remove()}
+   else{
+    var input=document.createElement("textarea");input.value=tag.name;document.body.appendChild(input);input.select();
+    try{document.execCommand("copy");done()}catch(e){button.textContent="복사 실패"}
+    input.remove();
+   }
   });
-  root.querySelectorAll("[data-related]").forEach(function(node){node.addEventListener("click",function(){var related=allTags.find(function(item){return item.name===node.dataset.related});if(related)selectTag(related)})});
+  root.querySelectorAll("[data-related]").forEach(function(node){
+   node.addEventListener("click",function(){
+    var related=allTags.find(function(item){return item.name===node.dataset.related});
+    if(related)selectTag(related);
+   });
+  });
  });
 }
 async function fetchTextDataset(url){
