@@ -368,28 +368,42 @@ function sampleQuality(post){
  if(has("chibi"))score-=12;
  return score;
 }
+function requestSamplesForTag(tag,extra){
+ var params=new URLSearchParams();
+ params.set("tags",tag.name+" rating:g "+(extra||"")+" order:score");
+ params.set("limit","40");
+ return fetch(API+"/posts.json?"+params.toString(),{headers:{Accept:"application/json"}})
+  .then(function(response){if(!response.ok)throw new Error("Danbooru API HTTP "+response.status);return response.json()})
+  .then(function(data){return Array.isArray(data)?data:[]});
+}
+function cleanSamplePosts(posts){
+ var seen={},usable=(posts||[]).filter(function(post){
+  if(!previewImage(post,true))return false;
+  if(post.is_deleted||post.is_pending)return false;
+  if(post.file_ext&&["jpg","jpeg","png","gif","webp","avif"].indexOf(String(post.file_ext).toLowerCase())<0)return false;
+  if(post.image_width&&post.image_width<320)return false;
+  if(post.image_height&&post.image_height<320)return false;
+  var key=post.md5||post.id;if(seen[key])return false;seen[key]=true;return true;
+ });
+ usable.sort(function(a,b){return sampleQuality(b)-sampleQuality(a)});
+ return usable;
+}
 function pumpSampleQueue(){
  while(activeSamples<3&&sampleQueue.length){
   (function(task){
    activeSamples++;
-   var params=new URLSearchParams();
-   params.set("tags",task.tag.name+" rating:g order:score");
-   params.set("limit","40");
-   fetch(API+"/posts.json?"+params.toString(),{headers:{Accept:"application/json"}})
-    .then(function(response){if(!response.ok)throw new Error("Danbooru API HTTP "+response.status);return response.json()})
-    .then(function(data){
-     var posts=Array.isArray(data)?data:[];
-     var seen={},usable=posts.filter(function(post){
-      if(!previewImage(post,true))return false;
-      if(post.is_deleted||post.is_pending)return false;
-      if(post.file_ext&&["jpg","jpeg","png","gif","webp","avif"].indexOf(String(post.file_ext).toLowerCase())<0)return false;
-      if(post.image_width&&post.image_width<320)return false;
-      if(post.image_height&&post.image_height<320)return false;
-      var key=post.md5||post.id;if(seen[key])return false;seen[key]=true;return true;
+   requestSamplesForTag(task.tag,"full_body")
+    .then(function(fullBodyPosts){
+     var fullBody=cleanSamplePosts(fullBodyPosts);
+     if(fullBody.length>=6)return fullBody;
+     return requestSamplesForTag(task.tag,"").then(function(allPosts){
+      var merged=fullBody.concat(cleanSamplePosts(allPosts));
+      var seen={},unique=merged.filter(function(post){var key=post.md5||post.id;if(seen[key])return false;seen[key]=true;return true});
+      unique.sort(function(a,b){return sampleQuality(b)-sampleQuality(a)});
+      return unique;
      });
-     usable.sort(function(a,b){return sampleQuality(b)-sampleQuality(a)});
-     task.resolve(usable.slice(0,8));
     })
+    .then(function(posts){task.resolve(posts.slice(0,8))})
     .catch(function(){task.resolve([])})
     .finally(function(){activeSamples--;pumpSampleQueue()});
   })(sampleQueue.shift());
