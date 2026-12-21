@@ -279,78 +279,122 @@ function renderCategories(){
  Array.from(byId("cats").querySelectorAll("button")).forEach(function(button){button.addEventListener("click",function(){selectedSlot=button.dataset.slot;page=1;renderCategories();runSearch()})});
 }
 var SEARCH_CONCEPTS=[
- {keys:["판타지","판타지풍","환상","fantasy","fantasy outfit","이세계"],terms:["armor","armour","cloak","cape","capelet","robe","wizard_robe","witch_hat","wizard_hat","pointed_hat","hood","mantle","tunic","tabard","surcoat","chainmail","breastplate","cuirass","helmet","pauldrons","gauntlets","greaves","corset","medieval_clothes","fantasy_clothes","boots","gloves"]},
- {keys:["학교","교복","학원","school","school uniform"],terms:["school_uniform","serafuku","sailor_uniform","gakuran","school_swimsuit","sailor_collar","sailor_shirt","blazer","pleated_skirt","neckerchief","neck_ribbon","school_hat","mary_janes","loafers","school_bag","school_gym_uniform","dress_shirt","ribbon"]},
- {keys:["갑옷","아머","방어구","중갑","경갑","armor","armour"],terms:["armor","armour","plate_armor","full_plate_armor","chainmail","scale_armor","breastplate","cuirass","pauldrons","shoulder_armor","gauntlets","armored_gloves","greaves","armored_boots","helmet","bikini_armor","armored_skirt","armored_dress","armor_dress","mail_armor"]},
- {keys:["기사","전사","knight","warrior"],terms:["armor","plate_armor","chainmail","breastplate","cuirass","helmet","pauldrons","gauntlets","greaves","cape","cloak","tabard","surcoat","boots","gloves","belt"]},
- {keys:["마법사","마법","마녀","wizard","witch","mage"],terms:["robe","wizard_robe","witch_hat","wizard_hat","pointed_hat","cloak","cape","hood","mantle","corset","tunic","dress","hat","gloves"]},
- {keys:["학교수영복","수영복","비키니","swimwear","swimsuit","bikini"],terms:["swimsuit","bikini","one_piece_swimsuit","school_swimsuit","competition_swimsuit","rash_guard","swim_briefs","swim_trunks"]},
- {keys:["고딕","고스로리","로리타","gothic","lolita"],terms:["gothic_lolita","lolita_fashion","corset","frills","lace","petticoat","pinafore_dress","headdress","bonnet","long_skirt","dress","ribbon"]},
- {keys:["전통","한복","기모노","유카타","무녀","traditional","kimono","yukata"],terms:["kimono","yukata","hakama","miko","japanese_clothes","chinese_clothes","hanfu","qipao","cheongsam","obi","kasa","geta","zori"]},
- {keys:["군복","군복풍","밀리터리","군인","military"],terms:["military_uniform","military_jacket","uniform","military_hat","peaked_cap","beret","epaulettes","high_collar","jacket","coat","boots","gloves"]},
- {keys:["메이드","하녀","maid"],terms:["maid","maid_headdress","maid_apron","apron","pinafore","frills","ribbon","dress","headband"]},
- {keys:["웨딩","신부","결혼식","wedding","bridal"],terms:["wedding_dress","bridal_veil","veil","wedding_veil","wedding_gloves","dress","gloves","tiara"]},
- {keys:["정장","수트","양복","비즈니스","suit","formalwear","formal wear"],terms:["suit","business_suit","pantsuit","blazer","vest","dress_shirt","necktie","bowtie","waistcoat","slacks","oxford_shoes"]},
- {keys:["망토","케이프","클록","cloak","cape"],terms:["cape","cloak","capelet","hooded_cloak","mantle","poncho"]},
- {keys:["드레스","원피스","gown","dress"],terms:["dress","gown","sundress","evening_gown","wedding_dress","pinafore_dress","cocktail_dress"]},
- {keys:["치마","스커트","skirt"],terms:["skirt","pleated_skirt","miniskirt","long_skirt","pencil_skirt","tiered_skirt","frilled_skirt"]},
- {keys:["바지","팬츠","pants","trousers"],terms:["pants","trousers","shorts","jeans","leggings","bloomers","hakama"]},
- {keys:["부츠","boots","신발","구두","shoes","footwear"],terms:["boots","ankle_boots","thigh_boots","high_heels","sneakers","sandals","loafers","mary_janes","shoes"]},
- {keys:["장갑","gloves"],terms:["gloves","fingerless_gloves","gauntlets","arm_warmers"]},
- {keys:["모자","hat","headwear"],terms:["hat","beret","cap","bonnet","hood","helmet","witch_hat","wizard_hat","pointed_hat","headband"]},
- {keys:["속옷","란제리","underwear","lingerie"],terms:["underwear","lingerie","bra","panties","stockings","garter","corset"]},
- {keys:["캐주얼","일상복","평상복","casual"],terms:["hoodie","sweater","cardigan","t_shirt","jeans","shorts","sneakers","jacket","sweatpants"]},
- {keys:["비옷","레인코트","우비","raincoat"],terms:["raincoat","rain_poncho","umbrella_hat","boots"]},
- {keys:["앞치마","에이프런","apron"],terms:["apron","maid_apron","pinafore","pinafore_dress"]}
-];
+ ["바다|바닷가|해변|해수욕장|해양|바닷물|파도|물놀이|수영|수영장|서핑|휴양지|바캉스|여름휴가|beach|ocean|sea|water|swimming|pool|surf|vacation","swimsuit|bikini|one_piece_swimsuit|school_swimsuit|wetsuit|rash_guard|swim_briefs|swim_trunks|slingshot_swimsuit|swimsuit_cover_up|sarong|pareo|beachwear|beach_towel|sun_hat|sunhat|straw_hat|sunglasses|sandals|flip_flops|barefoot|sundress|shorts|tank_top|diving_mask|goggles"],
+ ["판타지|환상|이세계|마법|마법사|마녀|마도사|요정|엘프|판타지풍|fantasy|magic|wizard|witch|mage|fairy|elf","robe|wizard_robe|hooded_robe|open_robe|cloak|cape|capelet|mantle|hood|witch_hat|wizard_hat|pointed_hat|tunic|tabard|surcoat|corset|medieval_clothes|chainmail|breastplate|cuirass|pauldrons|gauntlets|greaves|helmet|crown|circlet|boots|gloves"],
+ ["학교|교복|학원|학생|학생복|학교생활|school|school uniform|student|academy","school_uniform|serafuku|sailor_uniform|gakuran|school_swimsuit|sailor_collar|sailor_shirt|blazer|pleated_skirt|neckerchief|neck_ribbon|school_hat|mary_janes|loafers|school_bag|school_gym_uniform|gym_uniform|gym_shirt|gym_shorts|bloomers|dress_shirt|ribbon"],
+ ["갑옷|아머|방어구|중갑|경갑|기사|전사|기사단|knight|warrior|armor|armour","armor|armour|plate_armor|full_plate_armor|chainmail|scale_armor|breastplate|cuirass|pauldrons|shoulder_armor|armored_gloves|gauntlets|greaves|armored_boots|helmet|bikini_armor|armored_skirt|armored_dress|armor_dress|mail_armor|tabard|surcoat|cloak|cape"],
+ ["로브|법의|가운|robe|robes|bathrobe","robe|hooded_robe|open_robe|wizard_robe|cassock|chasuble|kimono|cloak|cape|mantle|tunic"],
+ ["겨울|눈|추위|한파|방한|겨울옷|winter|snow|cold","coat|winter_coat|parka|down_jacket|jacket|sweater|turtleneck|scarf|muffler|gloves|mittens|earmuffs|knit_hat|beanie|boots|leg_warmers|thick_clothes"],
+ ["여름|더위|폭염|여름옷|summer|hot weather","sundress|summer_dress|tank_top|crop_top|shorts|short_sleeves|sleeveless|swimsuit|sandals|sun_hat|straw_hat|sunglasses|light_clothes"],
+ ["비|장마|우천|빗속|비오는날|rain|rainy|monsoon","raincoat|rain_poncho|poncho|umbrella|rain_boots|rubber_boots|hood|waterproof_jacket|rain_hat"],
+ ["사막|유목민|중동|아라비아|모래|desert|nomad|arabian|middle east","robe|cloak|hood|veil|headscarf|turban|keffiyeh|sash|tunic|abaya|kaftan|sandals|boots|wrap|draped_clothes"],
+ ["숲|삼림|정글|산림|forest|jungle|ranger|woodland","cloak|hood|cape|tunic|leather_armor|leather_clothes|boots|gloves|leggings|belt|quiver"],
+ ["고딕|고스로리|로리타|빅토리아|gothic|lolita|victorian","gothic_lolita|lolita_fashion|corset|frills|lace|petticoat|pinafore_dress|headdress|bonnet|long_skirt|dress|ribbon|parasol|lace_gloves|high_heels"],
+ ["스팀펑크|steam punk|steampunk","steampunk|corset|goggles|top_hat|waistcoat|bustle|leather_coat|gloves|boots|belt|harness"],
+ ["사이버펑크|공상과학|미래|우주|우주복|메카|cyberpunk|sci fi|science fiction|futuristic|space|mecha","bodysuit|jumpsuit|pilot_suit|spacesuit|uniform|tactical_clothes|harness|gloves|boots|helmet|armor"],
+ ["군복|군대|군인|밀리터리|전투복|군사|military|soldier|army|tactical","military_uniform|military_jacket|uniform|military_hat|peaked_cap|beret|epaulettes|high_collar|jacket|coat|boots|gloves|tactical_clothes|combat_uniform|bulletproof_vest"],
+ ["간호사|의사|병원|의료|간호|doctor|nurse|hospital|medical","nurse|nurse_uniform|labcoat|white_coat|scrubs|medical_uniform|surgical_gown|gloves|mask|cap"],
+ ["요리사|셰프|주방|식당|요리|chef|cook|kitchen|restaurant","chef_uniform|chef_hat|apron|double_breasted_jacket|cook_uniform|bandana|gloves"],
+ ["경찰|소방관|경비|제복|경찰관|police|firefighter|security","police_uniform|police_hat|uniform|badge|bulletproof_vest|firefighter_uniform|helmet|boots|gloves"],
+ ["결혼|웨딩|신부|신랑|혼례|wedding|bridal|bride|groom","wedding_dress|bridal_veil|veil|wedding_gloves|dress|gown|suit|tuxedo|tiara|high_heels|long_gloves"],
+ ["정장|수트|양복|비즈니스|회사|사무실|출근|formal|suit|business|office","suit|business_suit|pantsuit|blazer|vest|waistcoat|dress_shirt|necktie|bowtie|slacks|pencil_skirt|oxford_shoes|high_heels"],
+ ["캐주얼|일상복|평상복|스트리트|streetwear|casual|daily wear","hoodie|sweater|cardigan|t_shirt|jeans|shorts|sneakers|jacket|sweatpants|baseball_cap|backpack"],
+ ["스포츠|운동|체육|헬스|체육관|스포츠웨어|sports|gym|fitness|athletic","sportswear|gym_uniform|jersey|tracksuit|leotard|leggings|sneakers|shorts|sports_bra|swimsuit"],
+ ["무대|공연|아이돌|가수|콘서트|댄서|춤|stage|idol|performer|concert|dancer|dance","stage_costume|idol_clothes|costume|leotard|tutu|frilled_dress|sequin|fishnet_stockings|high_heels|boots|gloves|headpiece"],
+ ["전통|한복|기모노|유카타|무녀|한푸|치파오|traditional|kimono|yukata|hanbok|hanfu|qipao","kimono|yukata|hakama|miko|japanese_clothes|chinese_clothes|hanfu|qipao|cheongsam|obi|kasa|geta|zori|hanbok|jeogori|chima"],
+ ["축제|마츠리|축제복|여름축제|festival|matsuri","yukata|kimono|happi|festival_outfit|obi|geta|zori|hair_ornament|fan|hachimaki"],
+ ["해적|선원|해군|pirate|sailor|navy","pirate_clothes|pirate_hat|sailor_uniform|sailor_collar|captain_coat|tricorn|boots|belt|coat|gloves"],
+ ["닌자|사무라이|무사|일본무사|ninja|samurai|ronin","ninja_clothes|shinobi_shozoku|samurai_armor|kimono|hakama|kataginu|kabuto|arm_guards|boots|tabi"],
+ ["수녀|성직자|신부|수도사|종교|nun|priest|monk|cleric|religious","nun_habit|nun|cassock|robe|veil|wimple|priest_robe|surplice|stole|mitre"],
+ ["천사|악마|뱀파이어|흡혈귀|천계|마계|angel|demon|vampire","robe|cloak|cape|dress|gothic_lolita|corset|veil|collar|boots|gloves"],
+ ["메이드|하녀|집사|버틀러|maid|butler|servant","maid|maid_headdress|maid_apron|apron|pinafore|frills|ribbon|dress|headband|butler_uniform|tailcoat|vest|gloves"],
+ ["공주|왕자|여왕|왕|귀족|왕실|royal|princess|prince|queen|king|noble","princess_dress|ball_gown|evening_gown|tiara|crown|cape|dress|gown|corset|long_gloves|high_heels|sash"],
+ ["카우보이|서부|웨스턴|cowboy|western","cowboy_hat|ten_gallon_hat|poncho|fringed_jacket|vest|chaps|boots|bandana|leather_gloves"],
+ ["캠핑|등산|하이킹|탐험|야외|camping|hiking|outdoor|explorer","outdoor_clothes|hiking_boots|backpack|parka|windbreaker|cargo_pants|shorts|hat|gloves|scarf"],
+ ["잠옷|수면|파자마|홈웨어|pajama|sleepwear|nightwear","pajamas|nightgown|sleepwear|robe|bathrobe|slippers|nightcap"],
+ ["속옷|란제리|브래지어|팬티|underwear|lingerie","underwear|lingerie|bra|panties|stockings|garter|corset|camisole|petticoat"],
+ ["안경|선글라스|아이웨어|eyewear|glasses|sunglasses","glasses|sunglasses|goggles|monocle|eyepatch"],
+ ["원피스|드레스|가운|dress|gown","dress|gown|sundress|evening_gown|wedding_dress|pinafore_dress|cocktail_dress|ball_gown"],
+ ["치마|스커트|skirt","skirt|pleated_skirt|miniskirt|long_skirt|pencil_skirt|tiered_skirt|frilled_skirt"],
+ ["바지|팬츠|pants|trousers","pants|trousers|shorts|jeans|leggings|bloomers|hakama"],
+ ["부츠|신발|구두|샌들|boots|shoes|footwear|sandals","boots|ankle_boots|thigh_boots|high_heels|sneakers|sandals|loafers|mary_janes|shoes|flip_flops"],
+ ["장갑|gloves","gloves|fingerless_gloves|gauntlets|arm_warmers"],
+ ["모자|두건|터번|모자류|hat|headwear|headgear","hat|beret|cap|bonnet|hood|helmet|witch_hat|wizard_hat|pointed_hat|headband|turban|headscarf"],
+ ["앞치마|에이프런|apron","apron|maid_apron|pinafore|pinafore_dress"]
+].map(function(pair){return {keys:pair[0].split("|"),terms:pair[1].split("|")}});
+function normalizeSearchText(value){
+ return String(value||"").toLowerCase().replace(/[_-]+/g," ").replace(/[^\wㄱ-ㅎㅏ-ㅣ가-힣\s]/g," ").replace(/\s+/g," ").trim();
+}
+function stripKoreanParticle(token){
+ var endings=["으로","에서","에게","까지","부터","처럼","보다","은","는","이","가","을","를","에","로","도","와","과","의","만"];
+ for(var i=0;i<endings.length;i++){var ending=endings[i];if(token.length>ending.length+1&&token.slice(-ending.length)===ending)return token.slice(0,-ending.length)}
+ return token;
+}
 function conceptTermsFor(query){
- var q=String(query||"").toLowerCase().replace(/[_-]+/g," ").trim(),terms=[];
+ var q=normalizeSearchText(query),terms=[];
  SEARCH_CONCEPTS.forEach(function(group){
-  if(group.keys.some(function(key){return q.indexOf(key.toLowerCase())!==-1})){
+  if(group.keys.some(function(key){return q.indexOf(normalizeSearchText(key))!==-1})){
    group.terms.forEach(function(term){if(terms.indexOf(term)===-1)terms.push(term)});
   }
  });
  return terms;
 }
 function tagContainsTerm(tag,term){
- var tokenized=String(tag.name||"").toLowerCase().split(/[_\s-]+/);
- if(tokenized.join("_")===term)return true;
- var termParts=term.toLowerCase().split(/[_\s-]+/).filter(Boolean);
- if(!termParts.length)return false;
- return termParts.every(function(part){return tokenized.indexOf(part)!==-1});
+ var values=[tag.name].concat(tag.aliases||[]).concat(tag.parents||[]).concat(tag.otherNames||[]);
+ var tokens=values.join(" ").toLowerCase().split(/[_\s-]+/);
+ var parts=String(term||"").toLowerCase().split(/[_\s-]+/).filter(Boolean);
+ return parts.length>0&&parts.every(function(part){return tokens.indexOf(part)!==-1});
+}
+function editDistance(a,b){
+ if(Math.abs(a.length-b.length)>2)return 3;
+ var prev=[],curr=[];for(var j=0;j<=b.length;j++)prev[j]=j;
+ for(var i=1;i<=a.length;i++){curr[0]=i;for(var k=1;k<=b.length;k++)curr[k]=Math.min(curr[k-1]+1,prev[k]+1,prev[k-1]+(a[i-1]===b[k-1]?0:1));var swap=prev;prev=curr;curr=swap}
+ return prev[b.length];
+}
+function searchTagScore(tag,query,translated,semanticTerms){
+ var fields=[tag.name,nice(tag.name)].concat(tag.aliases||[]).concat(tag.otherNames||[]);
+ if(tag.krTag)fields.push(tag.krTag);if(tag.krDesc)fields.push(tag.krDesc);if(tag.wikiDesc)fields.push(cleanWikiSummary(tag.wikiDesc));
+ var haystack=normalizeSearchText(fields.join(" "));
+ var q=normalizeSearchText(query),tr=normalizeSearchText(translated),score=0;
+ if(q&&haystack.indexOf(q)!==-1)score+=1200+q.length*2;
+ if(tr&&haystack.indexOf(tr)!==-1)score+=1000+tr.length*2;
+ var qTokens=q.split(" ").filter(Boolean).map(stripKoreanParticle),matched=0;
+ qTokens.forEach(function(token){
+  if(token.length<2)return;
+  if(haystack.indexOf(token)!==-1){matched++;return}
+  var words=haystack.split(" ");
+  if(words.some(function(word){return word.length>=Math.max(3,token.length-1)&&editDistance(token,word)<=((token.length>=6)?2:1)}))matched++;
+ });
+ if(qTokens.length&&matched===qTokens.length)score+=850+matched*30;else if(matched>0)score+=matched*90;
+ var translatedTokens=tr.split(" ").filter(Boolean);
+ if(translatedTokens.length)score+=translatedTokens.filter(function(token){return haystack.indexOf(token)!==-1}).length*65;
+ var conceptHits=semanticTerms.filter(function(term){return tagContainsTerm(tag,term)});
+ if(conceptHits.length)score+=500+conceptHits.length*24;
+ if(conceptHits.some(function(term){return normalizeSearchText(tag.name)===normalizeSearchText(term)}))score+=300;
+ return score;
 }
 function applyFilters(translatedQuery){
- var q=byId("query").value.trim().toLowerCase();
- var semanticTerms=conceptTermsFor(q);
- var translation=String(translatedQuery||"").toLowerCase().trim();
- var scored=[];
- allTags.forEach(function(t){
-  if(selectedSlot!=="all"&&t.slot!==selectedSlot)return;
-  if(selectedStatus!=="all"&&t.status!==selectedStatus)return;
-  if(!q&&!translation){scored.push({tag:t,score:0});return}
-  var aliases=(t.aliases||[]).join(" ").toLowerCase();
-  var haystack=(t.name+" "+aliases+" "+nice(t.name)).toLowerCase();
-  var direct=(haystack.indexOf(q)!==-1)||(translation&&haystack.indexOf(translation)!==-1);
-  var hits=semanticTerms.filter(function(term){return tagContainsTerm(t,term)});
-  if(direct||hits.length)scored.push({tag:t,score:(direct?1000:0)+hits.length*20+(hits.some(function(term){return t.name===term})?500:0)});
+ var q=byId("query").value.trim(),semanticTerms=Array.from(new Set(conceptTermsFor(q).concat(conceptTermsFor(translatedQuery)))),scored=[];
+ allTags.forEach(function(tag,index){
+  if(selectedSlot!=="all"&&tag.slot!==selectedSlot)return;
+  if(!q&&!translatedQuery){scored.push({tag:tag,score:0,index:index});return}
+  var score=searchTagScore(tag,q,translatedQuery,semanticTerms);
+  if(score>0)scored.push({tag:tag,score:score,index:index});
  });
- var sort=byId("sort").value;
- scored.sort(function(a,b){
-  if(sort==="alpha")return a.tag.name.localeCompare(b.tag.name);
-  if(sort==="alpha-desc")return b.tag.name.localeCompare(a.tag.name);
-  if(sort==="confidence")return b.score-a.score||b.tag.confidence-a.tag.confidence||b.tag.postCount-a.tag.postCount;
-  return b.score-a.score||b.tag.postCount-a.tag.postCount;
- });
+ scored.sort(function(a,b){return b.score-a.score||a.index-b.index});
  filtered=scored.map(function(x){return x.tag});
  page=1;renderList();
- if(q&&semanticTerms.length)byId("subheading").textContent="관련 의상 키워드 확장 검색 · "+semanticTerms.length+"개 관련 키워드";
- else if(q&&/[\u3131-\uD79D]/.test(q)&&!translation)byId("subheading").textContent="한국어 검색어와 일치하는 태그 또는 사전 키워드가 없습니다.";
+ if(q&&semanticTerms.length)byId("subheading").textContent="입력한 의미와 연관된 의상 태그를 함께 찾았습니다.";
+ else byId("subheading").textContent=selectedSlot==="all"?"태그명·한국어 뜻·별칭을 함께 검색합니다.":(SLOT.find(function(x){return x.id===selectedSlot})||SLOT[0]).name+" 분류";
+ return filtered.length;
 }
 async function runSearch(){
- var q=byId("query").value.trim();
- var translated="";
- if(q&&/[\u3131-\uD79D]/.test(q)&&conceptTermsFor(q).length===0)translated=await translateEnglish(q);
- applyFilters(translated);
+ var token=++searchVersion,q=byId("query").value.trim();
+ var localCount=applyFilters("");
+ if(!q||localCount>0||!/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(q))return;
+ var translated=await translateEnglish(q);
+ if(token!==searchVersion)return;
+ if(translated)applyFilters(translated);
 }
 function renderList(){
  var title=SLOT.find(function(x){return x.id===selectedSlot})||SLOT[0];
