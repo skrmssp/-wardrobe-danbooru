@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17191d"><title>WARDROBE — Danbooru Clothing Archive</title>
+<style>
+:root{color-scheme:dark;--bg:#101215;--panel:#191c21;--line:#30353e;--muted:#929aa7;--text:#f1f2f4;--accent:#c8a879}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,"Noto Sans KR",system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 30px;background:#17191d}.brand{font:700 19px Georgia,serif;letter-spacing:.18em}.brand small{display:block;color:var(--muted);font:10px system-ui;letter-spacing:.22em}.hero{padding:38px 30px 25px;max-width:1600px;margin:auto}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--accent);font-weight:700}.hero h1{font:400 clamp(27px,4vw,42px)/1.15 Georgia,serif;margin:8px 0}.hero p{color:var(--muted);margin:0 0 22px}.search{display:flex;max-width:780px;background:var(--panel);border:1px solid #454b55;border-radius:7px;overflow:hidden}.search input{flex:1;min-width:0;padding:15px 17px;background:transparent;border:0;outline:0;color:var(--text)}.search button{border:0;border-left:1px solid var(--line);background:#292d34;padding:0 22px;color:var(--accent)}.tabs{display:flex;gap:7px;overflow:auto;padding:0 30px 17px;max-width:1600px;margin:auto;border-bottom:1px solid var(--line)}.tab{white-space:nowrap;border:1px solid var(--line);background:transparent;color:#aeb4be;padding:8px 14px;border-radius:4px}.tab.active{color:#17191d;background:var(--accent);border-color:var(--accent);font-weight:700}.layout{display:grid;grid-template-columns:205px minmax(0,1fr) 310px;gap:20px;max-width:1600px;margin:22px auto;padding:0 30px}.sidebar,.detail{background:var(--panel);border:1px solid var(--line);border-radius:6px;align-self:start}.sidehead,.detailhead{padding:15px 16px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.18em;color:var(--accent);font-weight:700}.catlist{padding:8px}.cat{display:flex;justify-content:space-between;width:100%;text-align:left;padding:10px 11px;border:0;border-radius:4px;background:transparent;color:#b8bec7}.cat:hover,.cat.active{background:#2a2e35;color:#fff}.cat span{color:#737c89}.resultshead{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px;gap:12px}.resultshead h2{font:400 21px Georgia,serif;margin:0}.count,.status{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}.tile{padding:0;text-align:left;overflow:hidden;border:1px solid var(--line);border-radius:5px;background:var(--panel)}.tile:hover{border-color:var(--accent)}.thumb{height:145px;background:#252930;display:flex;align-items:center;justify-content:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.placeholder{color:#6e7783;font:26px Georgia,serif}.tiletext{padding:10px 11px}.tagname{font-weight:650;overflow-wrap:anywhere}.tagmeta{font-size:11px;color:var(--muted);margin-top:3px}.detail{position:sticky;top:85px;overflow:hidden}.detailimage{height:250px;background:#242830;display:flex;align-items:center;justify-content:center}.detailimage img{width:100%;height:100%;object-fit:contain}.detailbody{padding:16px}.detailbody h3{font:400 22px Georgia,serif;margin:0 0 5px;overflow-wrap:anywhere}.subtag{font-size:11px;color:var(--muted);margin-bottom:16px}.field{border-top:1px solid var(--line);padding:12px 0}.field label{display:block;font-size:9px;letter-spacing:.16em;color:var(--accent);margin-bottom:5px}.field p{margin:0;color:#c2c7ce;font-size:12px}.actions{display:flex;gap:7px;margin-top:15px}.action{flex:1;padding:9px 8px;border:1px solid var(--line);background:#252a31;border-radius:4px;font-size:11px}.action.primary{background:var(--accent);border-color:var(--accent);color:#17191d;font-weight:700}.empty{padding:45px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line)}.loadmore{display:block;margin:20px auto;padding:10px 22px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}.footer{max-width:1600px;margin:20px auto 40px;padding:0 30px;color:#77808c;font-size:11px}.footer a{color:var(--accent)}.mobile-detail{display:none}@media(max-width:1100px){.layout{grid-template-columns:180px minmax(0,1fr)}.detail{display:none}}@media(max-width:650px){.top{height:58px;padding:0 17px}.hero{padding:27px 17px 20px}.tabs{padding:0 17px 14px}.layout{display:block;padding:0 17px;margin-top:15px}.sidebar{margin-bottom:17px}.catlist{display:flex;overflow:auto;gap:5px}.cat{white-space:nowrap;width:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.thumb{height:125px}.footer{padding:0 17px}.mobile-detail{display:block;margin-top:18px}}
+</style></head><body>
+<header class="top"><div class="brand">WARDROBE<small>DANBOORU CLOTHING ARCHIVE</small></div></header>
+<section class="hero"><div class="eyebrow">CLOTHING / COSTUME / ACCESSORIES</div><h1>Explore the language of clothing.</h1><p>의상 태그를 검색하고, 분류별로 탐색하고, 실제 이미지로 확인하세요.</p><form class="search" id="searchForm"><input id="searchInput" autocomplete="off" placeholder="태그 검색 · 예: cape, pleated skirt, armor"><button type="submit">SEARCH ↗</button></form></section>
+<nav class="tabs" id="tabs"></nav><main class="layout"><aside class="sidebar"><div class="sidehead">CATEGORIES</div><div class="catlist" id="categories"></div></aside><section><div class="resultshead"><h2 id="sectionTitle">상의 / TOPS</h2><div class="count" id="resultCount">불러오는 중…</div></div><div class="grid" id="grid"></div><div id="status" class="status"></div><button class="loadmore" id="loadMore" hidden>더 불러오기</button><div id="mobileDetail" class="mobile-detail"></div></section><aside class="detail" id="detail"><div class="detailhead">TAG DETAILS</div><div class="detailbody"><p style="color:var(--muted)">태그 카드를 선택하면 대표 이미지와 상세 정보를 확인할 수 있습니다.</p></div></aside></main>
+<footer class="footer">Tag data and sample images are retrieved from <a href="https://danbooru.donmai.us/" target="_blank" rel="noreferrer">Danbooru</a>. Sample images use general-audience posts where available. WARDROBE is an independent fan-made index.</footer>
+<script>
+var API="https://danbooru.donmai.us";
+var cats=[
+["상의","TOPS","shirt blouse sweater t-shirt tank_top crop_top hoodie sweatshirt vest corset bodysuit uniform sailor jersey tunic"],
+["겉옷","OUTERWEAR","coat jacket cape cloak cardigan poncho mantle shawl parka trench_coat haori robe"],
+["하의","BOTTOMS","skirt pants shorts trousers jeans leggings bloomers hakama culottes hot_pants"],
+["원피스·전신","DRESSES & ONE-PIECE","dress gown jumpsuit overalls romper leotard kimono bodysuit swimsuit"],
+["어깨·팔","ARMS & SHOULDERS","sleeves sleeveless detached_sleeves arm_warmers shoulder_pads epaulette armlet bracelet cuff"],
+["손·장갑","HANDS & GLOVES","gloves fingerless_gloves mittens gauntlets wristband hand_wraps"],
+["다리","LEGWEAR","thighhighs stockings pantyhose socks garter leg_warmers kneehighs fishnet tights"],
+["발·신발","FOOTWEAR","shoes boots high_heels sneakers sandals loafers geta slippers platform_shoes"],
+["머리·모자","HEADWEAR","hat cap beret headband hairband hood veil crown helmet bonnet headwear"],
+["목·넥웨어","NECKWEAR","scarf necktie bowtie choker collar neck_ribbon cravat necklace"],
+["장신구","ACCESSORIES","belt sash ribbon brooch earrings jewelry bag backpack pouch suspenders harness holster"],
+["전통·특수복","TRADITIONAL & SPECIAL","miko nun wedding_dress military_uniform school_uniform maid nurse cheerleader bikini armor"]
+];
+var active=0,tab="ALL",page=1,tags=[],busy=false;
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pretty(s){return String(s||"").replace(/_/g," ")}
+function count(n){return Number(n||0).toLocaleString("ko-KR")}
+function renderNav(){
+ var tabs=["ALL","CLOTHING","TOPS","OUTERWEAR","BOTTOMS","DRESSES","ACCESSORIES"],h="";
+ tabs.forEach(function(t){h+='<button class="tab '+(tab===t?"active":"")+'" data-tab="'+t+'">'+t+"</button>"});
+ el("tabs").innerHTML=h;
+ h="";cats.forEach(function(c,i){h+='<button class="cat '+(active===i?"active":"")+'" data-cat="'+i+'">'+c[0]+'<span>›</span></button>'});
+ el("categories").innerHTML=h;
+ Array.from(el("tabs").querySelectorAll("button")).forEach(function(b){b.onclick=function(){tab=b.dataset.tab;var m={TOPS:0,OUTERWEAR:1,BOTTOMS:2,DRESSES:3,ACCESSORIES:10};active=m[tab]||0;renderNav();loadCategory()}});
+ Array.from(el("categories").querySelectorAll("button")).forEach(function(b){b.onclick=function(){active=Number(b.dataset.cat);tab="CLOTHING";renderNav();loadCategory()}});
+}
+async function fetchTags(term,p){
+ var q=new URLSearchParams();q.set("search[name_matches]","*"+term+"*");q.set("search[category]","0");q.set("limit","100");q.set("page",String(p||1));q.set("order","count");
+ var r=await fetch(API+"/tags.json?"+q.toString(),{headers:{Accept:"application/json"}});
+ if(!r.ok)throw Error("Danbooru API 응답 오류 ("+r.status+")");return r.json();
+}
+async function loadCategory(){
+ tags=[];page=1;el("searchInput").value="";el("sectionTitle").textContent=cats[active][0]+" / "+cats[active][1];el("grid").innerHTML="";el("status").textContent="Danbooru 태그 검색 중…";el("loadMore").hidden=true;
+ try{
+  var terms=cats[active][2].split(" "),all=await Promise.all(terms.map(function(t){return fetchTags(t,1).catch(function(){return []})})),map={};
+  all.flat().forEach(function(t){if(t&&t.name)map[t.name]=t});
+  tags=Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){return (b.post_count||0)-(a.post_count||0)});
+  renderTags();el("resultCount").textContent=count(tags.length)+" tags · General";el("status").textContent=tags.length?"검색어 기반으로 모은 태그입니다. 태그는 여러 분류에 중복될 수 있습니다.":"결과가 없습니다. 검색창에서 태그를 찾아보세요.";
+ }catch(e){el("status").textContent=e.message+" — 네트워크 연결을 확인하세요."}
+}
+async function searchTags(term,more){
+ if(busy)return;busy=true;if(!more){tags=[];page=1;el("grid").innerHTML="";el("status").textContent="검색 중…"}
+ try{var data=await fetchTags(term,page),seen={};tags.forEach(function(t){seen[t.name]=1});data.forEach(function(t){if(!seen[t.name])tags.push(t)});tags.sort(function(a,b){return (b.post_count||0)-(a.post_count||0)});renderTags();el("resultCount").textContent=count(tags.length)+" results";el("status").textContent=data.length?"Danbooru General 태그 · "+term:"검색 결과가 없습니다.";el("loadMore").hidden=data.length<100}
+ catch(e){el("status").textContent=e.message+" — Danbooru API 연결을 확인하세요."}finally{busy=false}
+}
+async function sample(tag){
+ var q=new URLSearchParams();q.set("tags",tag.name+" rating:g");q.set("limit","1");q.set("random","true");
+ var r=await fetch(API+"/posts.json?"+q.toString());if(!r.ok)throw Error("post request failed");var d=await r.json();return d[0]||null;
+}
+function renderTags(){
+ var h="";tags.forEach(function(t,i){h+='<button class="tile" data-i="'+i+'"><div class="thumb"><span class="placeholder">W</span></div><div class="tiletext"><div class="tagname">'+esc(pretty(t.name))+'</div><div class="tagmeta">'+count(t.post_count)+' posts</div></div></button>'});
+ el("grid").innerHTML=h;
+ Array.from(el("grid").querySelectorAll(".tile")).forEach(function(b){var t=tags[Number(b.dataset.i)],thumb=b.querySelector(".thumb");sample(t).then(function(p){if(p){var src=p.preview_file_url||p.large_file_url||p.file_url;if(src)thumb.innerHTML='<img loading="lazy" src="'+esc(src)+'" alt="'+esc(t.name)+'" referrerpolicy="no-referrer">'}}).catch(function(){});b.onclick=function(){selectTag(t)}});
+}
+function detailHTML(t,p){
+ var src=p&&(p.large_file_url||p.file_url||p.preview_file_url),words=t.name.split("_").filter(function(x){return x.length>2}).slice(0,4),chips=words.map(function(x){return '<span class="action">'+esc(x)+'</span>'}).join("");
+ return '<div class="detailhead">TAG DETAILS</div><div class="detailimage">'+(src?'<img src="'+esc(src)+'" alt="'+esc(t.name)+'" referrerpolicy="no-referrer">':'<span class="placeholder">NO SAMPLE</span>')+'</div><div class="detailbody"><h3>'+esc(pretty(t.name))+'</h3><div class="subtag">'+esc(t.name)+'</div><div class="field"><label>POST COUNT</label><p>'+count(t.post_count)+' posts</p></div><div class="field"><label>CATEGORY</label><p>General · Clothing-related search result</p></div><div class="field"><label>RELATED WORDS</label><div class="actions">'+(chips||"—")+'</div></div><div class="actions"><button class="action primary" id="copyTag">태그 복사</button><button class="action" id="openTag">Danbooru ↗</button></div></div>';
+}
+async function selectTag(t){
+ el("detail").innerHTML='<div class="detailhead">TAG DETAILS</div><div class="detailbody"><h3>'+esc(pretty(t.name))+'</h3><p class="status">대표 이미지를 불러오는 중…</p></div>';
+ try{var p=await sample(t),h=detailHTML(t,p);el("detail").innerHTML=h;el("mobileDetail").innerHTML=h;
+  ["detail","mobileDetail"].forEach(function(id){var root=el(id),copy=root.querySelector("#copyTag"),open=root.querySelector("#openTag");if(copy)copy.onclick=function(){navigator.clipboard.writeText(t.name).then(function(){copy.textContent="복사 완료"}).catch(function(){copy.textContent="복사 실패"})};if(open)open.onclick=function(){window.open(API+"/tags/"+encodeURIComponent(t.name),"_blank","noopener")}});
+ }catch(e){el("status").textContent="대표 이미지를 불러오지 못했습니다."}
+}
+el("searchForm").addEventListener("submit",function(e){e.preventDefault();var term=el("searchInput").value.trim().replace(/\s+/g,"_");if(!term)return;tab="ALL";renderNav();el("sectionTitle").textContent="SEARCH / "+term;searchTags(term,false)});
+el("loadMore").onclick=function(){page++;searchTags(el("searchInput").value.trim().replace(/\s+/g,"_"),true)};
+renderNav();loadCategory();
+</script></body></html>
