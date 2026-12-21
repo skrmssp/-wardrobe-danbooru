@@ -7,7 +7,20 @@
 <title>WARDROBE — Danbooru Clothing Index</title>
 <style>
 :root{color-scheme:dark;--bg:#111317;--surface:#191c22;--surface2:#20242b;--surface3:#292e37;--border:#323843;--muted:#929ba8;--text:#eef0f3;--gold:#c9aa7d;--gold2:#e3c69a;--green:#91b7a0;--red:#c88d83}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,"Noto Sans KR",system-ui,sans-serif}button,input,select{font:inherit}button{color:inherit;cursor:pointer}.topbar{height:64px;background:#17191e;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:22px;position:sticky;top:0;z-index:10}.logo{font:700 18px Georgia,serif;letter-spacing:.2em}.logo small{display:block;color:var(--muted);font:9px system-ui;letter-spacing:.22em;margin-top:3px}.topmeta{margin-left:auto;color:var(--muted);font-size:11px}.hero{max-width:1680px;margin:auto;padding:34px 28px 22px}.kicker{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em}.hero h1{font:400 clamp(27px,3.6vw,40px)/1.15 Georgia,serif;margin:8px 0}.hero p{margin:0 0 20px;color:var(--muted);font-size:13px}.searchrow{display:flex;gap:9px;max-width:930px}.searchbox{display:flex;flex:1;min-width:0;border:1px solid #454c58;background:var(--surface);border-radius:6px;overflow:hidden}.searchbox:focus-within{border-color:var(--gold)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:14px 16px;color:var(--text)}.searchbox button{border:0;border-left:1px solid var(--border);background:var(--surface3);padding:0 20px;color:var(--gold2);font-weight:700;font-size:11px;letter-spacing:.08em}.sort{border:1px solid var(--border);background:var(--surface);border-radius:6px;padding:0 12px;color:#cbd0d7}.sourcebar{max-width:1680px;margin:auto;padding:0 28px 18px;display:flex;gap:8px;flex-wrap:wrap}.stat{border:1px solid var(--border);background:var(--surface);border-radius:4px;padding:7px 10px;color:#b8c0cb;font-size:11px}.stat strong{color:var(--gold2);font-weight:700}.shell{max-width:1680px;margin:0 auto;padding:0 28px 30px;display:grid;grid-template-columns:225px minmax(0,1fr) 325px;gap:18px;align-items:start}.sidebar,.inspector{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden}.side-title,.inspect-title{padding:14px 15px;border-bottom:1px solid var(--border);font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}.side-note{padding:10px 14px 3px;color:#798391;font-size:10px}.cats{padding:7px}.cat{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 10px;border:0;background:transparent;border-radius:4px;color:#b9c0c9;font-size:12px}.cat:hover,.cat.active{background:#2a2f38;color:#fff}.cat.active{box-shadow:inset 2px 0 var(--gold)}.cat-count{color:#78818e;font-size:10px;font-variant-numeric:tabular-nums}.cat.active .cat-count{color:var(--gold2)}.content{min-width:0}.content-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 14px}.content-head h2{font:400 22px Georgia,serif;margin:0}.content-sub{color:var(--muted);font-size:11px;margin-top:3px}.result-count{color:var(--muted);font-size:11px;white-space:nowrap}.filters{display:flex;align-items:center;gap:7px;margin-bottom:13px;flex-wrap:wrap}.filter{padding:6px 9px;border:1px solid var(--border);background:transparent;border-radius:4px;color:#aeb6c0;font-size:10px}.filter.active{background:#303640;color:var(--gold2);border-color:#5a5142}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}.tag-card{min-width:0;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:12px 12px 10px;min-height:91px;transition:border-color .15s,background .15s}.tag-card:hover{border-color:var(--gold);background:#20242b}.tag-card.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.tag-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}.tag-alias{font-size:10px;color:#818b98;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}.tag-footer{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:9px}.post-count{font-size:10px;color:#a6aebb;font-variant-numeric:tabular-nums}.review{font-size:9px;color:#d0a18f;border:1px solid #604a43;border-radius:3px;padding:1px 4px}.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px 0}.pager button{border:1px solid var(--border);background:var(--surface2);padding:8px 13px;border-radius:4px;font-size:11px}.pager button:disabled{opacity:.35;cursor:not-allowed}.pager span{font-size:11px;color:var(--muted)}.status{padding:18px 5px;color:var(--muted);font-size:12px}.error{color:#e3a79b}.inspector{position:sticky;top:80px}.inspect-empty{padding:20px 16px;color:var(--muted);font-size:12px}.preview{height:250px;background:#232831;display:flex;align-items:center;justify-content:center;overflow:hidden}.preview img{width:100%;height:100%;object-fit:contain}.preview-placeholder{color:#6f7886;font:30px Georgia,serif}.inspect-body{padding:16px}.inspect-name{font:400 23px/1.2 Georgia,serif;margin:0 0 5px;overflow-wrap:anywhere}.inspect-raw{font-size:10px;color:#8993a0;overflow-wrap:anywhere}.inspect-fields{margin-top:15px}.field{border-top:1px solid var(--border);padding:11px 0}.field-label{display:block;color:var(--gold);font-size:9px;letter-spacing:.16em;margin-bottom:5px}.field-value{font-size:12px;color:#c6cbd2;overflow-wrap:anywhere}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{border:1px solid var(--border);background:#232831;border-radius:3px;padding:4px 6px;color:#c5ccd5;font-size:10px}.confidence{display:inline-flex;align-items:center;gap:5px}.dot{width:6px;height:6px;border-radius:50%;background:var(--green)}.dot.low{background:#d29a83}.actions{display:flex;gap:7px;margin-top:14px}.action{flex:1;padding:9px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface3);font-size:10px;text-align:center;text-decoration:none;color:var(--text)}.action.primary{background:var(--gold);border-color:var(--gold);color:#17191d;font-weight:700}.mobile-inspector{display:none}.footnote{max-width:1680px;margin:0 auto;padding:0 28px 34px;color:#77818e;font-size:10px;line-height:1.8}.footnote a{color:var(--gold2)}@media(max-width:1180px){.shell{grid-template-columns:205px minmax(0,1fr)}.inspector{display:none}.mobile-inspector{display:block;margin-top:18px}}@media(max-width:680px){.topbar{height:56px;padding:0 16px}.topmeta{display:none}.hero{padding:25px 16px 18px}.sourcebar{padding:0 16px 14px}.shell{display:block;padding:0 16px 24px}.sidebar{margin-bottom:15px}.cats{display:flex;overflow-x:auto;gap:5px}.cat{width:auto;white-space:nowrap;flex-shrink:0}.side-note{display:none}.cat-count{margin-left:6px}.searchrow{display:block}.sort{margin-top:8px;height:38px;width:100%}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tag-card{min-height:86px;padding:10px}.content-head h2{font-size:20px}.footnote{padding:0 16px 25px}.preview{height:220px}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,"Noto Sans KR",system-ui,sans-serif}button,input,select{font:inherit}button{color:inherit;cursor:pointer}.topbar{height:64px;background:#17191e;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:22px;position:sticky;top:0;z-index:10}.logo{font:700 18px Georgia,serif;letter-spacing:.2em}.logo small{display:block;color:var(--muted);font:9px system-ui;letter-spacing:.22em;margin-top:3px}.topmeta{margin-left:auto;color:var(--muted);font-size:11px}.hero{max-width:1680px;margin:auto;padding:34px 28px 22px}.kicker{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em}.hero h1{font:400 clamp(27px,3.6vw,40px)/1.15 Georgia,serif;margin:8px 0}.hero p{margin:0 0 20px;color:var(--muted);font-size:13px}.searchrow{display:flex;gap:9px;max-width:930px}.searchbox{display:flex;flex:1;min-width:0;border:1px solid #454c58;background:var(--surface);border-radius:6px;overflow:hidden}.searchbox:focus-within{border-color:var(--gold)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:14px 16px;color:var(--text)}.searchbox button{border:0;border-left:1px solid var(--border);background:var(--surface3);padding:0 20px;color:var(--gold2);font-weight:700;font-size:11px;letter-spacing:.08em}.sort{border:1px solid var(--border);background:var(--surface);border-radius:6px;padding:0 12px;color:#cbd0d7}.sourcebar{max-width:1680px;margin:auto;padding:0 28px 18px;display:flex;gap:8px;flex-wrap:wrap}.stat{border:1px solid var(--border);background:var(--surface);border-radius:4px;padding:7px 10px;color:#b8c0cb;font-size:11px}.stat strong{color:var(--gold2);font-weight:700}.shell{max-width:1680px;margin:0 auto;padding:0 28px 30px;display:grid;grid-template-columns:225px minmax(0,1fr) 325px;gap:18px;align-items:start}.sidebar,.inspector{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden}.side-title,.inspect-title{padding:14px 15px;border-bottom:1px solid var(--border);font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}.side-note{padding:10px 14px 3px;color:#798391;font-size:10px}.cats{padding:7px}.cat{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 10px;border:0;background:transparent;border-radius:4px;color:#b9c0c9;font-size:12px}.cat:hover,.cat.active{background:#2a2f38;color:#fff}.cat.active{box-shadow:inset 2px 0 var(--gold)}.cat-count{color:#78818e;font-size:10px;font-variant-numeric:tabular-nums}.cat.active .cat-count{color:var(--gold2)}.content{min-width:0}.content-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 14px}.content-head h2{font:400 22px Georgia,serif;margin:0}.content-sub{color:var(--muted);font-size:11px;margin-top:3px}.result-count{color:var(--muted);font-size:11px;white-space:nowrap}.filters{display:flex;align-items:center;gap:7px;margin-bottom:13px;flex-wrap:wrap}.filter{padding:6px 9px;border:1px solid var(--border);background:transparent;border-radius:4px;color:#aeb6c0;font-size:10px}.filter.active{background:#303640;color:var(--gold2);border-color:#5a5142}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}.tag-card{min-width:0;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:12px 12px 10px;min-height:91px;transition:border-color .15s,background .15s}.tag-card:hover{border-color:var(--gold);background:#20242b}.tag-card.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.tag-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}.tag-alias{font-size:10px;color:#818b98;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}.tag-footer{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:9px}.post-count{font-size:10px;color:#a6aebb;font-variant-numeric:tabular-nums}.review{font-size:9px;color:#d0a18f;border:1px solid #604a43;border-radius:3px;padding:1px 4px}
+.card-preview{height:118px;margin:-12px -12px 10px;background:#252a32;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#7d8794;font-size:10px;letter-spacing:.08em}
+.card-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.card-preview .no-image{padding:10px;text-align:center}
+.tag-ko{font-size:12px;color:var(--gold2);font-weight:650;line-height:1.35;margin-top:3px;min-height:17px}
+.tag-summary{font-size:10px;line-height:1.45;color:#aab2bd;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:28px}
+.explain-box{border:1px solid #4b4438;background:#211f1b;border-radius:5px;padding:12px;margin:13px 0 15px}
+.explain-box .field-label{margin-bottom:6px}
+.explain-text{font-size:12px;line-height:1.7;color:#e2e2df}
+.explain-source{font-size:9px;color:#a79b87;margin-top:7px}
+.wiki-box{border-top:1px solid var(--border);padding:11px 0;color:#aab2bd;font-size:11px;line-height:1.6}
+.wiki-box summary{cursor:pointer;color:var(--gold2);font-size:10px}
+@media(max-width:680px){.card-preview{height:105px;margin:-10px -10px 9px}.tag-summary{-webkit-line-clamp:3}}
+.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px 0}.pager button{border:1px solid var(--border);background:var(--surface2);padding:8px 13px;border-radius:4px;font-size:11px}.pager button:disabled{opacity:.35;cursor:not-allowed}.pager span{font-size:11px;color:var(--muted)}.status{padding:18px 5px;color:var(--muted);font-size:12px}.error{color:#e3a79b}.inspector{position:sticky;top:80px}.inspect-empty{padding:20px 16px;color:var(--muted);font-size:12px}.preview{height:250px;background:#232831;display:flex;align-items:center;justify-content:center;overflow:hidden}.preview img{width:100%;height:100%;object-fit:contain}.preview-placeholder{color:#6f7886;font:30px Georgia,serif}.inspect-body{padding:16px}.inspect-name{font:400 23px/1.2 Georgia,serif;margin:0 0 5px;overflow-wrap:anywhere}.inspect-raw{font-size:10px;color:#8993a0;overflow-wrap:anywhere}.inspect-fields{margin-top:15px}.field{border-top:1px solid var(--border);padding:11px 0}.field-label{display:block;color:var(--gold);font-size:9px;letter-spacing:.16em;margin-bottom:5px}.field-value{font-size:12px;color:#c6cbd2;overflow-wrap:anywhere}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{border:1px solid var(--border);background:#232831;border-radius:3px;padding:4px 6px;color:#c5ccd5;font-size:10px}.confidence{display:inline-flex;align-items:center;gap:5px}.dot{width:6px;height:6px;border-radius:50%;background:var(--green)}.dot.low{background:#d29a83}.actions{display:flex;gap:7px;margin-top:14px}.action{flex:1;padding:9px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface3);font-size:10px;text-align:center;text-decoration:none;color:var(--text)}.action.primary{background:var(--gold);border-color:var(--gold);color:#17191d;font-weight:700}.mobile-inspector{display:none}.footnote{max-width:1680px;margin:0 auto;padding:0 28px 34px;color:#77818e;font-size:10px;line-height:1.8}.footnote a{color:var(--gold2)}@media(max-width:1180px){.shell{grid-template-columns:205px minmax(0,1fr)}.inspector{display:none}.mobile-inspector{display:block;margin-top:18px}}@media(max-width:680px){.topbar{height:56px;padding:0 16px}.topmeta{display:none}.hero{padding:25px 16px 18px}.sourcebar{padding:0 16px 14px}.shell{display:block;padding:0 16px 24px}.sidebar{margin-bottom:15px}.cats{display:flex;overflow-x:auto;gap:5px}.cat{width:auto;white-space:nowrap;flex-shrink:0}.side-note{display:none}.cat-count{margin-left:6px}.searchrow{display:block}.sort{margin-top:8px;height:38px;width:100%}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tag-card{min-height:86px;padding:10px}.content-head h2{font-size:20px}.footnote{padding:0 16px 25px}.preview{height:220px}}
 </style>
 </head>
 <body>
@@ -66,7 +79,133 @@ function normalise(row){
  var aliases=[];try{aliases=JSON.parse(row.aliases||"[]");if(!Array.isArray(aliases))aliases=[]}catch(e){aliases=[]}
  return {name:row.tag||"",aliases:aliases,sourceCategory:row.danbooru_category||"",category:row.category||"",slot:row.subcategory||"unclassified",confidence:Number(row.confidence||0),status:row.status||"needs_review",postCount:Number(row.post_count||0)}
 }
+
+var EXACT_KO={
+ shirt:{name:"셔츠",desc:"앞여밈과 칼라가 있는 기본 상의입니다. 단추가 달린 긴팔·반팔 셔츠 모두 포함하며, 티셔츠와는 구분됩니다."},
+ t_shirt:{name:"티셔츠",desc:"칼라와 앞단추가 없는 니트 원단 계열의 간편한 상의입니다. 짧은 소매가 흔하지만 긴팔 형태도 포함됩니다."},
+ blouse:{name:"블라우스",desc:"가볍고 부드러운 소재로 만든 여성용 상의 계열입니다. 셔츠보다 장식적이거나 여유로운 실루엣으로 그려지는 경우가 많습니다."},
+ long_sleeves:{name:"긴소매",desc:"소매가 손목 부근까지 내려오는 형태를 나타냅니다. 특정 옷 종류가 아니라 소매 길이에 관한 태그입니다."},
+ short_sleeves:{name:"반소매",desc:"소매가 팔꿈치보다 위에서 끝나는 짧은 소매 형태입니다."},
+ sleeveless:{name:"민소매",desc:"어깨에서 팔로 이어지는 소매 부분이 없는 상의 형태입니다."},
+ tank_top:{name:"탱크톱",desc:"어깨끈이 달린 민소매 상의입니다. 일반적으로 목둘레와 겨드랑이 부분이 넓게 열려 있습니다."},
+ crop_top:{name:"크롭톱",desc:"밑단이 짧아 배 또는 허리 일부가 드러나는 상의입니다."},
+ sweater:{name:"스웨터",desc:"털실이나 니트 소재로 짠 상의입니다. 보통 긴팔이며, 목선과 두께에 따라 다양한 형태가 있습니다."},
+ hoodie:{name:"후드티",desc:"목 뒤에 머리를 덮는 후드가 달린 상의입니다. 앞주머니나 끈이 함께 묘사되기도 합니다."},
+ cardigan:{name:"카디건",desc:"앞부분이 열리거나 단추·지퍼로 여미는 니트 겉옷입니다."},
+ jacket:{name:"재킷",desc:"허리 또는 엉덩이 부근까지 오는 짧은 겉옷입니다. 셔츠보다 두껍고 구조적인 형태가 많습니다."},
+ coat:{name:"코트",desc:"재킷보다 길고 두꺼운 겉옷입니다. 몸통과 팔을 덮으며 보온용 외투로 묘사됩니다."},
+ cape:{name:"케이프",desc:"어깨에 걸쳐 등과 팔 주변으로 늘어뜨리는 망토형 겉옷입니다. 일반적으로 소매가 없고 어깨에서 천이 퍼집니다."},
+ cloak:{name:"클록",desc:"어깨나 목 부분에 고정해 몸을 넓게 감싸는 망토형 겉옷입니다. 케이프보다 몸을 크게 덮는 형태로 자주 묘사됩니다."},
+ poncho:{name:"판초",desc:"머리가 들어갈 구멍이 있는 넓은 천을 어깨에 걸쳐 몸통을 덮는 옷입니다."},
+ vest:{name:"조끼",desc:"소매가 없는 상의형 겉옷입니다. 셔츠나 블라우스 위에 겹쳐 입는 형태가 일반적입니다."},
+ corset:{name:"코르셋",desc:"몸통을 조여 허리선을 강조하는 보정용 또는 장식용 의복입니다. 끈이나 후크로 여미는 구조가 자주 나타납니다."},
+ bodysuit:{name:"바디슈트",desc:"상체에서 가랑이까지 한 벌로 이어지는 몸에 밀착된 의복입니다."},
+ dress:{name:"드레스",desc:"상의와 치마 부분이 한 벌로 이어진 원피스형 의복입니다. 길이와 소매, 허리선, 치마 폭은 별도 태그로 구분될 수 있습니다."},
+ wedding_dress:{name:"웨딩드레스",desc:"결혼식 예복으로 입는 드레스입니다. 흰색·아이보리색과 긴 치마, 베일 등의 요소가 자주 함께 나타나지만 색이나 형태가 고정되지는 않습니다."},
+ school_uniform:{name:"교복",desc:"학교 소속을 나타내는 통일된 복장입니다. 세일러복, 블레이저, 셔츠와 치마 또는 바지 등 여러 형태가 포함됩니다."},
+ sailor_uniform:{name:"세일러복",desc:"선원복에서 유래한 칼라와 앞가슴의 스카프·리본 장식이 특징인 교복형 상의입니다."},
+ maid:{name:"메이드복",desc:"하녀 복장을 모티브로 한 의상입니다. 앞치마, 프릴, 머리 장식 등이 자주 포함되지만 디자인은 다양합니다."},
+ miko:{name:"무녀복",desc:"일본 신사에서 무녀가 입는 전통 복장입니다. 흰색 상의와 붉은색 하카마 조합이 대표적입니다."},
+ kimono:{name:"기모노",desc:"깃을 좌우로 겹쳐 여미고 넓은 소매와 오비 허리띠로 고정하는 일본 전통 의상입니다."},
+ yukata:{name:"유카타",desc:"기모노보다 가볍고 간소한 일본식 여름 겉옷입니다. 면 소재와 단순한 안감 구조, 오비를 이용한 여밈이 특징입니다."},
+ hakama:{name:"하카마",desc:"허리에서 발목까지 이어지는 일본 전통 하의입니다. 넓은 주름과 치마처럼 보이는 외형이 특징이며 바지형도 있습니다."},
+ skirt:{name:"치마",desc:"허리 아래에서 다리를 감싸거나 둘러싸는 하의입니다. 길이와 폭, 주름 유무에 따라 세부 태그가 나뉩니다."},
+ pleated_skirt:{name:"플리츠스커트",desc:"천을 일정한 간격으로 접어 세로 주름을 만든 치마입니다. 주름이 허리부터 밑단까지 반복되는 형태가 특징입니다."},
+ miniskirt:{name:"미니스커트",desc:"밑단이 허벅지 중간보다 위쪽에 오는 짧은 길이의 치마입니다."},
+ long_skirt:{name:"롱스커트",desc:"종아리 또는 발목 부근까지 내려오는 긴 길이의 치마입니다."},
+ pencil_skirt:{name:"펜슬 스커트",desc:"허리부터 무릎 부근까지 몸의 곡선을 따라 좁고 곧게 떨어지는 치마입니다."},
+ pants:{name:"바지",desc:"양쪽 다리를 각각 감싸는 하의입니다. 길이와 통, 허리 위치에 따라 세부 태그가 구분됩니다."},
+ jeans:{name:"청바지",desc:"데님 원단으로 만든 바지입니다. 진한 청색 외에도 다양한 색으로 묘사될 수 있습니다."},
+ shorts:{name:"반바지",desc:"밑단이 무릎 위에서 끝나는 짧은 바지입니다."},
+ bloomers:{name:"블루머",desc:"허벅지 부분에 여유가 있고 밑단을 조여 둥글게 부풀린 짧은 속바지형 하의입니다."},
+ leggings:{name:"레깅스",desc:"허리부터 발목까지 다리에 밀착되는 신축성 있는 하의입니다."},
+ thighhighs:{name:"사이하이 스타킹",desc:"허벅지 위쪽까지 올라오는 긴 양말 또는 스타킹입니다. 무릎 위에서 끝나는 니하이보다 길게 다리를 덮습니다."},
+ pantyhose:{name:"팬티스타킹",desc:"허리부터 발끝까지 한 장으로 이어져 양쪽 다리를 덮는 얇은 스타킹입니다."},
+ stockings:{name:"스타킹",desc:"발끝부터 다리 일부 또는 허벅지까지 덮는 밀착형 다리 의류입니다. 허리까지 이어지는 팬티스타킹과는 구조가 다릅니다."},
+ socks:{name:"양말",desc:"발을 감싸는 다리 의류입니다. 발목·종아리·무릎 등 길이에 따라 형태가 달라집니다."},
+ garter:{name:"가터",desc:"스타킹이 흘러내리지 않도록 허벅지나 허리에 고정하는 밴드 또는 벨트형 장식입니다."},
+ gloves:{name:"장갑",desc:"손과 손가락을 감싸는 의류입니다. 손목 길이, 손가락 노출 여부, 소재는 별도 태그로 구분됩니다."},
+ fingerless_gloves:{name:"손가락 없는 장갑",desc:"손바닥과 손등은 덮지만 손가락 끝이 노출되는 장갑입니다."},
+ shoes:{name:"신발",desc:"발에 신는 신발류를 통칭합니다. 부츠·샌들·구두 등 구체적인 종류는 별도 태그로 구분됩니다."},
+ boots:{name:"부츠",desc:"발목 이상까지 발과 다리 일부를 감싸는 신발입니다. 길이에 따라 앵클부츠·니하이부츠 등이 있습니다."},
+ ankle_boots:{name:"앵클부츠",desc:"발목 높이까지 올라오는 짧은 부츠입니다."},
+ thigh_boots:{name:"싸이하이 부츠",desc:"허벅지까지 올라오는 긴 부츠입니다. 무릎 아래에서 끝나는 니하이 부츠보다 높게 다리를 덮습니다."},
+ high_heels:{name:"하이힐",desc:"뒤꿈치가 앞굽보다 높게 설계된 굽 높은 신발입니다."},
+ sneakers:{name:"운동화",desc:"고무 밑창과 끈·발등 덮개가 있는 운동용 또는 캐주얼 신발입니다."},
+ sandals:{name:"샌들",desc:"발등이나 발목을 끈·끈형 띠로 고정하고 발의 상당 부분이 노출되는 신발입니다."},
+ loafers:{name:"로퍼",desc:"끈 없이 발을 밀어 넣어 신는 낮은 굽의 구두입니다."},
+ hat:{name:"모자",desc:"머리에 쓰는 모자의 일반 태그입니다. 챙·왕관 부분·장식 등 구체적인 형태는 별도 태그로 구분됩니다."},
+ beret:{name:"베레모",desc:"둥글고 납작하며 보통 챙이 없는 부드러운 모자입니다."},
+ cap:{name:"캡 모자",desc:"앞쪽에 챙이 달린 모자입니다. 야구 모자 형태가 흔합니다."},
+ bonnet:{name:"보닛",desc:"머리와 귀 주변을 감싸며 턱 아래에서 끈으로 묶는 형태의 모자입니다."},
+ hood:{name:"후드",desc:"머리와 목 뒤쪽을 덮도록 옷에 붙이거나 별도로 착용하는 천 부분입니다."},
+ veil:{name:"베일",desc:"얼굴 또는 머리 위를 얇고 비치는 천으로 가리는 장식입니다."},
+ helmet:{name:"헬멧",desc:"머리를 보호하기 위해 쓰는 단단한 보호용 모자입니다."},
+ headband:{name:"헤어밴드",desc:"머리에 둘러 머리카락을 고정하거나 장식하는 띠 형태의 액세서리입니다."},
+ hair_ornament:{name:"머리 장식",desc:"머리카락이나 머리 위에 고정하는 장식품을 통칭합니다. 리본·핀·꽃 장식 등이 포함됩니다."},
+ ribbon:{name:"리본",desc:"천이나 끈을 묶거나 접어 만든 장식입니다. 머리·목·허리·의복 등 여러 위치에 달릴 수 있습니다."},
+ bow:{name:"나비 리본",desc:"끈을 두 고리와 늘어진 끝으로 묶어 만든 리본 모양 장식입니다."},
+ necklace:{name:"목걸이",desc:"목에 둘러 착용하는 장신구입니다. 펜던트 유무와 체인 형태는 별도 태그로 구분됩니다."},
+ choker:{name:"초커",desc:"목에 밀착되도록 짧게 착용하는 목걸이형 장신구입니다."},
+ necktie:{name:"넥타이",desc:"목에 두르고 앞쪽에서 매듭을 지어 늘어뜨리는 넥웨어입니다."},
+ bowtie:{name:"보타이",desc:"목 앞에서 좌우로 나비 모양을 이루도록 묶는 짧은 넥웨어입니다."},
+ scarf:{name:"목도리·스카프",desc:"목에 두르거나 어깨에 걸치는 길고 유연한 천 장식 또는 방한용 의류입니다."},
+ belt:{name:"벨트",desc:"허리나 옷 위에 둘러 의복을 고정하거나 장식하는 띠입니다."},
+ sash:{name:"허리띠·새시",desc:"허리에 둘러 매듭이나 늘어진 천으로 장식하는 넓은 띠입니다."},
+ apron:{name:"앞치마",desc:"옷 앞면 위에 덧입어 몸통과 하의를 보호하거나 장식하는 의복입니다."},
+ swimsuit:{name:"수영복",desc:"수영이나 물놀이를 위해 입는 의복입니다. 원피스형·비키니형 등 여러 구조가 포함됩니다."},
+ bikini:{name:"비키니",desc:"가슴을 가리는 상의와 골반·엉덩이를 가리는 하의가 분리된 두 조각 수영복입니다."},
+ underwear:{name:"속옷",desc:"겉옷 안쪽에 착용하는 의류를 통칭합니다. 브래지어·팬티·속바지 등이 포함됩니다."},
+ bra:{name:"브래지어",desc:"가슴을 받치거나 가리는 상체용 속옷입니다."},
+ panties:{name:"팬티",desc:"골반과 엉덩이 부위를 가리는 하체용 속옷입니다."},
+ lingerie:{name:"란제리",desc:"레이스나 얇은 원단 등 장식성을 강조한 여성용 속옷류를 통칭합니다."},
+ collar:{name:"칼라",desc:"셔츠나 재킷 등의 목둘레에 붙은 옷깃입니다. 목에 별도로 착용하는 초커와는 다릅니다."},
+ detached_sleeves:{name:"분리형 소매",desc:"몸통 부분과 연결되지 않고 팔에 별도로 착용하는 소매 형태입니다."},
+ arm_warmers:{name:"암워머",desc:"손이나 어깨 일부를 제외하고 팔을 감싸는 토시형 의류입니다."},
+ thigh_strap:{name:"허벅지 스트랩",desc:"허벅지에 둘러 착용하는 띠 또는 끈 형태의 장식·고정구입니다."},
+ armor:{name:"갑옷",desc:"몸을 보호하기 위해 금속·가죽·판재 등을 덧대 만든 방어용 복장입니다."},
+ labcoat:{name:"실험복",desc:"실험실이나 의료 환경에서 겉에 걸치는 긴 흰색 코트 형태의 작업복입니다."},
+ uniform:{name:"제복·유니폼",desc:"직업·조직·학교 등의 소속을 나타내기 위해 통일된 형태로 착용하는 복장입니다."}
+};
+var ROOTS={
+ shirt:["셔츠","칼라와 앞여밈이 있는 상의"],t_shirt:["티셔츠","칼라와 앞단추가 없는 편한 상의"],blouse:["블라우스","부드러운 소재의 장식적인 상의"],sweater:["스웨터","니트 소재로 짠 상의"],hoodie:["후드티","후드가 달린 상의"],cardigan:["카디건","앞을 여닫을 수 있는 니트 겉옷"],jacket:["재킷","허리 부근까지 오는 짧은 겉옷"],coat:["코트","몸통을 길게 덮는 외투"],cape:["케이프","어깨에서 걸쳐 팔 주변으로 늘어지는 소매 없는 겉옷"],cloak:["클록","몸을 넓게 감싸는 망토형 겉옷"],vest:["조끼","소매가 없는 겹쳐 입는 상의"],corset:["코르셋","몸통을 조여 허리선을 강조하는 의복"],dress:["드레스","상의와 치마가 이어진 한 벌 의복"],skirt:["치마","허리 아래를 둘러싸는 하의"],pants:["바지","양쪽 다리를 각각 감싸는 하의"],shorts:["반바지","무릎 위에서 끝나는 짧은 바지"],jeans:["청바지","데님 원단으로 만든 바지"],thighhighs:["사이하이 스타킹","허벅지 위까지 올라오는 긴 양말"],pantyhose:["팬티스타킹","허리부터 발끝까지 이어지는 스타킹"],stockings:["스타킹","발과 다리를 감싸는 밀착형 의류"],socks:["양말","발을 감싸는 의류"],gloves:["장갑","손과 손가락을 감싸는 의류"],boots:["부츠","발목 이상까지 올라오는 신발"],shoes:["신발","발에 신는 신발류"],hat:["모자","머리에 쓰는 모자류"],beret:["베레모","둥글고 납작한 모자"],cap:["캡 모자","앞쪽에 챙이 달린 모자"],bonnet:["보닛","머리와 귀를 감싸는 모자"],kimono:["기모노","깃을 겹쳐 여미는 일본 전통 의상"],yukata:["유카타","가볍고 간소한 일본식 여름 의상"],hakama:["하카마","넓은 주름이 있는 일본 전통 하의"],ribbon:["리본","묶거나 접어 만든 천 장식"],bow:["나비 리본","고리 두 개를 만들어 묶은 리본 장식"],belt:["벨트","허리에 두르는 띠"],sash:["새시","허리에 매는 넓은 천 띠"],scarf:["스카프","목이나 어깨에 두르는 천"],collar:["칼라","옷의 목둘레에 붙은 옷깃"],necklace:["목걸이","목에 두르는 장신구"],choker:["초커","목에 밀착해 착용하는 목걸이"],armor:["갑옷","몸을 보호하는 방어용 복장"],apron:["앞치마","겉옷 위에 덧입는 앞쪽 보호용 의복"],swimsuit:["수영복","수영할 때 입는 의복"],bikini:["비키니","상의와 하의가 분리된 두 조각 수영복"],underwear:["속옷","겉옷 안쪽에 착용하는 의류"]
+};
+var MODIFIERS={black:"검은색",white:"흰색",red:"붉은색",blue:"파란색",navy:"남색",green:"초록색",yellow:"노란색",pink:"분홍색",purple:"보라색",brown:"갈색",grey:"회색",gray:"회색",orange:"주황색",silver:"은색",gold:"금색",long:"긴",short:"짧은",sleeveless:"민소매",strapless:"어깨끈이 없는",off_shoulder:"어깨를 드러내는",backless:"등이 드러나는",cropped:"밑단이 짧은",pleated:"주름이 잡힌",frilled:"프릴이 달린",lace:"레이스 소재의",leather:"가죽 소재의",denim:"데님 소재의",fur:"모피가 달린",silk:"실크 소재의",knit:"니트 소재의",striped:"줄무늬가 있는",plaid:"체크무늬의",floral:"꽃무늬의",see_through:"속이 비치는",transparent:"투명한",oversized:"품이 넉넉한",tight:"몸에 밀착되는",detached:"분리형",asymmetrical:"비대칭형",puffy:"부풀어 오른",high_waist:"허리선이 높은",low_waist:"허리선이 낮은",high_leg:"다리선이 높게 파인",torn:"찢어진",tattered:"해진",open:"앞이 열린",wide:"폭이 넓은",thin:"얇은",thick:"두꺼운"};
+function describeTag(tag){
+ var exact=EXACT_KO[tag.name];
+ if(exact)return {name:exact.name,description:exact.desc,source:"WARDROBE 편집 설명",keywords:[exact.name]};
+ var words=tag.name.split("_"),rootKey=Object.keys(ROOTS).sort(function(a,b){return b.length-a.length}).find(function(k){return tag.name===k||tag.name.endsWith("_"+k)||tag.name.indexOf("_"+k+"_")>=0});
+ var modifiers=[];
+ words.forEach(function(w){if(MODIFIERS[w]&&modifiers.indexOf(MODIFIERS[w])<0)modifiers.push(MODIFIERS[w])});
+ if(rootKey){
+  var root=ROOTS[rootKey],label=(modifiers.length?modifiers.join(" ")+" ":"")+root[0];
+  var sentence=(modifiers.length?modifiers.join("·")+" 특징이 더해진 ":"")+root[0]+"을 가리킵니다. "+root[1]+"에 해당하며, 앞의 수식어는 색상·소재·길이·형태 차이를 나타냅니다.";
+  return {name:label,description:sentence,source:"태그 구성 요소를 바탕으로 풀이",keywords:modifiers.concat([root[0]])};
+ }
+ var slotText={outfit:"한 벌로 갖춰 입는 의상이나 복장 유형",top:"상체에 착용하는 상의 또는 상의의 형태",bottom:"허리 아래에 착용하는 하의 또는 하의의 형태",underwear:"겉옷 안쪽에 착용하는 속옷이나 수영복 관련 형태",headwear:"머리나 머리카락에 착용하는 모자·장식류",eyewear:"눈 주변이나 얼굴에 착용하는 안경·아이웨어",legwear:"발과 다리에 착용하는 양말·스타킹·레그웨어",footwear:"발에 착용하는 신발류",accents:"의복에 덧붙이거나 신체에 착용하는 장식·부속품"};
+ var base=slotText[tag.slot]||"의상과 관련된 형태";
+ return {name:nice(tag.name),description:"이 태그는 "+base+"를 세분화합니다. 태그 원문 '"+nice(tag.name)+"'의 구체적인 형태는 연결된 예시 이미지와 Danbooru 원문에서 확인할 수 있습니다.",source:"분류 정보 기반 안내",keywords:[categoryName(tag.slot)]};
+}
+async function translateEnglish(text){
+ if(!text)return "";
+ try{
+  var url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ko&dt=t&q="+encodeURIComponent(text.slice(0,1800));
+  var response=await fetch(url);if(!response.ok)return "";
+  var data=await response.json();return (data[0]||[]).map(function(part){return part[0]||""}).join("").trim();
+ }catch(e){return ""}
+}
+async function fetchWikiDescription(tag){
+ try{
+  var params=new URLSearchParams();params.set("search[title_normalize]",tag.name);params.set("limit","1");
+  var response=await fetch(API+"/wiki_pages.json?"+params.toString(),{headers:{Accept:"application/json"}});
+  if(!response.ok)return "";
+  var pages=await response.json();if(!pages.length||!pages[0].body)return "";
+  var body=pages[0].body.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g,"$2").replace(/\[\[([^\]]+)\]\]/g,"$1").replace(/\[([^\]]+)\]\(([^)]+)\)/g,"$1").replace(/'''|''/g,"").replace(/^h[1-6]\.\s*/gm,"").replace(/\{\{[^}]*\}\}/g,"").replace(/\s+/g," ").trim();
+  return body.slice(0,1800);
+ }catch(e){return ""}
+}
 function categoryName(id){var found=SLOT.find(function(x){return x.id===id});return found?found.name:"미분류"}
+
 function renderCategories(){
  var html="";
  SLOT.forEach(function(slot){
@@ -103,34 +242,74 @@ function renderList(){
  var start=(page-1)*pageSize,items=filtered.slice(start,start+pageSize),html="";
  items.forEach(function(t){
   var alias=t.aliases.length?nice(t.aliases[0]):"";
-  html+='<button class="tag-card '+(selectedTag&&selectedTag.name===t.name?"selected":"")+'" data-tag="'+esc(t.name)+'"><div class="tag-name">'+esc(nice(t.name))+'</div><div class="tag-alias">'+(alias?"별칭 · "+esc(alias):"Danbooru General")+'</div><div class="tag-footer"><span class="post-count">'+num(t.postCount)+' posts</span>'+(t.status!=="approved"?'<span class="review">검토 필요</span>':"")+'</div></button>';
+  var guide=describeTag(t);
+  html+='<button class="tag-card '+(selectedTag&&selectedTag.name===t.name?"selected":"")+'" data-tag="'+esc(t.name)+'"><div class="card-preview" data-preview="'+esc(t.name)+'"><span class="no-image">예시 이미지 불러오는 중</span></div><div class="tag-name">'+esc(nice(t.name))+'</div><div class="tag-ko">'+esc(guide.name)+'</div><div class="tag-summary">'+esc(guide.description)+'</div><div class="tag-alias">'+(alias?"별칭 · "+esc(alias):"Danbooru General")+'</div><div class="tag-footer"><span class="post-count">'+num(t.postCount)+' posts</span>'+(t.status!=="approved"?'<span class="review">검토 필요</span>':"")+'</div></button>';
  });
  byId("cards").innerHTML=html||'<div class="status">조건에 맞는 태그가 없습니다.</div>';
  Array.from(byId("cards").querySelectorAll(".tag-card")).forEach(function(button){button.addEventListener("click",function(){var tag=allTags.find(function(t){return t.name===button.dataset.tag});if(tag)selectTag(tag)})});
+ observeCardPreviews();
  var pages=Math.max(1,Math.ceil(filtered.length/pageSize));
  byId("pager").innerHTML='<button id="prevPage" '+(page<=1?"disabled":"")+'>← 이전</button><span>'+page+' / '+pages+'</span><button id="nextPage" '+(page>=pages?"disabled":"")+'>다음 →</button>';
  byId("prevPage").onclick=function(){if(page>1){page--;renderList();window.scrollTo({top:230,behavior:"smooth"})}};
  byId("nextPage").onclick=function(){if(page<pages){page++;renderList();window.scrollTo({top:230,behavior:"smooth"})}};
 }
-function detailMarkup(tag,post){
- var src=post&&(post.large_file_url||post.file_url||post.preview_file_url);
+var sampleCache={};
+var previewObserver=null;
+function previewImage(post){return post&&(post.preview_file_url||post.large_file_url||post.file_url)||""}
+async function fetchSample(tag){
+ if(sampleCache[tag.name])return sampleCache[tag.name];
+ sampleCache[tag.name]=(async function(){
+  var params=new URLSearchParams();params.set("tags",tag.name+" rating:g");params.set("limit","1");params.set("random","true");
+  var response=await fetch(API+"/posts.json?"+params.toString(),{headers:{Accept:"application/json"}});
+  if(!response.ok)throw new Error("Danbooru post API error");
+  var data=await response.json();return data[0]||null;
+ })();
+ try{return await sampleCache[tag.name]}catch(e){delete sampleCache[tag.name];return null}
+}
+function observeCardPreviews(){
+ if(previewObserver)previewObserver.disconnect();
+ var cards=Array.from(document.querySelectorAll(".card-preview"));
+ var load=function(el){
+  if(el.dataset.requested)return;el.dataset.requested="1";
+  var tag=allTags.find(function(t){return t.name===el.dataset.preview});if(!tag)return;
+  fetchSample(tag).then(function(post){
+   var src=previewImage(post);
+   if(src){el.innerHTML='<img loading="lazy" src="'+esc(src)+'" alt="'+esc(nice(tag.name))+' 예시 이미지" referrerpolicy="no-referrer">';var img=el.querySelector("img");img.onerror=function(){el.innerHTML='<span class="no-image">예시 이미지 없음</span>'}}
+   else el.innerHTML='<span class="no-image">예시 이미지 없음</span>';
+  }).catch(function(){el.innerHTML='<span class="no-image">이미지 조회 실패</span>'});
+ };
+ if("IntersectionObserver" in window){
+  previewObserver=new IntersectionObserver(function(entries,observer){entries.forEach(function(entry){if(entry.isIntersecting){observer.unobserve(entry.target);load(entry.target)}}),{rootMargin:"260px 0px"});
+  cards.forEach(function(el){previewObserver.observe(el)});
+ }else cards.slice(0,24).forEach(load);
+}
+function detailMarkup(tag,post,guide,wikiKo,wikiEn){
+ var src=previewImage(post);
  var aliases=tag.aliases.length?tag.aliases.map(function(a){return '<span class="chip">'+esc(nice(a))+'</span>'}).join(""):'<span class="field-value">등록된 별칭 없음</span>';
  var confidence=Math.round(tag.confidence*100);
- return '<div class="inspect-title">TAG DETAILS</div><div class="preview">'+(src?'<img src="'+esc(src)+'" alt="'+esc(tag.name)+'" referrerpolicy="no-referrer">':'<span class="preview-placeholder">NO SAMPLE IMAGE</span>')+'</div><div class="inspect-body"><h3 class="inspect-name">'+esc(nice(tag.name))+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="inspect-fields"><div class="field"><span class="field-label">CLOTHING SLOT</span><div class="field-value">'+esc(categoryName(tag.slot))+' · '+esc(tag.slot)+'</div></div><div class="field"><span class="field-label">POST COUNT</span><div class="field-value">'+num(tag.postCount)+' posts</div></div><div class="field"><span class="field-label">CLASSIFICATION CONFIDENCE</span><div class="field-value confidence"><span class="dot '+(confidence<80?"low":"")+'"></span>'+confidence+'% · '+(tag.status==="approved"?"Approved":"Needs review")+'</div></div><div class="field"><span class="field-label">ALIASES</span><div class="chips">'+aliases+'</div></div></div><div class="actions"><button class="action primary" id="copyTag">태그 복사</button><a class="action" href="'+API+'/tags/'+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">Danbooru 태그 ↗</a></div><div class="actions"><a class="action" href="'+API+'/posts?tags='+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">이 태그 게시물 ↗</a></div></div>';
+ var keywords=(guide.keywords||[]).map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("");
+ var wiki=wikiKo?'<div class="field"><span class="field-label">DANBOORU WIKI 설명</span><div class="field-value">'+esc(wikiKo)+'</div><div class="explain-source">Danbooru Wiki 원문을 한국어로 자동 번역</div>'+(wikiEn?'<details class="wiki-box"><summary>영어 원문 보기</summary><p>'+esc(wikiEn)+'</p></details>':"")+'</div>':"";
+ return '<div class="inspect-title">TAG DETAILS</div><div class="preview">'+(src?'<img src="'+esc(src)+'" alt="'+esc(tag.name)+' 예시 이미지" referrerpolicy="no-referrer">':'<span class="preview-placeholder">예시 이미지 없음</span>')+'</div><div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name)+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(guide.description)+'</div><div class="explain-source">'+esc(guide.source)+'</div></div><div class="inspect-fields"><div class="field"><span class="field-label">의상 분류</span><div class="field-value">'+esc(categoryName(tag.slot))+' · '+esc(tag.slot)+'</div></div><div class="field"><span class="field-label">게시물 수</span><div class="field-value">'+num(tag.postCount)+' posts</div></div><div class="field"><span class="field-label">분류 신뢰도</span><div class="field-value confidence"><span class="dot '+(confidence<80?"low":"")+'"></span>'+confidence+'% · '+(tag.status==="approved"?"승인됨":"검토 필요")+'</div></div><div class="field"><span class="field-label">설명 키워드</span><div class="chips">'+(keywords||'<span class="field-value">—</span>')+'</div></div><div class="field"><span class="field-label">별칭</span><div class="chips">'+aliases+'</div></div>'+wiki+'</div><div class="actions"><button class="action primary" id="copyTag">태그 복사</button><a class="action" href="'+API+'/tags/'+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">Danbooru 태그 ↗</a></div><div class="actions"><a class="action" href="'+API+'/posts?tags='+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">이 태그 게시물 ↗</a></div></div>';
 }
-async function fetchSample(tag){
- var url=API+"/posts.json?tags="+encodeURIComponent(tag.name+" rating:g order:random")+"&limit=1";
- var response=await fetch(url,{headers:{Accept:"application/json"}});
- if(!response.ok)throw new Error("Danbooru post API error");
- var data=await response.json();return data[0]||null;
-}
+var selectionVersion=0;
 async function selectTag(tag){
- selectedTag=tag;renderList();
- var loading='<div class="inspect-title">TAG DETAILS</div><div class="preview"><span class="preview-placeholder">LOADING</span></div><div class="inspect-body"><h3 class="inspect-name">'+esc(nice(tag.name))+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="status">대표 이미지를 Danbooru에서 불러오는 중…</div></div>';
+ selectedTag=tag;var thisSelection=++selectionVersion;renderList();
+ var guide=describeTag(tag);
+ var loading='<div class="inspect-title">TAG DETAILS</div><div class="preview"><span class="preview-placeholder">LOADING</span></div><div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name)+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(guide.description)+'</div></div><div class="status">샘플 이미지와 원문 설명을 찾는 중…</div></div>';
  byId("inspector").innerHTML=loading;byId("mobileInspector").innerHTML=loading;
- var post=null;try{post=await fetchSample(tag)}catch(e){}
- var html=detailMarkup(tag,post);
- byId("inspector").innerHTML=html;byId("mobileInspector").innerHTML=html;
+ var results=await Promise.all([fetchSample(tag),fetchWikiDescription(tag)]);
+ var post=results[0],wikiEn=results[1],wikiKo="";
+ if(wikiEn)wikiKo=await translateEnglish(wikiEn);
+ if(thisSelection!==selectionVersion)return;
+ var finalGuide=guide;
+ if(!guide||guide.source==="분류 정보 기반 안내"){
+  var translatedName=await translateEnglish(nice(tag.name));
+  if(translatedName&&translatedName.length<90)finalGuide.name=translatedName;
+  if(!wikiKo&&translatedName)finalGuide.description="이 태그는 '"+translatedName+"'을 뜻합니다. 아래 예시 이미지를 통해 실제로 어떤 의복이나 장식 형태를 가리키는지 확인할 수 있습니다.";
+ }
+ if(thisSelection!==selectionVersion)return;
+ var content=detailMarkup(tag,post,finalGuide,wikiKo,wikiEn);
+ byId("inspector").innerHTML=content;byId("mobileInspector").innerHTML=content;
  [byId("inspector"),byId("mobileInspector")].forEach(function(root){
   var button=root.querySelector("#copyTag");if(button)button.addEventListener("click",function(){var done=function(){button.textContent="복사 완료"};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tag.name).then(done).catch(function(){button.textContent="복사 실패"})}else{var input=document.createElement("textarea");input.value=tag.name;document.body.appendChild(input);input.select();try{document.execCommand("copy");done()}catch(e){button.textContent="복사 실패"}input.remove()}});
  });
