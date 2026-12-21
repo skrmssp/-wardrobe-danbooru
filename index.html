@@ -584,34 +584,68 @@ async function selectTag(tag){
   var button=root.querySelector("#copyTag");if(button)button.addEventListener("click",function(){var done=function(){button.textContent="복사 완료"};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tag.name).then(done).catch(function(){button.textContent="복사 실패"})}else{var input=document.createElement("textarea");input.value=tag.name;document.body.appendChild(input);input.select();try{document.execCommand("copy");done()}catch(e){button.textContent="복사 실패"}input.remove()}});
  });
 }
+async function fetchTextDataset(url){
+ var response=await fetch(url,{cache:"force-cache",credentials:"omit"});
+ if(!response.ok)throw new Error("데이터 다운로드 실패: "+response.status);
+ var text=await response.text();
+ if(text.length<1000)throw new Error("데이터 파일이 비어 있거나 잘못되었습니다.");
+ return text;
+}
 async function loadData(){
- byId("status").textContent="분류 데이터베이스 11만여 태그를 불러오고 있습니다. 첫 접속에는 잠시 시간이 걸릴 수 있습니다.";
- byId("loadStat").textContent="분류 데이터 다운로드 중…";
+ byId("status").textContent="한국어 의상 태그 사전과 Danbooru 분류 데이터를 불러오고 있습니다…";
  try{
-  var response=await fetch(DATA_URL,{cache:"force-cache"});
-  if(!response.ok)throw new Error("데이터 파일 요청 실패 ("+response.status+")");
-  var csv=await response.text();
-  if(csv.length<10000)throw new Error("다운로드된 데이터가 올바르지 않습니다.");
-  var rows=parseCSV(csv);
-  allTags=rows.map(normalise).filter(function(t){return t.name&&t.sourceCategory==="general"&&t.category==="clothing"&&!isColorVariantTag(t.name)});
-  if(!allTags.length)throw new Error("의상 분류 데이터를 찾지 못했습니다.");
-  allTags.sort(function(a,b){return b.postCount-a.postCount});
-  byId("totalStat").textContent=num(allTags.length)+" tags";
-  byId("loadStat").textContent="데이터 로드 완료";
-  byId("status").textContent="총 "+num(allTags.length)+"개 의상 관련 General 태그를 불러왔습니다. 분류별 개수는 왼쪽에서 확인할 수 있습니다.";
-  renderCategories();applyFilters();
+  var results=await Promise.allSettled([fetchTextDataset(ATTIRE_URL),fetchTextDataset(DATA_URL)]);
+  var attireText=results[0].status==="fulfilled"?results[0].value:"";
+  var taxonomyText=results[1].status==="fulfilled"?results[1].value:"";
+  if(!attireText&&!taxonomyText)throw new Error("태그 데이터 제공처에 연결할 수 없습니다.");
+  var metaMap={};
+  if(attireText){
+   var attireRows=parseCSV(attireText);
+   attireRows.forEach(function(row){
+    var meta=normaliseAttire(row);
+    if(meta.name)metaMap[meta.name]=meta;
+   });
+  }
+  var merged={};
+  if(taxonomyText){
+   parseCSV(taxonomyText).forEach(function(row){
+    var tag=normalise(row);
+    if(!tag.name||tag.sourceCategory!=="general"||tag.category!=="clothing"||isColorVariantTag(tag.name))return;
+    var meta=metaMap[tag.name];
+    if(meta&&meta.colorRelated)return;
+    if(meta)attachAttireMeta(tag,meta);
+    merged[tag.name]=tag;
+   });
+  }
+  Object.keys(metaMap).forEach(function(name){
+   var meta=metaMap[name];
+   if(!meta.isAttire||String(meta.sourceCategory)!=="0"||meta.colorRelated||isColorVariantTag(name))return;
+   if(merged[name]){attachAttireMeta(merged[name],meta);return}
+   merged[name]={
+    name:name,aliases:meta.aliases||[],sourceCategory:"general",category:"clothing",
+    slot:slotFromPosition(meta.position),confidence:1,status:"approved",postCount:meta.postCount||0,
+    meta:meta,krTag:meta.krTag,krDesc:meta.krDesc,wikiDesc:meta.wikiDesc,
+    otherNames:meta.otherNames||[],parents:meta.parents||[],colorRelated:false
+   };
+  });
+  allTags=Object.keys(merged).map(function(name){return merged[name]});
+  if(!allTags.length)throw new Error("의상 태그 데이터를 찾지 못했습니다.");
+  allTags.forEach(function(tag){if(tag.meta)attachAttireMeta(tag,tag.meta)});
+  renderCategories();
+  applyFilters();
+  byId("status").textContent="한국어 이름·설명·별칭이 포함된 의상 태그 사전을 불러왔습니다. 태그 이름을 몰라도 관련 의미로 검색할 수 있습니다.";
+  if(!attireText)byId("status").textContent="기본 의상 태그 데이터로 표시 중입니다. 한국어 설명 사전 연결이 일시적으로 실패했습니다.";
  }catch(error){
-  byId("loadStat").textContent="데이터 연결 오류";
   byId("status").className="status error";
   byId("status").textContent="태그 데이터베이스를 불러오지 못했습니다. "+error.message+" 새로고침하거나 데이터 제공처 접속을 확인하세요.";
-  byId("totalStat").textContent="연결 실패";
  }
 }
 byId("searchForm").addEventListener("submit",function(event){event.preventDefault();runSearch()});
-byId("query").addEventListener("input",function(){clearTimeout(searchTimer);searchTimer=setTimeout(function(){if(!/[\u3131-\uD79D]/.test(byId("query").value))applyFilters();else applyFilters()},180)});
-byId("sort").addEventListener("change",applyFilters);
-Array.from(document.querySelectorAll(".filter")).forEach(function(button){button.addEventListener("click",function(){selectedStatus=button.dataset.status;Array.from(document.querySelectorAll(".filter")).forEach(function(b){b.classList.toggle("active",b===button)});applyFilters()})});
+byId("query").addEventListener("input",function(){
+ clearTimeout(searchTimer);
+ searchTimer=setTimeout(function(){runSearch()},220);
+});
 loadData();
-})();
+;
 </script>
 </body></html>
