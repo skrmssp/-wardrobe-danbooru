@@ -16,7 +16,7 @@
 .sample-note{padding:0 14px 9px;font-size:10px;color:#929ba8;line-height:1.5}
 .tag-card .card-preview img{object-fit:contain;background:#20242b}
 @media(max-width:680px){.sample-shot{height:125px}}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}.tag-card{min-width:0;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:12px 12px 10px;min-height:91px;transition:border-color .15s,background .15s}.tag-card:hover{border-color:var(--gold);background:#20242b}.tag-card.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.tag-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}.tag-alias{font-size:10px;color:#818b98;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}.tag-footer{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:9px}.post-count{font-size:10px;color:#a6aebb;font-variant-numeric:tabular-nums}.review{font-size:9px;color:#d0a18f;border:1px solid #604a43;border-radius:3px;padding:1px 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}.tag-card{min-width:0;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:12px 12px 10px;min-height:91px;transition:border-color .15s,background .15s}.tag-card:hover{border-color:var(--gold);background:#20242b}.tag-card.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.tag-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}.tag-alias{font-size:10px;color:#818b98;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}.tag-footer{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:9px}
 .card-preview{height:118px;margin:-12px -12px 10px;background:#252a32;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#7d8794;font-size:10px;letter-spacing:.08em}
 .card-preview img{width:100%;height:100%;object-fit:cover;display:block}
 .card-preview .no-image{padding:10px;text-align:center}
@@ -95,7 +95,7 @@ function parseArray(value){
 }
 function truthy(value){return value===true||String(value||"").toLowerCase()==="true"||String(value||"")==="1"}
 function normalise(row){
- return {name:row.tag||"",aliases:parseArray(row.aliases),sourceCategory:row.danbooru_category||"",category:row.category||"",slot:row.subcategory||"unclassified",confidence:Number(row.confidence||0),status:row.status||"needs_review",postCount:Number(row.post_count||0),meta:null};
+ return {name:row.tag||"",aliases:parseArray(row.aliases),sourceCategory:row.danbooru_category||"",category:row.category||"",slot:row.subcategory||"unclassified",meta:null};
 }
 function slotFromPosition(position,name){
  var p=String(position||"").toLowerCase(),n=String(name||"").toLowerCase();
@@ -113,7 +113,7 @@ function slotFromPosition(position,name){
  return "unclassified";
 }
 function normaliseAttire(row){
- return {name:row.name||"",aliases:parseArray(row.aliases),otherNames:parseArray(row.other_names),parents:parseArray(row.parents),krTag:String(row.kr_tag||"").trim(),krDesc:String(row.kr_desc||"").trim(),wikiDesc:String(row.wiki_desc||"").trim(),enDesc:String(row.en_desc||"").trim(),colorRelated:truthy(row.attire_is_color_related),isAttire:truthy(row.is_attire),sourceCategory:String(row.category||""),position:String(row.attire_position||row.attire_position_t2||row.attire_position_t1||row.attire_position_t0||""),postCount:Number(row.count||0)};
+ return {name:row.name||"",aliases:parseArray(row.aliases),otherNames:parseArray(row.other_names),parents:parseArray(row.parents),krTag:String(row.kr_tag||"").trim(),krDesc:String(row.kr_desc||"").trim(),wikiDesc:String(row.wiki_desc||"").trim(),enDesc:String(row.en_desc||"").trim(),colorRelated:truthy(row.attire_is_color_related),isAttire:truthy(row.is_attire),sourceCategory:String(row.category||""),position:String(row.attire_position||row.attire_position_t2||row.attire_position_t1||row.attire_position_t0||"")};
 }
 function cleanWikiSummary(body){
  var text=String(body||"");
@@ -722,7 +722,7 @@ async function loadData(){
    if(merged[name]){attachAttireMeta(merged[name],meta);return}
    merged[name]={
     name:name,aliases:meta.aliases||[],sourceCategory:"general",category:"clothing",
-    slot:slotFromPosition(meta.position,name),confidence:1,status:"approved",postCount:meta.postCount||0,
+    slot:slotFromPosition(meta.position,name),
     meta:meta,krTag:meta.krTag,krDesc:meta.krDesc,wikiDesc:meta.wikiDesc,enTag:meta.enTag,enDesc:meta.enDesc,
     otherNames:meta.otherNames||[],parents:meta.parents||[],colorRelated:false
    };
