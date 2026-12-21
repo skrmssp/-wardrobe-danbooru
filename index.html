@@ -99,11 +99,12 @@ function normalise(row){
 }
 function slotFromPosition(position,name){
  var p=String(position||"").toLowerCase(),n=String(name||"").toLowerCase();
- if(/glasses|eyewear|sunglasses|goggles|monocle/.test(n))return "eyewear";
- if(/sock|stocking|thighhigh|pantyhose|tights|leggings|garter|leg_warmer/.test(n))return "legwear";
- if(/shoe|boot|sandal|sneaker|loafer|slipper|geta|zori|heels/.test(n))return "footwear";
- if(/hat|bonnet|beret|cap|headband|veil|helmet|headwear|hair_ornament|headdress/.test(n))return "headwear";
- if(/necklace|choker|scarf|necktie|bowtie|cravat|collar|brooch|jewelry|ribbon|belt|sash|bag|backpack|harness|holster|glove|gauntlet|mitten|bracelet/.test(n))return "accents";
+ if(/glasses|eyewear|sunglasses|goggles|monocle|eyepatch/.test(n))return "eyewear";
+ if(/sock|stocking|thighhigh|pantyhose|tights|leggings|garter|leg_warmer|knee_high/.test(n))return "legwear";
+ if(/shoe|boot|sandal|sneaker|loafer|slipper|geta|zori|heels|flip_flop/.test(n))return "footwear";
+ if(/hat|bonnet|beret|cap|headband|veil|helmet|headwear|hair_ornament|headdress|turban|headscarf/.test(n))return "headwear";
+ if(/bra|panties|underwear|lingerie|bikini|swimsuit|bathing_suit|bloomers|petticoat|camisole|chemise|corset/.test(n))return "underwear";
+ if(/necklace|choker|scarf|necktie|bowtie|cravat|collar|brooch|jewelry|earring|ribbon|belt|sash|bag|backpack|harness|holster|glove|gauntlet|mitten|bracelet|ring|apron/.test(n))return "accents";
  if(p.indexOf("full")!==-1)return "outfit";
  if(p.indexOf("upper")!==-1||p.indexOf("arm")!==-1||p.indexOf("hand")!==-1)return "top";
  if(p.indexOf("lower")!==-1||p.indexOf("leg")!==-1)return "bottom";
