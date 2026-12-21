@@ -7,7 +7,16 @@
 <title>WARDROBE — Danbooru Clothing Index</title>
 <style>
 :root{color-scheme:dark;--bg:#111317;--surface:#191c22;--surface2:#20242b;--surface3:#292e37;--border:#323843;--muted:#929ba8;--text:#eef0f3;--gold:#c9aa7d;--gold2:#e3c69a;--green:#91b7a0;--red:#c88d83}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,"Noto Sans KR",system-ui,sans-serif}button,input,select{font:inherit}button{color:inherit;cursor:pointer}.topbar{height:64px;background:#17191e;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:22px;position:sticky;top:0;z-index:10}.logo{font:700 18px Georgia,serif;letter-spacing:.2em}.logo small{display:block;color:var(--muted);font:9px system-ui;letter-spacing:.22em;margin-top:3px}.topmeta{margin-left:auto;color:var(--muted);font-size:11px}.hero{max-width:1680px;margin:auto;padding:34px 28px 22px}.kicker{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em}.hero h1{font:400 clamp(27px,3.6vw,40px)/1.15 Georgia,serif;margin:8px 0}.hero p{margin:0 0 20px;color:var(--muted);font-size:13px}.searchrow{display:flex;gap:9px;max-width:930px}.searchbox{display:flex;flex:1;min-width:0;border:1px solid #454c58;background:var(--surface);border-radius:6px;overflow:hidden}.searchbox:focus-within{border-color:var(--gold)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:14px 16px;color:var(--text)}.searchbox button{border:0;border-left:1px solid var(--border);background:var(--surface3);padding:0 20px;color:var(--gold2);font-weight:700;font-size:11px;letter-spacing:.08em}.sort{border:1px solid var(--border);background:var(--surface);border-radius:6px;padding:0 12px;color:#cbd0d7}.sourcebar{max-width:1680px;margin:auto;padding:0 28px 18px;display:flex;gap:8px;flex-wrap:wrap}.stat{border:1px solid var(--border);background:var(--surface);border-radius:4px;padding:7px 10px;color:#b8c0cb;font-size:11px}.stat strong{color:var(--gold2);font-weight:700}.shell{max-width:1680px;margin:0 auto;padding:0 28px 30px;display:grid;grid-template-columns:225px minmax(0,1fr) 325px;gap:18px;align-items:start}.sidebar,.inspector{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden}.side-title,.inspect-title{padding:14px 15px;border-bottom:1px solid var(--border);font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}.side-note{padding:10px 14px 3px;color:#798391;font-size:10px}.cats{padding:7px}.cat{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 10px;border:0;background:transparent;border-radius:4px;color:#b9c0c9;font-size:12px}.cat:hover,.cat.active{background:#2a2f38;color:#fff}.cat.active{box-shadow:inset 2px 0 var(--gold)}.cat-count{color:#78818e;font-size:10px;font-variant-numeric:tabular-nums}.cat.active .cat-count{color:var(--gold2)}.content{min-width:0}.content-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 14px}.content-head h2{font:400 22px Georgia,serif;margin:0}.content-sub{color:var(--muted);font-size:11px;margin-top:3px}.result-count{color:var(--muted);font-size:11px;white-space:nowrap}.filters{display:flex;align-items:center;gap:7px;margin-bottom:13px;flex-wrap:wrap}.filter{padding:6px 9px;border:1px solid var(--border);background:transparent;border-radius:4px;color:#aeb6c0;font-size:10px}.filter.active{background:#303640;color:var(--gold2);border-color:#5a5142}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}.tag-card{min-width:0;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:12px 12px 10px;min-height:91px;transition:border-color .15s,background .15s}.tag-card:hover{border-color:var(--gold);background:#20242b}.tag-card.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.tag-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}.tag-alias{font-size:10px;color:#818b98;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}.tag-footer{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:9px}.post-count{font-size:10px;color:#a6aebb;font-variant-numeric:tabular-nums}.review{font-size:9px;color:#d0a18f;border:1px solid #604a43;border-radius:3px;padding:1px 4px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,"Noto Sans KR",system-ui,sans-serif}button,input,select{font:inherit}button{color:inherit;cursor:pointer}.topbar{height:64px;background:#17191e;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:22px;position:sticky;top:0;z-index:10}.logo{font:700 18px Georgia,serif;letter-spacing:.2em}.logo small{display:block;color:var(--muted);font:9px system-ui;letter-spacing:.22em;margin-top:3px}.topmeta{margin-left:auto;color:var(--muted);font-size:11px}.hero{max-width:1680px;margin:auto;padding:34px 28px 22px}.kicker{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em}.hero h1{font:400 clamp(27px,3.6vw,40px)/1.15 Georgia,serif;margin:8px 0}.hero p{margin:0 0 20px;color:var(--muted);font-size:13px}.searchrow{display:flex;gap:9px;max-width:930px}.searchbox{display:flex;flex:1;min-width:0;border:1px solid #454c58;background:var(--surface);border-radius:6px;overflow:hidden}.searchbox:focus-within{border-color:var(--gold)}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:14px 16px;color:var(--text)}.searchbox button{border:0;border-left:1px solid var(--border);background:var(--surface3);padding:0 20px;color:var(--gold2);font-weight:700;font-size:11px;letter-spacing:.08em}.sort{border:1px solid var(--border);background:var(--surface);border-radius:6px;padding:0 12px;color:#cbd0d7}.sourcebar{max-width:1680px;margin:auto;padding:0 28px 18px;display:flex;gap:8px;flex-wrap:wrap}.stat{border:1px solid var(--border);background:var(--surface);border-radius:4px;padding:7px 10px;color:#b8c0cb;font-size:11px}.stat strong{color:var(--gold2);font-weight:700}.shell{max-width:1680px;margin:0 auto;padding:0 28px 30px;display:grid;grid-template-columns:225px minmax(0,1fr) 325px;gap:18px;align-items:start}.sidebar,.inspector{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden}.side-title,.inspect-title{padding:14px 15px;border-bottom:1px solid var(--border);font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}.side-note{padding:10px 14px 3px;color:#798391;font-size:10px}.cats{padding:7px}.cat{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 10px;border:0;background:transparent;border-radius:4px;color:#b9c0c9;font-size:12px}.cat:hover,.cat.active{background:#2a2f38;color:#fff}.cat.active{box-shadow:inset 2px 0 var(--gold)}.cat-count{color:#78818e;font-size:10px;font-variant-numeric:tabular-nums}.cat.active .cat-count{color:var(--gold2)}.content{min-width:0}.content-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 14px}.content-head h2{font:400 22px Georgia,serif;margin:0}.content-sub{color:var(--muted);font-size:11px;margin-top:3px}.result-count{color:var(--muted);font-size:11px;white-space:nowrap}.filters{display:flex;align-items:center;gap:7px;margin-bottom:13px;flex-wrap:wrap}.filter{padding:6px 9px;border:1px solid var(--border);background:transparent;border-radius:4px;color:#aeb6c0;font-size:10px}.filter.active{background:#303640;color:var(--gold2);border-color:#5a5142}
+.sample-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px;background:#1c2027}
+.sample-shot{position:relative;display:block;min-width:0;height:142px;overflow:hidden;border:1px solid var(--border);border-radius:4px;background:#282e37}
+.sample-shot img{width:100%;height:100%;display:block;object-fit:contain;background:#20242b}
+.sample-shot span{position:absolute;right:5px;bottom:5px;background:#111c;color:#eee;padding:2px 5px;border-radius:3px;font-size:9px}
+.sample-title{padding:10px 14px 0;font-size:9px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+.sample-note{padding:0 14px 9px;font-size:10px;color:#929ba8;line-height:1.5}
+.tag-card .card-preview img{object-fit:contain;background:#20242b}
+@media(max-width:680px){.sample-shot{height:125px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}.tag-card{min-width:0;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:12px 12px 10px;min-height:91px;transition:border-color .15s,background .15s}.tag-card:hover{border-color:var(--gold);background:#20242b}.tag-card.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.tag-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}.tag-alias{font-size:10px;color:#818b98;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}.tag-footer{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:9px}.post-count{font-size:10px;color:#a6aebb;font-variant-numeric:tabular-nums}.review{font-size:9px;color:#d0a18f;border:1px solid #604a43;border-radius:3px;padding:1px 4px}
 .card-preview{height:118px;margin:-12px -12px 10px;background:#252a32;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#7d8794;font-size:10px;letter-spacing:.08em}
 .card-preview img{width:100%;height:100%;object-fit:cover;display:block}
 .card-preview .no-image{padding:10px;text-align:center}
@@ -76,7 +85,10 @@ function parseCSV(text){
  });
 }
 function normalise(row){
- var aliases=[];try{aliases=JSON.parse(row.aliases||"[]");if(!Array.isArray(aliases))aliases=[]}catch(e){aliases=[]}
+ var aliases=[],raw=String(row.aliases||"").trim();
+ try{var parsed=JSON.parse(raw);if(Array.isArray(parsed))aliases=parsed.map(String)}catch(e){
+  aliases=raw.replace(/^\[|\]$/g,"").split(",").map(function(x){return x.trim().replace(/^["']|["']$/g,"")}).filter(Boolean);
+ }
  return {name:row.tag||"",aliases:aliases,sourceCategory:row.danbooru_category||"",category:row.category||"",slot:row.subcategory||"unclassified",confidence:Number(row.confidence||0),status:row.status||"needs_review",postCount:Number(row.post_count||0)}
 }
 
@@ -226,23 +238,79 @@ function renderCategories(){
  byId("cats").innerHTML=html;
  Array.from(byId("cats").querySelectorAll("button")).forEach(function(button){button.addEventListener("click",function(){selectedSlot=button.dataset.slot;page=1;renderCategories();applyFilters()})});
 }
-function applyFilters(){
+var SEARCH_CONCEPTS=[
+ {keys:["판타지","판타지풍","환상","fantasy","fantasy outfit","이세계"],terms:["armor","armour","cloak","cape","capelet","robe","wizard_robe","witch_hat","wizard_hat","pointed_hat","hood","mantle","tunic","tabard","surcoat","chainmail","breastplate","cuirass","helmet","pauldrons","gauntlets","greaves","corset","medieval_clothes","fantasy_clothes","boots","gloves"]},
+ {keys:["학교","교복","학원","school","school uniform"],terms:["school_uniform","serafuku","sailor_uniform","gakuran","school_swimsuit","sailor_collar","sailor_shirt","blazer","pleated_skirt","neckerchief","neck_ribbon","school_hat","mary_janes","loafers","school_bag","school_gym_uniform","dress_shirt","ribbon"]},
+ {keys:["갑옷","아머","방어구","중갑","경갑","armor","armour"],terms:["armor","armour","plate_armor","full_plate_armor","chainmail","scale_armor","breastplate","cuirass","pauldrons","shoulder_armor","gauntlets","armored_gloves","greaves","armored_boots","helmet","bikini_armor","armored_skirt","armored_dress","armor_dress","mail_armor"]},
+ {keys:["기사","전사","knight","warrior"],terms:["armor","plate_armor","chainmail","breastplate","cuirass","helmet","pauldrons","gauntlets","greaves","cape","cloak","tabard","surcoat","boots","gloves","belt"]},
+ {keys:["마법사","마법","마녀","wizard","witch","mage"],terms:["robe","wizard_robe","witch_hat","wizard_hat","pointed_hat","cloak","cape","hood","mantle","corset","tunic","dress","hat","gloves"]},
+ {keys:["학교수영복","수영복","비키니","swimwear","swimsuit","bikini"],terms:["swimsuit","bikini","one_piece_swimsuit","school_swimsuit","competition_swimsuit","rash_guard","swim_briefs","swim_trunks"]},
+ {keys:["고딕","고스로리","로리타","gothic","lolita"],terms:["gothic_lolita","lolita_fashion","corset","frills","lace","petticoat","pinafore_dress","headdress","bonnet","long_skirt","dress","ribbon"]},
+ {keys:["전통","한복","기모노","유카타","무녀","traditional","kimono","yukata"],terms:["kimono","yukata","hakama","miko","japanese_clothes","chinese_clothes","hanfu","qipao","cheongsam","obi","kasa","geta","zori"]},
+ {keys:["군복","군복풍","밀리터리","군인","military"],terms:["military_uniform","military_jacket","uniform","military_hat","peaked_cap","beret","epaulettes","high_collar","jacket","coat","boots","gloves"]},
+ {keys:["메이드","하녀","maid"],terms:["maid","maid_headdress","maid_apron","apron","pinafore","frills","ribbon","dress","headband"]},
+ {keys:["웨딩","신부","결혼식","wedding","bridal"],terms:["wedding_dress","bridal_veil","veil","wedding_veil","wedding_gloves","dress","gloves","tiara"]},
+ {keys:["정장","수트","양복","비즈니스","suit","formalwear","formal wear"],terms:["suit","business_suit","pantsuit","blazer","vest","dress_shirt","necktie","bowtie","waistcoat","slacks","oxford_shoes"]},
+ {keys:["망토","케이프","클록","cloak","cape"],terms:["cape","cloak","capelet","hooded_cloak","mantle","poncho"]},
+ {keys:["드레스","원피스","gown","dress"],terms:["dress","gown","sundress","evening_gown","wedding_dress","pinafore_dress","cocktail_dress"]},
+ {keys:["치마","스커트","skirt"],terms:["skirt","pleated_skirt","miniskirt","long_skirt","pencil_skirt","tiered_skirt","frilled_skirt"]},
+ {keys:["바지","팬츠","pants","trousers"],terms:["pants","trousers","shorts","jeans","leggings","bloomers","hakama"]},
+ {keys:["부츠","boots","신발","구두","shoes","footwear"],terms:["boots","ankle_boots","thigh_boots","high_heels","sneakers","sandals","loafers","mary_janes","shoes"]},
+ {keys:["장갑","gloves"],terms:["gloves","fingerless_gloves","gauntlets","arm_warmers"]},
+ {keys:["모자","hat","headwear"],terms:["hat","beret","cap","bonnet","hood","helmet","witch_hat","wizard_hat","pointed_hat","headband"]},
+ {keys:["속옷","란제리","underwear","lingerie"],terms:["underwear","lingerie","bra","panties","stockings","garter","corset"]},
+ {keys:["캐주얼","일상복","평상복","casual"],terms:["hoodie","sweater","cardigan","t_shirt","jeans","shorts","sneakers","jacket","sweatpants"]},
+ {keys:["비옷","레인코트","우비","raincoat"],terms:["raincoat","rain_poncho","umbrella_hat","boots"]},
+ {keys:["앞치마","에이프런","apron"],terms:["apron","maid_apron","pinafore","pinafore_dress"]}
+];
+function conceptTermsFor(query){
+ var q=String(query||"").toLowerCase().replace(/[_-]+/g," ").trim(),terms=[];
+ SEARCH_CONCEPTS.forEach(function(group){
+  if(group.keys.some(function(key){return q.indexOf(key.toLowerCase())!==-1})){
+   group.terms.forEach(function(term){if(terms.indexOf(term)===-1)terms.push(term)});
+  }
+ });
+ return terms;
+}
+function tagContainsTerm(tag,term){
+ var tokenized=String(tag.name||"").toLowerCase().split(/[_\s-]+/);
+ if(tokenized.join("_")===term)return true;
+ var termParts=term.toLowerCase().split(/[_\s-]+/).filter(Boolean);
+ if(!termParts.length)return false;
+ return termParts.every(function(part){return tokenized.indexOf(part)!==-1});
+}
+function applyFilters(translatedQuery){
  var q=byId("query").value.trim().toLowerCase();
- filtered=allTags.filter(function(t){
-  if(selectedSlot!=="all"&&t.slot!==selectedSlot)return false;
-  if(selectedStatus!=="all"&&t.status!==selectedStatus)return false;
-  if(!q)return true;
-  var parts=[t.name].concat(t.aliases).join(" ").toLowerCase();
-  return parts.indexOf(q)!==-1;
+ var semanticTerms=conceptTermsFor(q);
+ var translation=String(translatedQuery||"").toLowerCase().trim();
+ var scored=[];
+ allTags.forEach(function(t){
+  if(selectedSlot!=="all"&&t.slot!==selectedSlot)return;
+  if(selectedStatus!=="all"&&t.status!==selectedStatus)return;
+  if(!q&&!translation){scored.push({tag:t,score:0});return}
+  var aliases=(t.aliases||[]).join(" ").toLowerCase();
+  var haystack=(t.name+" "+aliases+" "+nice(t.name)).toLowerCase();
+  var direct=(haystack.indexOf(q)!==-1)||(translation&&haystack.indexOf(translation)!==-1);
+  var hits=semanticTerms.filter(function(term){return tagContainsTerm(t,term)});
+  if(direct||hits.length)scored.push({tag:t,score:(direct?1000:0)+hits.length*20+(hits.some(function(term){return t.name===term})?500:0)});
  });
  var sort=byId("sort").value;
- filtered.sort(function(a,b){
-  if(sort==="alpha")return a.name.localeCompare(b.name);
-  if(sort==="alpha-desc")return b.name.localeCompare(a.name);
-  if(sort==="confidence")return b.confidence-a.confidence||b.postCount-a.postCount;
-  return b.postCount-a.postCount;
+ scored.sort(function(a,b){
+  if(sort==="alpha")return a.tag.name.localeCompare(b.tag.name);
+  if(sort==="alpha-desc")return b.tag.name.localeCompare(a.tag.name);
+  if(sort==="confidence")return b.score-a.score||b.tag.confidence-a.tag.confidence||b.tag.postCount-a.tag.postCount;
+  return b.score-a.score||b.tag.postCount-a.tag.postCount;
  });
+ filtered=scored.map(function(x){return x.tag});
  page=1;renderList();
+ if(q&&semanticTerms.length)byId("subheading").textContent="관련 의상 키워드 확장 검색 · "+semanticTerms.length+"개 관련 키워드";
+ else if(q&&/[\u3131-\uD79D]/.test(q)&&!translation)byId("subheading").textContent="한국어 검색어와 일치하는 태그 또는 사전 키워드가 없습니다.";
+}
+async function runSearch(){
+ var q=byId("query").value.trim();
+ var translated="";
+ if(q&&/[\u3131-\uD79D]/.test(q)&&conceptTermsFor(q).length===0)translated=await translateEnglish(q);
+ applyFilters(translated);
 }
 function renderList(){
  var title=SLOT.find(function(x){return x.id===selectedSlot})||SLOT[0];
@@ -266,40 +334,68 @@ function renderList(){
 }
 var sampleCache={},sampleQueue=[],activeSamples=0;
 var previewObserver=null;
-function previewImage(post){
+function previewImage(post,large){
  if(!post)return "";
  var variants=post.media_asset&&Array.isArray(post.media_asset.variants)?post.media_asset.variants:[];
- var preferred=["180x180","360x360","720x720","sample","full","original"];
+ var preferred=large?["720x720","sample","full","original"]:["180x180","360x360","720x720","sample","full","original"];
  var variantUrl="";
  for(var i=0;i<preferred.length&&!variantUrl;i++){
   var found=variants.find(function(v){return v&&v.type===preferred[i]&&v.url});
   if(found)variantUrl=found.url;
  }
- var raw=post.preview_file_url||variantUrl||post.large_file_url||post.file_url||"";
+ var raw=large?(post.large_file_url||variantUrl||post.file_url||post.preview_file_url):(post.preview_file_url||variantUrl||post.large_file_url||post.file_url);
  if(!raw)return "";
  if(raw.indexOf("//")===0)return "https:"+raw;
  try{return new URL(raw,API).href}catch(e){return raw}
+}
+function sampleQuality(post){
+ var score=Number(post.score||0)*3+Number(post.fav_count||0)*2+Number(post.up_score||0);
+ var tags=" "+String(post.tag_string||"").toLowerCase()+" ";
+ var has=function(t){return tags.indexOf(" "+t+" ")!==-1};
+ if(Number(post.image_width||0)>=650)score+=10;
+ if(Number(post.image_height||0)>=850)score+=16;
+ if(has("full_body"))score+=65;
+ if(has("standing"))score+=25;
+ if(has("cowboy_shot"))score+=17;
+ if(has("solo"))score+=9;
+ if(has("multiple_views"))score-=80;
+ if(has("character_sheet"))score-=90;
+ if(has("reference_sheet"))score-=90;
+ if(has("comic"))score-=45;
+ if(has("manga"))score-=35;
+ if(has("text"))score-=25;
+ if(has("close-up")||has("close_up")||has("portrait")||has("head_only"))score-=35;
+ if(has("chibi"))score-=12;
+ return score;
 }
 function pumpSampleQueue(){
  while(activeSamples<3&&sampleQueue.length){
   (function(task){
    activeSamples++;
    var params=new URLSearchParams();
-   params.set("tags",task.tag.name+" rating:g");
-   params.set("limit","5");
+   params.set("tags",task.tag.name+" rating:g order:score");
+   params.set("limit","40");
    fetch(API+"/posts.json?"+params.toString(),{headers:{Accept:"application/json"}})
     .then(function(response){if(!response.ok)throw new Error("Danbooru API HTTP "+response.status);return response.json()})
     .then(function(data){
      var posts=Array.isArray(data)?data:[];
-     var chosen=posts.find(function(post){return previewImage(post)&&(!post.file_ext||["jpg","jpeg","png","gif","webp","avif"].indexOf(String(post.file_ext).toLowerCase())>=0)});
-     task.resolve(chosen||null);
+     var seen={},usable=posts.filter(function(post){
+      if(!previewImage(post,true))return false;
+      if(post.is_deleted||post.is_pending)return false;
+      if(post.file_ext&&["jpg","jpeg","png","gif","webp","avif"].indexOf(String(post.file_ext).toLowerCase())<0)return false;
+      if(post.image_width&&post.image_width<320)return false;
+      if(post.image_height&&post.image_height<320)return false;
+      var key=post.md5||post.id;if(seen[key])return false;seen[key]=true;return true;
+     });
+     usable.sort(function(a,b){return sampleQuality(b)-sampleQuality(a)});
+     task.resolve(usable.slice(0,8));
     })
-    .catch(function(){task.resolve(null)})
+    .catch(function(){task.resolve([])})
     .finally(function(){activeSamples--;pumpSampleQueue()});
   })(sampleQueue.shift());
  }
 }
-function fetchSample(tag){
+function fetchSamples(tag){
  if(sampleCache[tag.name])return sampleCache[tag.name];
  sampleCache[tag.name]=new Promise(function(resolve){sampleQueue.push({tag:tag,resolve:resolve});pumpSampleQueue()});
  return sampleCache[tag.name];
@@ -324,10 +420,10 @@ function observeCardPreviews(){
     }
    });
   }
-  fetchSample(tag).then(function(post){
-   var src=previewImage(post);
+  fetchSamples(tag).then(function(posts){
+   var post=posts[0],src=previewImage(post,false);
    if(src){el.innerHTML='<img loading="lazy" src="'+esc(src)+'" alt="'+esc(nice(tag.name))+' 예시 이미지" referrerpolicy="strict-origin-when-cross-origin">';var img=el.querySelector("img");img.onerror=function(){el.innerHTML='<span class="no-image">이미지 주소를 열 수 없습니다</span>'}}
-   else el.innerHTML='<span class="no-image">예시 이미지 없음</span>';
+   else el.innerHTML='<span class="no-image">대표 이미지 없음</span>';
   }).catch(function(){el.innerHTML='<span class="no-image">이미지 조회 실패</span>'});
  };
  if("IntersectionObserver" in window){
@@ -335,32 +431,38 @@ function observeCardPreviews(){
   cards.forEach(function(el){previewObserver.observe(el)});
  }else cards.slice(0,24).forEach(load);
 }
-function detailMarkup(tag,post,guide,wikiKo,wikiEn){
- var src=previewImage(post);
+function detailMarkup(tag,posts,guide,wikiKo,wikiEn){
+ posts=Array.isArray(posts)?posts:[];
  var aliases=tag.aliases.length?tag.aliases.map(function(a){return '<span class="chip">'+esc(nice(a))+'</span>'}).join(""):'<span class="field-value">등록된 별칭 없음</span>';
  var confidence=Math.round(tag.confidence*100);
  var keywords=(guide.keywords||[]).map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("");
+ var images=posts.map(function(post){
+  var src=previewImage(post,true);if(!src)return "";
+  var score=Number(post.score||0);
+  return '<a class="sample-shot" href="'+API+'/posts/'+encodeURIComponent(post.id)+'" target="_blank" rel="noreferrer" title="Danbooru 게시물 '+esc(post.id)+' 열기"><img loading="lazy" src="'+esc(src)+'" alt="'+esc(nice(tag.name))+' 태그가 붙은 예시 게시물" referrerpolicy="strict-origin-when-cross-origin"><span>★ '+score+'</span></a>';
+ }).filter(Boolean).join("");
  var wiki=wikiKo?'<div class="field"><span class="field-label">DANBOORU WIKI 설명</span><div class="field-value">'+esc(wikiKo)+'</div><div class="explain-source">Danbooru Wiki 원문을 한국어로 자동 번역</div>'+(wikiEn?'<details class="wiki-box"><summary>영어 원문 보기</summary><p>'+esc(wikiEn)+'</p></details>':"")+'</div>':"";
- return '<div class="inspect-title">TAG DETAILS</div><div class="preview">'+(src?'<img src="'+esc(src)+'" alt="'+esc(tag.name)+' 예시 이미지" referrerpolicy="strict-origin-when-cross-origin" onerror="this.parentElement.innerHTML=\'<span class=&quot;preview-placeholder&quot;>이미지 주소를 열 수 없습니다</span>\'">':'<span class="preview-placeholder">예시 이미지 없음</span>')+'</div><div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name)+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(guide.description)+'</div><div class="explain-source">'+esc(guide.source)+'</div></div><div class="inspect-fields"><div class="field"><span class="field-label">의상 분류</span><div class="field-value">'+esc(categoryName(tag.slot))+' · '+esc(tag.slot)+'</div></div><div class="field"><span class="field-label">게시물 수</span><div class="field-value">'+num(tag.postCount)+' posts</div></div><div class="field"><span class="field-label">분류 신뢰도</span><div class="field-value confidence"><span class="dot '+(confidence<80?"low":"")+'"></span>'+confidence+'% · '+(tag.status==="approved"?"승인됨":"검토 필요")+'</div></div><div class="field"><span class="field-label">설명 키워드</span><div class="chips">'+(keywords||'<span class="field-value">—</span>')+'</div></div><div class="field"><span class="field-label">별칭</span><div class="chips">'+aliases+'</div></div>'+wiki+'</div><div class="actions"><button class="action primary" id="copyTag">태그 복사</button><a class="action" href="'+API+'/tags/'+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">Danbooru 태그 ↗</a></div><div class="actions"><a class="action" href="'+API+'/posts?tags='+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">이 태그 게시물 ↗</a></div></div>';
+ var gallery=images?'<div class="sample-title">실제 게시물 예시 · 점수순</div><div class="sample-note">모두 이 태그가 실제로 지정된 Danbooru 게시물입니다. 이미지를 누르면 원본 게시물을 확인할 수 있습니다.</div><div class="sample-gallery">'+images+'</div>':'<div class="preview"><span class="preview-placeholder">조건에 맞는 일반 등급 이미지 없음</span></div>';
+ return '<div class="inspect-title">TAG DETAILS</div>'+gallery+'<div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name)+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(guide.description)+'</div><div class="explain-source">'+esc(guide.source)+'</div></div><div class="inspect-fields"><div class="field"><span class="field-label">의상 분류</span><div class="field-value">'+esc(categoryName(tag.slot))+' · '+esc(tag.slot)+'</div></div><div class="field"><span class="field-label">게시물 수</span><div class="field-value">'+num(tag.postCount)+' posts</div></div><div class="field"><span class="field-label">분류 신뢰도</span><div class="field-value confidence"><span class="dot '+(confidence<80?"low":"")+'"></span>'+confidence+'% · '+(tag.status==="approved"?"승인됨":"검토 필요")+'</div></div><div class="field"><span class="field-label">설명 키워드</span><div class="chips">'+(keywords||'<span class="field-value">—</span>')+'</div></div><div class="field"><span class="field-label">별칭</span><div class="chips">'+aliases+'</div></div>'+wiki+'</div><div class="actions"><button class="action primary" id="copyTag">태그 복사</button><a class="action" href="'+API+'/tags/'+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">Danbooru 태그 ↗</a></div><div class="actions"><a class="action" href="'+API+'/posts?tags='+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">이 태그 게시물 ↗</a></div></div>';
 }
 var selectionVersion=0;
 async function selectTag(tag){
  selectedTag=tag;var thisSelection=++selectionVersion;renderList();
  var guide=describeTag(tag);
- var loading='<div class="inspect-title">TAG DETAILS</div><div class="preview"><span class="preview-placeholder">LOADING</span></div><div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name)+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(guide.description)+'</div></div><div class="status">샘플 이미지와 원문 설명을 찾는 중…</div></div>';
+ var loading='<div class="inspect-title">TAG DETAILS</div><div class="preview"><span class="preview-placeholder">LOADING</span></div><div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name)+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(guide.description)+'</div></div><div class="status">태그가 실제로 붙은 고득점 이미지들을 찾는 중…</div></div>';
  byId("inspector").innerHTML=loading;byId("mobileInspector").innerHTML=loading;
- var results=await Promise.all([fetchSample(tag),fetchWikiDescription(tag)]);
- var post=results[0],wikiEn=results[1],wikiKo="";
+ var results=await Promise.all([fetchSamples(tag),fetchWikiDescription(tag)]);
+ var posts=results[0],wikiEn=results[1],wikiKo="";
  if(wikiEn)wikiKo=await translateEnglish(wikiEn);
  if(thisSelection!==selectionVersion)return;
  var finalGuide=guide;
  if(!guide||guide.source==="분류 정보 기반 안내"){
   var translatedName=await translateEnglish(nice(tag.name));
   if(translatedName&&translatedName.length<90)finalGuide.name=translatedName;
-  if(!wikiKo&&translatedName)finalGuide.description="이 태그는 '"+translatedName+"'을 뜻합니다. 아래 예시 이미지를 통해 실제로 어떤 의복이나 장식 형태를 가리키는지 확인할 수 있습니다.";
+  if(!wikiKo&&translatedName)finalGuide.description="이 태그는 '"+translatedName+"'을 뜻합니다. 아래 예시 이미지에서 실제로 묘사되는 의복의 형태를 확인할 수 있습니다.";
  }
  if(thisSelection!==selectionVersion)return;
- var content=detailMarkup(tag,post,finalGuide,wikiKo,wikiEn);
+ var content=detailMarkup(tag,posts,finalGuide,wikiKo,wikiEn);
  byId("inspector").innerHTML=content;byId("mobileInspector").innerHTML=content;
  [byId("inspector"),byId("mobileInspector")].forEach(function(root){
   var button=root.querySelector("#copyTag");if(button)button.addEventListener("click",function(){var done=function(){button.textContent="복사 완료"};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tag.name).then(done).catch(function(){button.textContent="복사 실패"})}else{var input=document.createElement("textarea");input.value=tag.name;document.body.appendChild(input);input.select();try{document.execCommand("copy");done()}catch(e){button.textContent="복사 실패"}input.remove()}});
@@ -389,8 +491,8 @@ async function loadData(){
   byId("totalStat").textContent="연결 실패";
  }
 }
-byId("searchForm").addEventListener("submit",function(event){event.preventDefault();applyFilters()});
-byId("query").addEventListener("input",function(){clearTimeout(searchTimer);searchTimer=setTimeout(applyFilters,120)});
+byId("searchForm").addEventListener("submit",function(event){event.preventDefault();runSearch()});
+byId("query").addEventListener("input",function(){clearTimeout(searchTimer);searchTimer=setTimeout(function(){if(!/[\u3131-\uD79D]/.test(byId("query").value))applyFilters();else applyFilters()},180)});
 byId("sort").addEventListener("change",applyFilters);
 Array.from(document.querySelectorAll(".filter")).forEach(function(button){button.addEventListener("click",function(){selectedStatus=button.dataset.status;Array.from(document.querySelectorAll(".filter")).forEach(function(b){b.classList.toggle("active",b===button)});applyFilters()})});
 loadData();
