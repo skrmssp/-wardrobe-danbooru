@@ -320,7 +320,23 @@ var SEARCH_CONCEPTS=[
  ["부츠|신발|구두|샌들|boots|shoes|footwear|sandals","boots|ankle_boots|thigh_boots|high_heels|sneakers|sandals|loafers|mary_janes|shoes|flip_flops"],
  ["장갑|gloves","gloves|fingerless_gloves|gauntlets|arm_warmers"],
  ["모자|두건|터번|모자류|hat|headwear|headgear","hat|beret|cap|bonnet|hood|helmet|witch_hat|wizard_hat|pointed_hat|headband|turban|headscarf"],
- ["앞치마|에이프런|apron","apron|maid_apron|pinafore|pinafore_dress"]
+ ["앞치마|에이프런|apron","apron|maid_apron|pinafore|pinafore_dress"],
+ ["온천|목욕|목욕탕|사우나|온천여행|bath|bathing|hot spring|onsen|sauna","bathrobe|robe|yukata|kimono|swimsuit|towel|bath_towel|slippers|geta|sandals|hair_towel|head_towel"],
+ ["여행|휴가|관광|리조트|여행지|trip|travel|holiday|resort|tourist","sundress|casual_clothes|shorts|tank_top|swimsuit|sandals|sunglasses|sun_hat|straw_hat|backpack|rucksack|travel_bag|coat|sneakers"],
+ ["봄|꽃|정원|꽃밭|화원|spring|garden|flower|botanical","floral_dress|sundress|dress|skirt|cardigan|sun_hat|straw_hat|apron|gardening_gloves|overalls"],
+ ["가을|낙엽|단풍|가을옷|autumn|fall|leaves","cardigan|sweater|trench_coat|coat|jacket|scarf|boots|beret|tights|long_skirt"],
+ ["모험가|모험|탐험가|사냥꾼|궁수|adventurer|adventure|hunter|archer|explorer","cloak|hood|leather_armor|tunic|boots|gloves|belt|quiver|backpack|trousers|bracers"],
+ ["작업복|정비공|정비사|공사|건설|공장|용접|mechanic|workwear|construction|factory|worker|welder","overalls|coveralls|boiler_suit|work_clothes|work_uniform|hardhat|safety_vest|tool_belt|gloves|boots|goggles"],
+ ["농장|농부|목장|원예|농사|farmer|farm|ranch|gardener|farming","overalls|apron|straw_hat|sun_hat|boots|rubber_boots|gardening_gloves|work_clothes|bandana"],
+ ["교회|성당|수도원|예배|church|cathedral|monastery|religious ceremony","nun_habit|cassock|robe|veil|wimple|surplice|stole|clerical_collar|priest_robe"],
+ ["무도회|파티|연회|사교|댄스파티|ballroom|ball|party|banquet|formal event","ball_gown|evening_gown|tuxedo|suit|cocktail_dress|long_gloves|tiara|high_heels|dress_shoes"],
+ ["발레|무용|댄스|춤|ballet|dance|dancing","leotard|tutu|ballet_skirt|tights|leggings|ballet_shoes|dance_shoes|warm_up|leg_warmers|stage_costume"],
+ ["오토바이|바이커|라이더|모터사이클|motorcycle|biker|rider","motorcycle_helmet|leather_jacket|racing_suit|motorcycle_suit|gloves|boots|protective_gear|riding_breeches"],
+ ["축구|야구|농구|테니스|배구|football|soccer|baseball|basketball|tennis|volleyball","jersey|sportswear|tracksuit|shorts|sports_bra|sneakers|uniform|gym_uniform|tennis_skirt|tennis_dress"],
+ ["침대|잠옷|수면|파자마|홈웨어|bedroom|bedtime|pajama|sleepwear|nightwear","pajamas|nightgown|sleepwear|robe|bathrobe|slippers|nightcap|sleep_mask"],
+ ["우주선|우주비행사|외계|행성|spacecraft|astronaut|alien|planet","spacesuit|pilot_suit|bodysuit|jumpsuit|helmet|gloves|boots|uniform"],
+ ["왕실|궁정|귀족|공작|백작|왕비|court|duke|countess|aristocrat|royalty","court_dress|royal_clothes|ball_gown|dress|gown|corset|cape|tiara|crown|waistcoat|tailcoat"],
+ ["목욕가운|수건|타월|목욕복|bath_towel|bathrobe|towel","bathrobe|robe|towel|bath_towel|slippers|yukata|swimsuit"]
 ].map(function(pair){return {keys:pair[0].split("|"),terms:pair[1].split("|")}});
 function normalizeSearchText(value){
  return String(value||"").toLowerCase().replace(/[_-]+/g," ").replace(/[^\wㄱ-ㅎㅏ-ㅣ가-힣\s]/g," ").replace(/\s+/g," ").trim();
@@ -484,7 +500,7 @@ async function dFetch(path){
  return JSON.parse(text);
 }
 function postIsSafe(post){return !post.rating||post.rating==="g"}
-function postHasImage(post){return post&&postImageUrls(post,true).length>0&&!post.is_deleted&&!post.is_pending}
+function postHasImage(post){var ext=String(post&&post.file_ext||"").toLowerCase();return post&&postImageUrls(post,true).length>0&&!post.is_deleted&&!post.is_pending&&(!ext||["jpg","jpeg","png","gif","webp","avif"].indexOf(ext)!==-1)}
 function uniquePosts(posts){
  var seen={};
  return (posts||[]).filter(function(post){
@@ -654,7 +670,8 @@ async function selectTag(tag){
  });
 }
 async function fetchTextDataset(url){
- var response=await fetch(url,{cache:"force-cache",credentials:"omit"});
+ var signal=window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(25000):undefined;
+ var response=await fetch(url,{cache:"force-cache",credentials:"omit",signal:signal});
  if(!response.ok)throw new Error("데이터 다운로드 실패: "+response.status);
  var text=await response.text();
  if(text.length<1000)throw new Error("데이터 파일이 비어 있거나 잘못되었습니다.");
