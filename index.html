@@ -280,7 +280,7 @@ function isColorVariantTag(name){
  for(var i=0;i<parts.length-1;i++){
   if(COLOR_PREFIXES.has(parts[i])&&COLOR_WORDS.has(parts[i+1]))return true;
  }
- if(parts.indexOf("gradient")!==-1||parts.indexOf("multicolor")!==-1||parts.indexOf("multicolored")!==-1||parts.indexOf("two-tone")!==-1||parts.indexOf("twotone")!==-1||parts.indexOf("colorblock")!==-1)return true;
+ if(parts.indexOf("gradient")!==-1||parts.indexOf("multicolor")!==-1||parts.indexOf("multicolored")!==-1||parts.indexOf("bicolor")!==-1||parts.indexOf("two")!==-1&&parts.indexOf("tone")!==-1||parts.indexOf("colorblock")!==-1||parts.indexOf("color")!==-1&&parts.indexOf("block")!==-1)return true;
  return false;
 }
 function categoryName(id){var found=SLOT.find(function(x){return x.id===id});return found?found.name:"미분류"}
