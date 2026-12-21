@@ -1,22 +1,25 @@
-# WARDROBE — Danbooru Clothing Archive
+# WARDROBE — Danbooru Clothing Index
 
-A responsive clothing-tag browser powered by the Danbooru API.
+A responsive browser for Danbooru clothing-related tags.
 
-## Features
-- Search Danbooru General tags by name.
-- Browse clothing-oriented categories. Tags can appear in multiple categories.
-- View post counts, a general-audience sample post when available, and the original Danbooru tag page.
-- Copy the original tag name.
+## What it does
+- Loads the public Danbooru Tag Taxonomy CSV (over 112,000 labelled Danbooru tags).
+- Shows rows labelled as Danbooru **General** + **clothing**, grouped by nine slots: outfit, top, bottom, underwear, headwear, eyewear, legwear, footwear and accents.
+- Searches canonical tag names and known aliases.
+- Filters approved / needs-review classifications and sorts by post count, name or confidence.
+- Opens a tag inspector with post count, classification confidence, aliases, a general-audience sample image when available, and links to the original Danbooru tag and posts.
 
-## Data scope
-Danbooru has no dedicated clothing tag category. WARDROBE searches General tags using clothing-related terms and groups results into practical wardrobe categories. This is a searchable curated index, not a claim that every clothing-related Danbooru tag has been exhaustively classified. Use search to find additional tags.
+## Data source and limits
+The taxonomy is an independently maintained classification dataset, not an official Danbooru clothing category. Danbooru's official tag categories are General, Artist, Copyright, Character and Meta. The taxonomy snapshot used here is dated **2026-10-02** and is licensed **CC BY 4.0**.
 
-Tag data and sample images load live from Danbooru. Availability depends on Danbooru uptime, API limits, browser network policy, and whether a tag has a suitable general-audience post.
+WARDROBE filters the taxonomy to rows with `danbooru_category=general` and `category=clothing`. It includes both approved and needs-review rows and displays the confidence/status so uncertain classifications are not silently hidden. No third-party taxonomy can guarantee that every clothing-related Danbooru tag is perfectly classified. The UI displays the exact number of rows loaded rather than claiming a verified exhaustive count.
 
-## Publish
-In repository **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. The included workflow publishes the site after a push to main.
+The CSV is loaded from Hugging Face at runtime. Sample posts are requested from Danbooru's public API with `rating:g`; image availability depends on the tag and Danbooru's current API response.
 
-Expected URL: https://skrmssp.github.io/-wardrobe-danbooru/
+## Attribution
+Taxonomy: Mexes, [Danbooru Tag Taxonomy](https://huggingface.co/datasets/Mexes/danbooru-tag-taxonomy), CC BY 4.0, snapshot 2026-10-02.
 
-## Source
-https://danbooru.donmai.us/
+Danbooru: https://danbooru.donmai.us/
+
+## Publish with GitHub Pages
+In repository **Settings → Pages**, choose **GitHub Actions** under **Build and deployment → Source**. The included Actions workflow deploys the static site on pushes to `main`.
