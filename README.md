@@ -30,3 +30,9 @@ In repository **Settings → Pages**, choose **GitHub Actions** under **Build an
 - If the exact tag has a Danbooru wiki page, the page text is shown in Korean using an on-demand machine translation; the English source can be expanded for comparison.
 - Some rare tags may have no wiki page or sample post. In that case the site shows the best available tag-name/category explanation and clearly labels missing samples instead of presenting an unrelated image.
 - Machine-translated wiki text and component-based explanations are aids to identification, not official Danbooru translations.
+
+## Improved sample-image selection
+For each tag, WARDROBE queries Danbooru posts using the exact tag plus `rating:g order:score`, then ranks returned posts by score, favorites, image size and visible full-body / standing composition hints. It presents up to eight linked examples in the tag inspector; cards use the highest-ranked sample. This makes the examples more representative than a random first result, though a tag's sample set can still contain ambiguous or incorrectly tagged artwork.
+
+## Korean and theme search
+Korean theme queries expand into related clothing-tag sets (for example, fantasy → cloaks, robes, hats and armor; school → school uniforms, sailor uniforms, blazers and pleated skirts; armor → armor pieces and protective garments). English tag names and parsed aliases remain searchable. This is a curated semantic search dictionary, not unrestricted natural-language understanding.
