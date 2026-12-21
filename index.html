@@ -122,7 +122,7 @@ function cleanWikiSummary(body){
 }
 function attachAttireMeta(tag,meta){
  if(!meta)return tag;
- tag.meta=meta;tag.krTag=meta.krTag||"";tag.krDesc=meta.krDesc||"";tag.wikiDesc=meta.wikiDesc||"";
+ tag.meta=meta;tag.krTag=meta.krTag||"";tag.krDesc=meta.krDesc||"";tag.wikiDesc=meta.wikiDesc||"";tag.enTag=meta.enTag||"";tag.enDesc=meta.enDesc||"";
  tag.otherNames=meta.otherNames||[];tag.parents=meta.parents||[];
  tag.aliases=Array.from(new Set((tag.aliases||[]).concat(meta.aliases||[])));
  tag.colorRelated=!!meta.colorRelated;
@@ -352,8 +352,8 @@ function editDistance(a,b){
  return prev[b.length];
 }
 function searchTagScore(tag,query,translated,semanticTerms){
- var fields=[tag.name,nice(tag.name)].concat(tag.aliases||[]).concat(tag.otherNames||[]);
- if(tag.krTag)fields.push(tag.krTag);if(tag.krDesc)fields.push(tag.krDesc);if(tag.wikiDesc)fields.push(cleanWikiSummary(tag.wikiDesc));
+ var fields=[tag.name,nice(tag.name),tag.enTag||""].concat(tag.aliases||[]).concat(tag.otherNames||[]).concat(tag.parents||[]);
+ if(tag.krTag)fields.push(tag.krTag);if(tag.krDesc)fields.push(tag.krDesc);if(tag.enDesc)fields.push(tag.enDesc);if(tag.wikiDesc)fields.push(cleanWikiSummary(tag.wikiDesc));
  var haystack=normalizeSearchText(fields.join(" "));
  var q=normalizeSearchText(query),tr=normalizeSearchText(translated),score=0;
  if(q&&haystack.indexOf(q)!==-1)score+=1200+q.length*2;
@@ -391,7 +391,7 @@ function applyFilters(translatedQuery){
 async function runSearch(){
  var token=++searchVersion,q=byId("query").value.trim();
  var localCount=applyFilters("");
- if(!q||localCount>0||!/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(q))return;
+ if(!q||!/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(q))return;
  var translated=await translateEnglish(q);
  if(token!==searchVersion)return;
  if(translated)applyFilters(translated);
@@ -693,7 +693,7 @@ async function loadData(){
    merged[name]={
     name:name,aliases:meta.aliases||[],sourceCategory:"general",category:"clothing",
     slot:slotFromPosition(meta.position),confidence:1,status:"approved",postCount:meta.postCount||0,
-    meta:meta,krTag:meta.krTag,krDesc:meta.krDesc,wikiDesc:meta.wikiDesc,
+    meta:meta,krTag:meta.krTag,krDesc:meta.krDesc,wikiDesc:meta.wikiDesc,enTag:meta.enTag,enDesc:meta.enDesc,
     otherNames:meta.otherNames||[],parents:meta.parents||[],colorRelated:false
    };
   });
