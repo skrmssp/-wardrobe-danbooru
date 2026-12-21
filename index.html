@@ -550,7 +550,12 @@ async function fetchScoredPosts(tag,requireFullBody){
  var params=new URLSearchParams();
  params.set("tags",tag.name+" rating:g "+(requireFullBody?"full_body ":"")+"order:score");
  params.set("limit","40");
- try{return await dFetch("/posts.json?"+params.toString())}catch(e){return []}
+ var path="/posts.json?"+params.toString();
+ try{
+  var main=await dFetch(path);
+  if(main.length)return main;
+ }catch(e){}
+ try{return await dFetch(path,"https://safebooru.donmai.us")}catch(e){return []}
 }
 async function findSamplePosts(tag){
  var wikiPosts=await fetchWikiExamplePosts(tag);
