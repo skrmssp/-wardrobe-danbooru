@@ -285,7 +285,7 @@ function pumpSampleQueue(){
   (function(task){
    activeSamples++;
    var params=new URLSearchParams();
-   params.set("tags",task.tag.name+" rating:safe order:score");
+   params.set("tags",task.tag.name+" rating:g");
    params.set("limit","5");
    fetch(API+"/posts.json?"+params.toString(),{headers:{Accept:"application/json"}})
     .then(function(response){if(!response.ok)throw new Error("Danbooru API HTTP "+response.status);return response.json()})
@@ -326,7 +326,7 @@ function observeCardPreviews(){
   }
   fetchSample(tag).then(function(post){
    var src=previewImage(post);
-   if(src){el.innerHTML='<img loading="lazy" src="'+esc(src)+'" alt="'+esc(nice(tag.name))+' 예시 이미지" referrerpolicy="strict-origin-when-cross-origin">';var img=el.querySelector("img");img.onerror=function(){el.innerHTML='<span class="no-image">예시 이미지 없음</span>'}}
+   if(src){el.innerHTML='<img loading="lazy" src="'+esc(src)+'" alt="'+esc(nice(tag.name))+' 예시 이미지" referrerpolicy="strict-origin-when-cross-origin">';var img=el.querySelector("img");img.onerror=function(){el.innerHTML='<span class="no-image">이미지 주소를 열 수 없습니다</span>'}}
    else el.innerHTML='<span class="no-image">예시 이미지 없음</span>';
   }).catch(function(){el.innerHTML='<span class="no-image">이미지 조회 실패</span>'});
  };
@@ -341,7 +341,7 @@ function detailMarkup(tag,post,guide,wikiKo,wikiEn){
  var confidence=Math.round(tag.confidence*100);
  var keywords=(guide.keywords||[]).map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("");
  var wiki=wikiKo?'<div class="field"><span class="field-label">DANBOORU WIKI 설명</span><div class="field-value">'+esc(wikiKo)+'</div><div class="explain-source">Danbooru Wiki 원문을 한국어로 자동 번역</div>'+(wikiEn?'<details class="wiki-box"><summary>영어 원문 보기</summary><p>'+esc(wikiEn)+'</p></details>':"")+'</div>':"";
- return '<div class="inspect-title">TAG DETAILS</div><div class="preview">'+(src?'<img src="'+esc(src)+'" alt="'+esc(tag.name)+' 예시 이미지" referrerpolicy="strict-origin-when-cross-origin">':'<span class="preview-placeholder">예시 이미지 없음</span>')+'</div><div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name)+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(guide.description)+'</div><div class="explain-source">'+esc(guide.source)+'</div></div><div class="inspect-fields"><div class="field"><span class="field-label">의상 분류</span><div class="field-value">'+esc(categoryName(tag.slot))+' · '+esc(tag.slot)+'</div></div><div class="field"><span class="field-label">게시물 수</span><div class="field-value">'+num(tag.postCount)+' posts</div></div><div class="field"><span class="field-label">분류 신뢰도</span><div class="field-value confidence"><span class="dot '+(confidence<80?"low":"")+'"></span>'+confidence+'% · '+(tag.status==="approved"?"승인됨":"검토 필요")+'</div></div><div class="field"><span class="field-label">설명 키워드</span><div class="chips">'+(keywords||'<span class="field-value">—</span>')+'</div></div><div class="field"><span class="field-label">별칭</span><div class="chips">'+aliases+'</div></div>'+wiki+'</div><div class="actions"><button class="action primary" id="copyTag">태그 복사</button><a class="action" href="'+API+'/tags/'+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">Danbooru 태그 ↗</a></div><div class="actions"><a class="action" href="'+API+'/posts?tags='+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">이 태그 게시물 ↗</a></div></div>';
+ return '<div class="inspect-title">TAG DETAILS</div><div class="preview">'+(src?'<img src="'+esc(src)+'" alt="'+esc(tag.name)+' 예시 이미지" referrerpolicy="strict-origin-when-cross-origin" onerror="this.parentElement.innerHTML=\'<span class=&quot;preview-placeholder&quot;>이미지 주소를 열 수 없습니다</span>\'">':'<span class="preview-placeholder">예시 이미지 없음</span>')+'</div><div class="inspect-body"><h3 class="inspect-name">'+esc(guide.name)+'</h3><div class="inspect-raw">'+esc(tag.name)+'</div><div class="explain-box"><span class="field-label">한국어 설명</span><div class="explain-text">'+esc(guide.description)+'</div><div class="explain-source">'+esc(guide.source)+'</div></div><div class="inspect-fields"><div class="field"><span class="field-label">의상 분류</span><div class="field-value">'+esc(categoryName(tag.slot))+' · '+esc(tag.slot)+'</div></div><div class="field"><span class="field-label">게시물 수</span><div class="field-value">'+num(tag.postCount)+' posts</div></div><div class="field"><span class="field-label">분류 신뢰도</span><div class="field-value confidence"><span class="dot '+(confidence<80?"low":"")+'"></span>'+confidence+'% · '+(tag.status==="approved"?"승인됨":"검토 필요")+'</div></div><div class="field"><span class="field-label">설명 키워드</span><div class="chips">'+(keywords||'<span class="field-value">—</span>')+'</div></div><div class="field"><span class="field-label">별칭</span><div class="chips">'+aliases+'</div></div>'+wiki+'</div><div class="actions"><button class="action primary" id="copyTag">태그 복사</button><a class="action" href="'+API+'/tags/'+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">Danbooru 태그 ↗</a></div><div class="actions"><a class="action" href="'+API+'/posts?tags='+encodeURIComponent(tag.name)+'" target="_blank" rel="noreferrer">이 태그 게시물 ↗</a></div></div>';
 }
 var selectionVersion=0;
 async function selectTag(tag){
