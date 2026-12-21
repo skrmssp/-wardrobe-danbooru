@@ -274,12 +274,26 @@ function fetchSample(tag){
  sampleCache[tag.name]=new Promise(function(resolve){sampleQueue.push({tag:tag,resolve:resolve});pumpSampleQueue()});
  return sampleCache[tag.name];
 }
+var tagNameTranslationCache={};
 function observeCardPreviews(){
  if(previewObserver)previewObserver.disconnect();
  var cards=Array.from(document.querySelectorAll(".card-preview"));
  var load=function(el){
   if(el.dataset.requested)return;el.dataset.requested="1";
   var tag=allTags.find(function(t){return t.name===el.dataset.preview});if(!tag)return;
+  var card=el.closest(".tag-card"),guide=describeTag(tag);
+  if(guide.source==="분류 정보 기반 안내"&&!tagNameTranslationCache[tag.name]){
+   tagNameTranslationCache[tag.name]=translateEnglish(nice(tag.name));
+  }
+  if(tagNameTranslationCache[tag.name]){
+   tagNameTranslationCache[tag.name].then(function(koreanName){
+    if(koreanName&&card&&document.body.contains(card)){
+     var label=card.querySelector(".tag-ko"),summary=card.querySelector(".tag-summary");
+     if(label)label.textContent=koreanName;
+     if(summary)summary.textContent="'"+koreanName+"'을 뜻하는 태그입니다. 예시 이미지에서 실제로 묘사되는 형태를 확인하세요.";
+    }
+   });
+  }
   fetchSample(tag).then(function(post){
    var src=previewImage(post);
    if(src){el.innerHTML='<img loading="lazy" src="'+esc(src)+'" alt="'+esc(nice(tag.name))+' 예시 이미지" referrerpolicy="no-referrer">';var img=el.querySelector("img");img.onerror=function(){el.innerHTML='<span class="no-image">예시 이미지 없음</span>'}}
