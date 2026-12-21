@@ -417,52 +417,62 @@ function renderList(){
 }
 var sampleCache={},sampleQueue=[],activeSamples=0;
 var previewObserver=null;
-function previewImage(post,large){
- if(!post)return "";
- var variants=post.media_asset&&Array.isArray(post.media_asset.variants)?post.media_asset.variants:[];
- var preferred=large?["720x720","sample","full","original"]:["180x180","360x360","720x720","sample","full","original"];
- var variantUrl="";
- for(var i=0;i<preferred.length&&!variantUrl;i++){
-  var found=variants.find(function(v){return v&&v.type===preferred[i]&&v.url});
-  if(found)variantUrl=found.url;
- }
- var raw=large?(post.large_file_url||variantUrl||post.file_url||post.preview_file_url):(post.preview_file_url||variantUrl||post.large_file_url||post.file_url);
+function absoluteImageUrl(raw){
  if(!raw)return "";
  if(raw.indexOf("//")===0)return "https:"+raw;
  try{return new URL(raw,API).href}catch(e){return raw}
 }
+function imageCandidates(post,large){
+ if(!post)return [];
+ var variants=post.media_asset&&Array.isArray(post.media_asset.variants)?post.media_asset.variants:[];
+ var candidates=[];
+ function add(url){var value=absoluteImageUrl(url);if(value&&candidates.indexOf(value)===-1)candidates.push(value)}
+ function addVariant(type){var v=variants.find(function(item){return item&&item.type===type&&item.url});if(v)add(v.url)}
+ if(large){
+  add(post.large_file_url);addVariant("720x720");addVariant("sample");addVariant("full");add(post.file_url);
+  add(post.preview_file_url);addVariant("360x360");addVariant("180x180");
+ }else{
+  add(post.preview_file_url);addVariant("180x180");addVariant("360x360");add(post.large_file_url);
+  addVariant("720x720");add(post.file_url);addVariant("sample");addVariant("full");
+ }
+ return candidates;
+}
+function previewImage(post,large){var urls=imageCandidates(post,!!large);return urls[0]||""}
 function sampleQuality(post){
  var score=Number(post.score||0)*3+Number(post.fav_count||0)*2+Number(post.up_score||0);
  var tags=" "+String(post.tag_string||"").toLowerCase()+" ";
  var has=function(t){return tags.indexOf(" "+t+" ")!==-1};
  if(Number(post.image_width||0)>=650)score+=10;
  if(Number(post.image_height||0)>=850)score+=16;
- if(has("full_body"))score+=65;
- if(has("standing"))score+=25;
- if(has("cowboy_shot"))score+=17;
- if(has("solo"))score+=9;
- if(has("multiple_views"))score-=80;
- if(has("character_sheet"))score-=90;
- if(has("reference_sheet"))score-=90;
- if(has("comic"))score-=45;
- if(has("manga"))score-=35;
- if(has("text"))score-=25;
- if(has("close-up")||has("close_up")||has("portrait")||has("head_only"))score-=35;
- if(has("chibi"))score-=12;
+ if(has("full_body"))score+=85;
+ if(has("standing"))score+=30;
+ if(has("cowboy_shot"))score+=18;
+ if(has("solo"))score+=10;
+ if(has("multiple_views"))score-=90;
+ if(has("character_sheet")||has("reference_sheet"))score-=100;
+ if(has("comic")||has("manga")||has("text"))score-=55;
+ if(has("close-up")||has("close_up")||has("portrait")||has("head_only"))score-=45;
+ if(has("chibi"))score-=15;
  return score;
 }
-function requestSamplesForTag(tag,extra){
+function requestSamplesForTag(tag,extra,host){
  var params=new URLSearchParams();
  params.set("tags",tag.name+" rating:g "+(extra||"")+" order:score");
  params.set("limit","40");
- return fetch(API+"/posts.json?"+params.toString(),{headers:{Accept:"application/json"}})
+ return fetch(host+"/posts.json?"+params.toString(),{headers:{Accept:"application/json"},credentials:"omit",cache:"force-cache"})
   .then(function(response){if(!response.ok)throw new Error("Danbooru API HTTP "+response.status);return response.json()})
   .then(function(data){return Array.isArray(data)?data:[]});
 }
+function getPostsForTag(tag,extra){
+ return requestSamplesForTag(tag,extra,API).catch(function(){
+  return requestSamplesForTag(tag,extra,"https://safebooru.donmai.us");
+ });
+}
 function cleanSamplePosts(posts){
  var seen={},usable=(posts||[]).filter(function(post){
-  if(!previewImage(post,true))return false;
+  if(!imageCandidates(post,true).length)return false;
   if(post.is_deleted||post.is_pending)return false;
+  if(post.rating&&post.rating!=="g")return false;
   if(post.file_ext&&["jpg","jpeg","png","gif","webp","avif"].indexOf(String(post.file_ext).toLowerCase())<0)return false;
   if(post.image_width&&post.image_width<320)return false;
   if(post.image_height&&post.image_height<320)return false;
@@ -472,16 +482,16 @@ function cleanSamplePosts(posts){
  return usable;
 }
 function pumpSampleQueue(){
- while(activeSamples<3&&sampleQueue.length){
+ while(activeSamples<2&&sampleQueue.length){
   (function(task){
    activeSamples++;
-   requestSamplesForTag(task.tag,"full_body")
+   getPostsForTag(task.tag,"full_body")
     .then(function(fullBodyPosts){
      var fullBody=cleanSamplePosts(fullBodyPosts);
-     if(fullBody.length>=6)return fullBody;
-     return requestSamplesForTag(task.tag,"").then(function(allPosts){
-      var merged=fullBody.concat(cleanSamplePosts(allPosts));
-      var seen={},unique=merged.filter(function(post){var key=post.md5||post.id;if(seen[key])return false;seen[key]=true;return true});
+     if(fullBody.length>=4)return fullBody;
+     return getPostsForTag(task.tag,"").then(function(allPosts){
+      var merged=fullBody.concat(cleanSamplePosts(allPosts)),seen={};
+      var unique=merged.filter(function(post){var key=post.md5||post.id;if(seen[key])return false;seen[key]=true;return true});
       unique.sort(function(a,b){return sampleQuality(b)-sampleQuality(a)});
       return unique;
      });
@@ -497,6 +507,27 @@ function fetchSamples(tag){
  sampleCache[tag.name]=new Promise(function(resolve){sampleQueue.push({tag:tag,resolve:resolve});pumpSampleQueue()});
  return sampleCache[tag.name];
 }
+function imageMarkup(post,large,alt,extraClass){
+ var urls=imageCandidates(post,large);if(!urls.length)return "";
+ return '<img class="'+(extraClass||"")+'" src="'+esc(urls[0])+'" data-fallbacks="'+esc(JSON.stringify(urls.slice(1)))+'" alt="'+esc(alt||"Danbooru sample")+'" loading="lazy" referrerpolicy="no-referrer">';
+}
+function bindImageFallbacks(root){
+ Array.from(root.querySelectorAll("img[data-fallbacks]")).forEach(function(img){
+  var rest=[];try{rest=JSON.parse(img.getAttribute("data-fallbacks")||"[]")}catch(e){}
+  var index=0;
+  img.onerror=function(){
+   if(index<rest.length){img.src=rest[index++];return}
+   var holder=img.closest(".sample-shot,.card-preview,.preview");
+   if(holder)holder.innerHTML='<span class="no-image">이미지를 불러올 수 없습니다</span>';
+  };
+ });
+}
+function renderCardSample(el,post,tag){
+ if(!post){el.innerHTML='<span class="no-image">대표 이미지 없음</span>';return}
+ var markup=imageMarkup(post,false,nice(tag.name)+" 예시 이미지");
+ if(!markup){el.innerHTML='<span class="no-image">대표 이미지 없음</span>';return}
+ el.innerHTML=markup;bindImageFallbacks(el);
+}
 var tagNameTranslationCache={};
 function observeCardPreviews(){
  if(previewObserver)previewObserver.disconnect();
@@ -505,28 +536,16 @@ function observeCardPreviews(){
   if(el.dataset.requested)return;el.dataset.requested="1";
   var tag=allTags.find(function(t){return t.name===el.dataset.preview});if(!tag)return;
   var card=el.closest(".tag-card"),guide=describeTag(tag);
-  if(guide.source==="분류 정보 기반 안내"&&!tagNameTranslationCache[tag.name]){
-   tagNameTranslationCache[tag.name]=translateEnglish(nice(tag.name));
-  }
-  if(tagNameTranslationCache[tag.name]){
-   tagNameTranslationCache[tag.name].then(function(koreanName){
-    if(koreanName&&card&&document.body.contains(card)){
-     var label=card.querySelector(".tag-ko"),summary=card.querySelector(".tag-summary");
-     if(label)label.textContent=koreanName;
-     if(summary)summary.textContent="'"+koreanName+"'을 뜻하는 태그입니다. 예시 이미지에서 실제로 묘사되는 형태를 확인하세요.";
-    }
-   });
-  }
-  fetchSamples(tag).then(function(posts){
-   var post=posts[0],src=previewImage(post,false);
-   if(src){el.innerHTML='<img loading="lazy" src="'+esc(src)+'" alt="'+esc(nice(tag.name))+' 예시 이미지" referrerpolicy="strict-origin-when-cross-origin">';var img=el.querySelector("img");img.onerror=function(){el.innerHTML='<span class="no-image">이미지 주소를 열 수 없습니다</span>'}}
-   else el.innerHTML='<span class="no-image">대표 이미지 없음</span>';
-  }).catch(function(){el.innerHTML='<span class="no-image">이미지 조회 실패</span>'});
+  if(guide.source==="분류 정보 기반 안내"&&!tagNameTranslationCache[tag.name])tagNameTranslationCache[tag.name]=translateEnglish(nice(tag.name));
+  if(tagNameTranslationCache[tag.name])tagNameTranslationCache[tag.name].then(function(koreanName){
+   if(koreanName&&card&&document.body.contains(card)){var label=card.querySelector(".tag-ko");if(label)label.textContent=koreanName}
+  });
+  fetchSamples(tag).then(function(posts){renderCardSample(el,posts[0],tag)}).catch(function(){el.innerHTML='<span class="no-image">이미지 조회 실패</span>'});
  };
  if("IntersectionObserver" in window){
-  previewObserver=new IntersectionObserver(function(entries,observer){entries.forEach(function(entry){if(entry.isIntersecting){observer.unobserve(entry.target);load(entry.target);}});},{rootMargin:"260px 0px"});
+  previewObserver=new IntersectionObserver(function(entries,observer){entries.forEach(function(entry){if(entry.isIntersecting){observer.unobserve(entry.target);load(entry.target);}});},{rootMargin:"320px 0px"});
   cards.forEach(function(el){previewObserver.observe(el)});
- }else cards.slice(0,24).forEach(load);
+ }else cards.slice(0,18).forEach(load);
 }
 function detailMarkup(tag,posts,guide,wikiKo,wikiEn){
  posts=Array.isArray(posts)?posts:[];
