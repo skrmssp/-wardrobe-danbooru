@@ -400,19 +400,18 @@ function renderList(){
  var title=SLOT.find(function(x){return x.id===selectedSlot})||SLOT[0];
  var q=byId("query").value.trim();
  byId("heading").textContent=q?"검색 결과: "+q:title.name+" 태그";
- byId("subheading").textContent=selectedSlot==="all"?"의상으로 분류된 Danbooru General 태그 전체":"분류 슬롯: "+title.en;
- byId("count").textContent=num(filtered.length)+" tags";
- var start=(page-1)*pageSize,items=filtered.slice(start,start+pageSize),html="";
- items.forEach(function(t){
-  var alias=t.aliases.length?nice(t.aliases[0]):"";
-  var guide=describeTag(t);
-  html+='<button class="tag-card '+(selectedTag&&selectedTag.name===t.name?"selected":"")+'" data-tag="'+esc(t.name)+'"><div class="card-preview" data-preview="'+esc(t.name)+'"><span class="no-image">예시 이미지 불러오는 중</span></div><div class="tag-name">'+esc(nice(t.name))+'</div><div class="tag-ko">'+esc(guide.name)+'</div><div class="tag-summary">'+esc(guide.description)+'</div><div class="tag-alias">'+(alias?"별칭 · "+esc(alias):"Danbooru General")+'</div><div class="tag-footer"><span class="post-count">'+num(t.postCount)+' posts</span>'+(t.status!=="approved"?'<span class="review">검토 필요</span>':"")+'</div></button>';
+ byId("subheading").textContent=selectedSlot==="all"?"태그명·한국어 뜻·별칭을 함께 검색합니다.":"분류: "+title.name;
+ var startIndex=(page-1)*pageSize,items=filtered.slice(startIndex,startIndex+pageSize),html="";
+ items.forEach(function(tag){
+  var alias=tag.aliases&&tag.aliases.length?nice(tag.aliases[0]):"";
+  var guide=describeTag(tag);
+  html+='<button class="tag-card '+(selectedTag&&selectedTag.name===tag.name?"selected":"")+'" data-tag="'+esc(tag.name)+'"><div class="card-preview" data-preview="'+esc(tag.name)+'"><span class="no-image">예시 이미지 불러오는 중</span></div><div class="tag-name">'+esc(nice(tag.name))+'</div><div class="tag-ko">'+esc(guide.name)+'</div><div class="tag-summary">'+esc(guide.description)+'</div><div class="tag-alias">'+(alias?"별칭 · "+esc(alias):"")+'</div></button>';
  });
- byId("cards").innerHTML=html||'<div class="status">조건에 맞는 태그가 없습니다.</div>';
+ byId("cards").innerHTML=html||'<div class="status">조건에 맞는 태그가 없습니다. 비슷한 표현이나 더 넓은 주제로 검색해 보세요.</div>';
  Array.from(byId("cards").querySelectorAll(".tag-card")).forEach(function(button){button.addEventListener("click",function(){var tag=allTags.find(function(t){return t.name===button.dataset.tag});if(tag)selectTag(tag)})});
  observeCardPreviews();
  var pages=Math.max(1,Math.ceil(filtered.length/pageSize));
- byId("pager").innerHTML='<button id="prevPage" '+(page<=1?"disabled":"")+'>← 이전</button><span>'+page+' / '+pages+'</span><button id="nextPage" '+(page>=pages?"disabled":"")+'>다음 →</button>';
+ byId("pager").innerHTML='<button id="prevPage" '+(page<=1?"disabled":"")+'>'+ "← 이전"+'</button><span>'+page+' / '+pages+'</span><button id="nextPage" '+(page>=pages?"disabled":"")+'>'+"다음 →"+'</button>';
  byId("prevPage").onclick=function(){if(page>1){page--;renderList();window.scrollTo({top:230,behavior:"smooth"})}};
  byId("nextPage").onclick=function(){if(page<pages){page++;renderList();window.scrollTo({top:230,behavior:"smooth"})}};
 }
