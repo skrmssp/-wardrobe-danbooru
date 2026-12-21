@@ -114,7 +114,7 @@ function slotFromPosition(position,name){
  return "unclassified";
 }
 function normaliseAttire(row){
- return {name:row.name||"",aliases:parseArray(row.aliases),otherNames:parseArray(row.other_names),parents:parseArray(row.parents),krTag:String(row.kr_tag||"").trim(),krDesc:String(row.kr_desc||"").trim(),wikiDesc:String(row.wiki_desc||"").trim(),enDesc:String(row.en_desc||"").trim(),colorRelated:truthy(row.attire_is_color_related),isAttire:truthy(row.is_attire),sourceCategory:String(row.category||""),position:String(row.attire_position||row.attire_position_t2||row.attire_position_t1||row.attire_position_t0||"")};
+ return {name:row.name||"",aliases:parseArray(row.aliases),otherNames:parseArray(row.other_names),parents:parseArray(row.parents),krTag:String(row.kr_tag||"").trim(),krDesc:String(row.kr_desc||"").trim(),wikiDesc:String(row.wiki_desc||"").trim(),enTag:String(row.en_tag||"").trim(),enDesc:String(row.en_desc||"").trim(),colorRelated:truthy(row.attire_is_color_related),isAttire:truthy(row.is_attire),sourceCategory:String(row.category||""),position:String(row.attire_position||row.attire_position_t2||row.attire_position_t1||row.attire_position_t0||"")};
 }
 function cleanWikiSummary(body){
  var text=String(body||"");
@@ -245,6 +245,14 @@ function describeTag(tag){
  return {name:nice(tag.name),description:"이 태그는 "+base+"를 세분화합니다. 실제 착용 형태는 예시 이미지와 원본 태그에서 확인할 수 있습니다.",source:"분류 정보 기반 안내",keywords:[categoryName(tag.slot)]};
 }
 
+async function translateKoreanToEnglish(text){
+ if(!text)return "";
+ try{
+  var url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=ko&tl=en&dt=t&q="+encodeURIComponent(text.slice(0,1800));
+  var response=await fetch(url);if(!response.ok)return "";
+  var data=await response.json();return (data[0]||[]).map(function(part){return part[0]||""}).join("").trim();
+ }catch(e){return ""}
+}
 async function translateEnglish(text){
  if(!text)return "";
  try{
@@ -264,14 +272,15 @@ async function fetchWikiDescription(tag){
  }catch(e){return ""}
 }
 
-var COLOR_WORDS=new Set(["black","white","red","blue","green","yellow","orange","purple","violet","pink","brown","grey","gray","silver","gold","beige","cream","ivory","navy","maroon","teal","turquoise","cyan","magenta","indigo","lavender","lilac","crimson","scarlet","burgundy","wine","coral","peach","mint","olive","khaki","tan","auburn","emerald","sapphire","ruby","rose","charcoal","ivory","multicolored","multicolor","monochrome"]);
-var COLOR_PREFIXES=new Set(["light","dark","pale","bright","deep","darkest","lightest","pastel","neon","vivid","soft"]);
+var COLOR_WORDS=new Set(["black","white","red","blue","green","yellow","orange","purple","violet","pink","brown","grey","gray","silver","gold","beige","cream","ivory","navy","maroon","teal","turquoise","cyan","magenta","indigo","lavender","lilac","crimson","scarlet","burgundy","wine","coral","peach","mint","olive","khaki","tan","auburn","emerald","sapphire","ruby","rose","charcoal","aqua","aquamarine","azure","cerulean","chartreuse","fuchsia","lime","mauve","ochre","plum","sepia","offwhite","multicolored","multicolor","monochrome"]);
+var COLOR_PREFIXES=new Set(["light","dark","pale","bright","deep","darkest","lightest","pastel","neon","vivid","soft","muted"]);
 function isColorVariantTag(name){
  var parts=String(name||"").toLowerCase().split(/[_\s-]+/).filter(Boolean);
  if(parts.some(function(part){return COLOR_WORDS.has(part)}))return true;
  for(var i=0;i<parts.length-1;i++){
   if(COLOR_PREFIXES.has(parts[i])&&COLOR_WORDS.has(parts[i+1]))return true;
  }
+ if(parts.indexOf("gradient")!==-1||parts.indexOf("multicolor")!==-1||parts.indexOf("multicolored")!==-1||parts.indexOf("two-tone")!==-1||parts.indexOf("twotone")!==-1||parts.indexOf("colorblock")!==-1)return true;
  return false;
 }
 function categoryName(id){var found=SLOT.find(function(x){return x.id===id});return found?found.name:"미분류"}
@@ -414,7 +423,7 @@ async function runSearch(){
  var token=++searchVersion,q=byId("query").value.trim();
  var localCount=applyFilters("");
  if(!q||!/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(q))return;
- var translated=await translateEnglish(q);
+ var translated=await translateKoreanToEnglish(q);
  if(token!==searchVersion)return;
  if(translated)applyFilters(translated);
 }
