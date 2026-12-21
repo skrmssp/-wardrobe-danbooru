@@ -23,3 +23,10 @@ Danbooru: https://danbooru.donmai.us/
 
 ## Publish with GitHub Pages
 In repository **Settings → Pages**, choose **GitHub Actions** under **Build and deployment → Source**. The included Actions workflow deploys the static site on pushes to `main`.
+
+## Korean explanations and sample images
+- Tag cards show a real Danbooru sample post when one is available. Samples are requested with `rating:g` and loaded lazily as cards enter view.
+- Common clothing tags have hand-written Korean explanations. Compound tags use their clothing noun and modifier components to produce a Korean guide.
+- If the exact tag has a Danbooru wiki page, the page text is shown in Korean using an on-demand machine translation; the English source can be expanded for comparison.
+- Some rare tags may have no wiki page or sample post. In that case the site shows the best available tag-name/category explanation and clearly labels missing samples instead of presenting an unrelated image.
+- Machine-translated wiki text and component-based explanations are aids to identification, not official Danbooru translations.
