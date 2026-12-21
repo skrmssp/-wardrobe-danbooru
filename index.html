@@ -97,8 +97,13 @@ function truthy(value){return value===true||String(value||"").toLowerCase()==="t
 function normalise(row){
  return {name:row.tag||"",aliases:parseArray(row.aliases),sourceCategory:row.danbooru_category||"",category:row.category||"",slot:row.subcategory||"unclassified",confidence:Number(row.confidence||0),status:row.status||"needs_review",postCount:Number(row.post_count||0),meta:null};
 }
-function slotFromPosition(position){
- var p=String(position||"").toLowerCase();
+function slotFromPosition(position,name){
+ var p=String(position||"").toLowerCase(),n=String(name||"").toLowerCase();
+ if(/glasses|eyewear|sunglasses|goggles|monocle/.test(n))return "eyewear";
+ if(/sock|stocking|thighhigh|pantyhose|tights|leggings|garter|leg_warmer/.test(n))return "legwear";
+ if(/shoe|boot|sandal|sneaker|loafer|slipper|geta|zori|heels/.test(n))return "footwear";
+ if(/hat|bonnet|beret|cap|headband|veil|helmet|headwear|hair_ornament|headdress/.test(n))return "headwear";
+ if(/necklace|choker|scarf|necktie|bowtie|cravat|collar|brooch|jewelry|ribbon|belt|sash|bag|backpack|harness|holster|glove|gauntlet|mitten|bracelet/.test(n))return "accents";
  if(p.indexOf("full")!==-1)return "outfit";
  if(p.indexOf("upper")!==-1||p.indexOf("arm")!==-1||p.indexOf("hand")!==-1)return "top";
  if(p.indexOf("lower")!==-1||p.indexOf("leg")!==-1)return "bottom";
@@ -484,16 +489,19 @@ function sampleQuality(post){
  return score;
 }
 var primePromise=null;
+function apiTimeoutSignal(ms){
+ return window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined;
+}
 function primeDanbooruConnection(){
  if(!primePromise){
-  primePromise=fetch(API+"/",{mode:"no-cors",cache:"no-store",credentials:"omit"})
+  primePromise=fetch(API+"/",{mode:"no-cors",cache:"no-store",credentials:"omit",signal:apiTimeoutSignal(8000)})
    .then(function(){return true},function(){primePromise=null;return false});
  }
  return primePromise;
 }
-async function dFetch(path){
+async function dFetch(path,host){
  await primeDanbooruConnection();
- var response=await fetch(API+path,{cache:"no-store",credentials:"omit"});
+ var response=await fetch((host||API)+path,{cache:"no-store",credentials:"omit",signal:apiTimeoutSignal(12000)});
  if(!response.ok)throw new Error("Danbooru API HTTP "+response.status);
  var text=await response.text();
  if(text.charAt(0)!=="["&&text.charAt(0)!=="{")throw new Error("Danbooru API returned non-JSON");
@@ -709,7 +717,7 @@ async function loadData(){
    if(merged[name]){attachAttireMeta(merged[name],meta);return}
    merged[name]={
     name:name,aliases:meta.aliases||[],sourceCategory:"general",category:"clothing",
-    slot:slotFromPosition(meta.position),confidence:1,status:"approved",postCount:meta.postCount||0,
+    slot:slotFromPosition(meta.position,name),confidence:1,status:"approved",postCount:meta.postCount||0,
     meta:meta,krTag:meta.krTag,krDesc:meta.krDesc,wikiDesc:meta.wikiDesc,enTag:meta.enTag,enDesc:meta.enDesc,
     otherNames:meta.otherNames||[],parents:meta.parents||[],colorRelated:false
    };
